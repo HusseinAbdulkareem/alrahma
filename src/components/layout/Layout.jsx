@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import SideBar from "@/components/layout/SideBar";
 import HandleRoutes from "@/app/router";
-import LoadingScreen from "@/components/feedback/LoadingScreen";
+import PageSkeleton from "@/components/ui-states/PageSkeleton";
 
 function Layout() {
   const routes = HandleRoutes();
@@ -10,7 +10,7 @@ function Layout() {
   return (
     <SideBar>
       <div className="p-6" dir="rtl">
-        <Suspense fallback={<LoadingScreen />}>
+        <Suspense fallback={<PageSkeleton />}>
           <Routes>
             {routes.map((route) => (
               <Route
