@@ -28,7 +28,7 @@ export const useAxios = () => {
       if (token) config.headers.Authorization = `Bearer ${token}`;
       return config;
     },
-    (error) => Promise.reject(error)
+    (error) => Promise.reject(error),
   );
 
   return api;
