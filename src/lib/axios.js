@@ -4,7 +4,7 @@ export const useAxios = () => {
   const token = localStorage.getItem("token");
 
   const api = axios.create({
-    baseURL: "http://localhost:5006/api/",
+    baseURL: "",
 
     headers: {
       "Content-Type": "application/json",

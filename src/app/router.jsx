@@ -1,10 +1,10 @@
 import { lazy } from "react";
 import Login from "@/pages/Login";
 
-import UsersIcon    from "@/assets/icons/users.svg?react";
+import UsersIcon from "@/assets/icons/users.svg?react";
 import BarChartIcon from "@/assets/icons/bar-chart.svg?react";
 
-const UsersPage = lazy(() => import("@/pages/UsersPage"));
+const UsersPage = lazy(() => import("@/pages/UsersPage/UsersPage"));
 
 const HandleRoutes = () => {
   return [
