@@ -1,7 +1,7 @@
 import * as React from "react";
 
 
-import { AppSidebar } from "@/components/layout/app-sidebar";
+import { AppSidebar } from "@/components/layout/sidebar/app-sidebar";
 import {
   SidebarInset,
   SidebarProvider,
@@ -21,7 +21,7 @@ import {
 import { useLocation } from "react-router-dom";
 import HandleRoutes from "@/app/router";
 
-export default function SideBar({ children }) {
+export default function AppShell({ children }) {
   const { theme, setTheme } = useTheme();
 
   const location = useLocation();
@@ -39,7 +39,6 @@ export default function SideBar({ children }) {
 
   return (
     <SidebarProvider>
-      <AppSidebar side="left" />
       <SidebarInset>
         <header className="sticky top-0 z-50 flex h-16 shrink-0 items-center gap-2 border-b px-4 bg-background">
           {/* Theme toggle  */}
@@ -98,7 +97,7 @@ export default function SideBar({ children }) {
         </header>
         <div className="flex-1 overflow-auto">{children}</div>
       </SidebarInset>
-      {/* <AppSidebar side="right" /> */}
+      <AppSidebar side="right" />
     </SidebarProvider>
   );
 }

@@ -17,9 +17,9 @@ import {
 } from "@/components/ui/sidebar";
 import { Link } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
-import { NavUser } from "@/components/layout/nav-user";
+import { NavUser } from "@/components/layout/sidebar/nav-user";
 import HandleRoutes from "@/app/router";
-import { TeamSwitcher } from "@/components/layout/team-switcher";
+import { TeamSwitcher } from "@/components/layout/sidebar/team-switcher";
 
 export function AppSidebar({ ...props }) {
   const allRoutes = HandleRoutes();
@@ -29,7 +29,7 @@ export function AppSidebar({ ...props }) {
   const [openDropdown, setOpenDropdown] = React.useState(null);
 
   return (
-    <Sidebar {...props} dir="ltr" className="border-r">
+    <Sidebar {...props} dir="ltr">
       <SidebarHeader>
         <TeamSwitcher />
       </SidebarHeader>
@@ -119,8 +119,6 @@ export function AppSidebar({ ...props }) {
       <SidebarFooter>
         <NavUser />
       </SidebarFooter>
-      <SidebarRail />
-
       <SidebarRail />
     </Sidebar>
   );
