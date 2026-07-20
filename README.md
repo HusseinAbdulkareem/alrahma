@@ -1,16 +1,39 @@
-# React + Vite
+# نظام إدارة المستخدمين
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+لوحة تحكم لإدارة المستخدمين مبنية بـ React و Vite.
 
-Currently, two official plugins are available:
+## التقنيات
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19 + Vite
+- React Router
+- TanStack Query
+- Tailwind CSS + shadcn/ui
+- Axios
 
-## React Compiler
+## البدء
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+cp .env.example .env   # وحط قيمة VITE_API_BASE_URL
+npm run dev
+```
 
-## Expanding the ESLint configuration
+## هيكلية المشروع
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+src/
+  app/        # App.jsx و مسارات التطبيق (router)
+  components/ # مكونات مشتركة (layout, ui, ui-states)
+  features/   # منطق كل feature (auth, users) مع الـ hooks الخاصة فيها
+  hooks/      # hooks عامة تستخدم بأكثر من مكان
+  lib/        # إعدادات مكتبات (axios..)
+  pages/      # صفحات التطبيق
+  utils/      # دوال مساعدة عامة
+```
+
+## الأوامر
+
+- `npm run dev` — تشغيل بيئة التطوير
+- `npm run build` — بناء نسخة الإنتاج
+- `npm run lint` — فحص الكود
+- `npm run preview` — معاينة نسخة الإنتاج محلياً
