@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { UserPlus } from "lucide-react";
-import { useUsers } from "@/pages/UsersPage/useUsers";
+import { useUsers } from "./useUsers";
 import UsersTable from "@/features/users/UsersTable";
 import AddUserModal from "@/features/users/AddUserModal";
 import DeleteUserModal from "@/features/users/DeleteUserModal";
