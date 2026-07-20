@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ChevronsUpDown, Plus } from "lucide-react";
+import { ChevronsUpDown, Plus, Users } from "lucide-react";
 
 import {
   DropdownMenu,
@@ -22,11 +22,11 @@ export function TeamSwitcher() {
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
               <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                logo
+                <Users className="size-4" />
               </div>
               <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-semibold">test</span>
-                <span className="truncate text-xs">teeer</span>
+                <span className="truncate font-semibold">نظام إدارة المستخدمين</span>
+                <span className="truncate text-xs">لوحة التحكم</span>
               </div>
             </SidebarMenuButton>
           </DropdownMenuTrigger>

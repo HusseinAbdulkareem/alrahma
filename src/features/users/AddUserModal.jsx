@@ -4,15 +4,21 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { validateUserForm } from "@/pages/users/schema";
 
 export default function AddUserModal({ open, onClose, onAdd }) {
   const [form, setForm] = useState({ name: "", email: "", role: "مستخدم" });
+  const [errors, setErrors] = useState({});
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!form.name || !form.email) return;
+    const validationErrors = validateUserForm(form);
+    setErrors(validationErrors);
+    if (Object.keys(validationErrors).length > 0) return;
+
     onAdd(form);
     setForm({ name: "", email: "", role: "مستخدم" });
+    setErrors({});
   };
 
   return (
@@ -30,6 +36,7 @@ export default function AddUserModal({ open, onClose, onAdd }) {
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
             />
+            {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
           </div>
 
           <div className="space-y-2">
@@ -40,6 +47,7 @@ export default function AddUserModal({ open, onClose, onAdd }) {
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
             />
+            {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
           </div>
 
           <div className="space-y-2">
