@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { CalendarClock, HandCoins, Home, Stethoscope, Settings, Tags, UserCog } from "lucide-react";
+import { CalendarClock, ScrollText, HandCoins, Home, Stethoscope, Settings, Tags, UserCog } from "lucide-react";
 
 const HomePage = lazy(() => import("@/pages/admin/home/HomePage"));
 const DoctorsPage = lazy(() => import("@/pages/admin/doctors/DoctorsPage"));
@@ -11,6 +11,7 @@ const SettingsPage = lazy(() => import("@/pages/admin/settings/SettingsPage"));
 const SettlementsPage = lazy(
   () => import("@/pages/admin/settlements/SettlementsPage"),
 );
+const AuditPage = lazy(() => import("@/pages/admin/audit/AuditPage"));
 const ServicesPage = lazy(() => import("@/pages/admin/services/ServicesPage"));
 
 const HandleRoutes = () => {
@@ -50,6 +51,12 @@ const HandleRoutes = () => {
       component: StaffPage,
       icon: UserCog,
       name: "الموظفون والصلاحيات",
+    },
+    {
+      path: "/audit",
+      component: AuditPage,
+      icon: ScrollText,
+      name: "سجل العمليات",
     },
     {
       path: "/settings",
