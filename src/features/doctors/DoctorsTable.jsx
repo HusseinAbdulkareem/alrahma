@@ -10,8 +10,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
-
-const formatIQD = (amount) => `${amount.toLocaleString("en-US")} د.ع`;
+import { formatIQD } from "@/lib/utils";
 
 export default function DoctorsTable({ doctors, branches, onEdit, onDelete }) {
   const branchName = (id) => branches.find((b) => b.id === id)?.name;

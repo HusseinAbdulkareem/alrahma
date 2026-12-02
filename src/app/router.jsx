@@ -1,7 +1,7 @@
 import { lazy } from "react";
 import { Building2, Home, Stethoscope, Tags } from "lucide-react";
 
-const HomePage = lazy(() => import("@/pages/Home"));
+const HomePage = lazy(() => import("@/pages/home/HomePage"));
 const DoctorsPage = lazy(() => import("@/pages/doctors/DoctorsPage"));
 const BranchesPage = lazy(() => import("@/pages/branches/BranchesPage"));
 const ServicesPage = lazy(() => import("@/pages/services/ServicesPage"));
