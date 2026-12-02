@@ -11,6 +11,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import FormField from "@/components/shared/FormField";
+import NumberInput from "@/components/shared/NumberInput";
 import { validateDoctor } from "@/pages/doctors/schema";
 
 const emptyForm = {
@@ -18,8 +19,8 @@ const emptyForm = {
   specialty: "",
   phone: "",
   branchIds: [],
-  consultationShare: "",
-  servicesShare: "",
+  consultationFee: "",
+  clinicShare: "",
   isActive: true,
 };
 
@@ -28,8 +29,8 @@ function DoctorForm({ doctor, branches, onClose, onSubmit }) {
     doctor
       ? {
           ...doctor,
-          consultationShare: String(doctor.consultationShare),
-          servicesShare: String(doctor.servicesShare),
+          consultationFee: String(doctor.consultationFee),
+          clinicShare: String(doctor.clinicShare),
         }
       : emptyForm,
   );
@@ -106,27 +107,25 @@ function DoctorForm({ doctor, branches, onClose, onSubmit }) {
 
       <div className="grid grid-cols-2 gap-3">
         <FormField
-          label="نسبة المجمع من الكشفية %"
-          htmlFor="consultationShare"
-          error={errors.consultationShare}
+          label="سعر الكشفية (د.ع)"
+          htmlFor="consultationFee"
+          error={errors.consultationFee}
         >
-          <Input
-            id="consultationShare"
-            inputMode="decimal"
-            value={form.consultationShare}
-            onChange={(e) => setField("consultationShare", e.target.value)}
+          <NumberInput
+            id="consultationFee"
+            value={form.consultationFee}
+            onValueChange={(value) => setField("consultationFee", value)}
           />
         </FormField>
         <FormField
-          label="نسبة المجمع من الخدمات %"
-          htmlFor="servicesShare"
-          error={errors.servicesShare}
+          label="حصة المجمع منها (د.ع)"
+          htmlFor="clinicShare"
+          error={errors.clinicShare}
         >
-          <Input
-            id="servicesShare"
-            inputMode="decimal"
-            value={form.servicesShare}
-            onChange={(e) => setField("servicesShare", e.target.value)}
+          <NumberInput
+            id="clinicShare"
+            value={form.clinicShare}
+            onValueChange={(value) => setField("clinicShare", value)}
           />
         </FormField>
       </div>
@@ -164,7 +163,7 @@ export default function DoctorFormModal({
         <DialogHeader className="text-right sm:text-right">
           <DialogTitle>{doctor ? "تعديل طبيب" : "إضافة طبيب"}</DialogTitle>
           <DialogDescription>
-            نسبة المجمع هي النسبة اللي ياخذها المجمع من كل كشفية أو خدمة.
+            حصة المجمع هي المبلغ اللي ياخذه المجمع من كل كشفية، والباقي للطبيب.
           </DialogDescription>
         </DialogHeader>
         <DoctorForm

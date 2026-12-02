@@ -14,8 +14,8 @@ const initialDoctors = [
     specialty: "باطنية",
     phone: "07701234567",
     branchIds: [1],
-    consultationShare: 30,
-    servicesShare: 20,
+    consultationFee: 25000,
+    clinicShare: 5000,
     isActive: true,
   },
   {
@@ -24,8 +24,8 @@ const initialDoctors = [
     specialty: "أطفال",
     phone: "07801234567",
     branchIds: [1, 2],
-    consultationShare: 25,
-    servicesShare: 25,
+    consultationFee: 20000,
+    clinicShare: 5000,
     isActive: true,
   },
   {
@@ -34,8 +34,8 @@ const initialDoctors = [
     specialty: "عظام",
     phone: "07901234567",
     branchIds: [2],
-    consultationShare: 35,
-    servicesShare: 30,
+    consultationFee: 30000,
+    clinicShare: 10000,
     isActive: false,
   },
 ];

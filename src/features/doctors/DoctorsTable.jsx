@@ -11,6 +11,8 @@ import {
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
 
+const formatIQD = (amount) => `${amount.toLocaleString("en-US")} د.ع`;
+
 export default function DoctorsTable({ doctors, branches, onEdit, onDelete }) {
   const branchName = (id) => branches.find((b) => b.id === id)?.name;
 
@@ -21,7 +23,7 @@ export default function DoctorsTable({ doctors, branches, onEdit, onDelete }) {
           <TableRow>
             <TableHead className="text-right">الطبيب</TableHead>
             <TableHead className="text-right">الفروع</TableHead>
-            <TableHead className="text-right">نسبة المجمع</TableHead>
+            <TableHead className="text-right">الكشفية</TableHead>
             <TableHead className="text-right">الحالة</TableHead>
             <TableHead className="text-right w-24">إجراءات</TableHead>
           </TableRow>
@@ -52,9 +54,9 @@ export default function DoctorsTable({ doctors, branches, onEdit, onDelete }) {
                 </div>
               </TableCell>
               <TableCell className="text-sm">
-                <div>كشفية: {doctor.consultationShare}%</div>
+                <div>الكشفية: {formatIQD(doctor.consultationFee)}</div>
                 <div className="text-muted-foreground">
-                  خدمات: {doctor.servicesShare}%
+                  حصة المجمع: {formatIQD(doctor.clinicShare)}
                 </div>
               </TableCell>
               <TableCell>

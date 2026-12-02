@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import FormField from "@/components/shared/FormField";
+import NumberInput from "@/components/shared/NumberInput";
 import {
   categories,
   currencies,
@@ -79,11 +80,11 @@ function ServiceForm({ service, onClose, onSubmit }) {
 
       <div className="grid grid-cols-2 gap-3">
         <FormField label="السعر" htmlFor="price" error={errors.price}>
-          <Input
+          <NumberInput
             id="price"
-            inputMode="decimal"
+            decimal
             value={form.price}
-            onChange={(e) => setField("price", e.target.value)}
+            onValueChange={(value) => setField("price", value)}
           />
         </FormField>
         <FormField label="العملة" htmlFor="currency" error={errors.currency}>
