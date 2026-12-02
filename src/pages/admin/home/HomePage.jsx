@@ -1,13 +1,23 @@
 import { CalendarCheck, Users, Wallet, Hourglass } from "lucide-react";
 import PageHeader from "@/components/shared/PageHeader";
 import StatCard from "@/components/shared/StatCard";
+import RevenueChart from "@/features/admin/home/RevenueChart";
 import TodayDoctorsTable from "@/features/admin/home/TodayDoctorsTable";
 import NoShowList from "@/features/admin/home/NoShowList";
 import { formatIQD } from "@/lib/utils";
 import { useHome } from "./useHome";
 
 export default function HomePage() {
-  const { stats, rows, noShowPatients } = useHome();
+  const {
+    stats,
+    revenuePeriod,
+    setRevenuePeriod,
+    revenuePeriods,
+    revenueDaily,
+    revenueTotal,
+    rows,
+    noShowPatients,
+  } = useHome();
 
   return (
     <div className="space-y-4">
@@ -35,6 +45,14 @@ export default function HomePage() {
           hint={`من أصل ${formatIQD(stats.expected)}`}
         />
       </div>
+
+      <RevenueChart
+        daily={revenueDaily}
+        total={revenueTotal}
+        period={revenuePeriod}
+        periods={revenuePeriods}
+        onPeriodChange={setRevenuePeriod}
+      />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="lg:col-span-2">
