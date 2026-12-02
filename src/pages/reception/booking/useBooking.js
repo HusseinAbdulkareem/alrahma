@@ -4,13 +4,13 @@ import {
   doctorOptions,
   initialSchedules,
 } from "@/pages/admin/schedules/useSchedules";
+import { buildSlots } from "@/lib/slots";
 import { initialPatients } from "@/pages/reception/patients/usePatients";
 import { TODAY, payModes, validateBooking } from "./schema";
 
 // الدمي داتا (تنحذف لما يجهز الباك إند)
 const doctorFees = { 1: 25000, 2: 20000, 3: 30000 };
 const DEPOSIT = 5000; // مبلغ المقدّم من صفحة السياسات
-const SLOT_MINUTES = 15; // تجريبي: ثابت لحد ما تتحدد مدة الكشف لكل طبيب
 
 // مواعيد محجوزة سابقًا: "الطبيب|التاريخ|الوقت"
 const initialTaken = [
@@ -19,15 +19,6 @@ const initialTaken = [
   "3|2026-12-02|10:00",
   "3|2026-12-02|10:30",
 ];
-
-const dayKeys = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
-
-const toMinutes = (time) => {
-  const [h, m] = time.split(":").map(Number);
-  return h * 60 + m;
-};
-const toTime = (minutes) =>
-  `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
 
 const emptyForm = {
   patientId: "",
@@ -54,24 +45,12 @@ export function useBooking() {
   };
 
   // المواعيد من دوام الطبيب بذلك اليوم
-  const dayKey = form.date ? dayKeys[new Date(`${form.date}T12:00:00`).getDay()] : null;
-  const shifts = form.doctorId
-    ? initialSchedules.filter(
-        (s) => s.doctorId === Number(form.doctorId) && s.day === dayKey,
-      )
-    : [];
-  const slots = shifts.flatMap((shift) => {
-    const result = [];
-    for (let t = toMinutes(shift.from); t + SLOT_MINUTES <= toMinutes(shift.to); t += SLOT_MINUTES) {
-      const time = toTime(t);
-      result.push({
-        time,
-        taken: taken.includes(`${form.doctorId}|${form.date}|${time}`),
-      });
-    }
-    return result;
+  const { slots, hasShift } = buildSlots({
+    schedules: initialSchedules,
+    doctorId: form.doctorId,
+    date: form.date,
+    isTaken: (time) => taken.includes(`${form.doctorId}|${form.date}|${time}`),
   });
-  const hasShift = shifts.length > 0;
 
   const fee = form.doctorId ? doctorFees[form.doctorId] : 0;
   const payNow = { later: 0, deposit: DEPOSIT, full: fee }[form.payMode];

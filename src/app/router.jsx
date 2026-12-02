@@ -1,6 +1,7 @@
 import { lazy, useContext } from "react";
 import {
   CalendarClock,
+  CalendarDays,
   CalendarPlus,
   HandCoins,
   Home,
@@ -31,6 +32,9 @@ const SettingsPage = lazy(() => import("@/pages/admin/settings/SettingsPage"));
 // الاستقبال
 const QueuePage = lazy(() => import("@/pages/reception/queue/QueuePage"));
 const BookingPage = lazy(() => import("@/pages/reception/booking/BookingPage"));
+const AppointmentsPage = lazy(
+  () => import("@/pages/reception/appointments/AppointmentsPage"),
+);
 const PatientsPage = lazy(
   () => import("@/pages/reception/patients/PatientsPage"),
 );
@@ -94,6 +98,12 @@ const useHandleRoutes = () => {
         component: BookingPage,
         icon: CalendarPlus,
         name: "حجز موعد",
+      },
+      {
+        path: "/appointments",
+        component: AppointmentsPage,
+        icon: CalendarDays,
+        name: "المواعيد",
       },
       {
         path: "/patients",
