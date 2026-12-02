@@ -6,11 +6,10 @@ import {
 } from "@/pages/admin/schedules/useSchedules";
 import { buildSlots } from "@/lib/slots";
 import { initialPatients } from "@/pages/reception/patients/usePatients";
-import { TODAY, payModes, validateBooking } from "./schema";
+import { TODAY, validateBooking } from "./schema";
 
 // الدمي داتا (تنحذف لما يجهز الباك إند)
 const doctorFees = { 1: 25000, 2: 20000, 3: 30000 };
-const DEPOSIT = 5000; // مبلغ المقدّم من صفحة السياسات
 
 // مواعيد محجوزة سابقًا: "الطبيب|التاريخ|الوقت"
 const initialTaken = [
@@ -26,7 +25,6 @@ const emptyForm = {
   date: TODAY,
   visitType: "new",
   time: "",
-  payMode: "later",
 };
 
 export function useBooking() {
@@ -53,7 +51,6 @@ export function useBooking() {
   });
 
   const fee = form.doctorId ? doctorFees[form.doctorId] : 0;
-  const payNow = { later: 0, deposit: DEPOSIT, full: fee }[form.payMode];
 
   const submit = (e) => {
     e.preventDefault();
@@ -83,7 +80,5 @@ export function useBooking() {
     slots,
     hasShift,
     fee,
-    payNow,
-    payModes,
   };
 }

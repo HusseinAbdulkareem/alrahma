@@ -26,8 +26,6 @@ export default function BookingPage() {
     slots,
     hasShift,
     fee,
-    payNow,
-    payModes,
   } = useBooking();
 
   return (
@@ -118,30 +116,13 @@ export default function BookingPage() {
       </section>
 
       <section className="space-y-4 rounded-lg border bg-card p-5">
-        <FormField label="الدفع" htmlFor="payMode" error={errors.payMode}>
-          <Select
-            value={form.payMode}
-            onValueChange={(v) => setField("payMode", v)}
-          >
-            <SelectTrigger id="payMode" dir="rtl" className="sm:max-w-sm">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent dir="rtl">
-              {payModes.map((p) => (
-                <SelectItem key={p.value} value={p.value}>
-                  {p.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </FormField>
-
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="text-sm text-muted-foreground">
-            الكشفية: {fee ? formatIQD(fee) : "—"} · يُستلم الآن:{" "}
+            الكشفية:{" "}
             <span className="font-semibold text-foreground">
-              {formatIQD(payNow)}
-            </span>
+              {fee ? formatIQD(fee) : "—"}
+            </span>{" "}
+            · المريض يدفعها عند الحسابات
           </div>
           <Button type="submit">تأكيد الحجز</Button>
         </div>

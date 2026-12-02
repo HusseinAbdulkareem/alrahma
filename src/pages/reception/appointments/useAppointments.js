@@ -83,7 +83,7 @@ export function useAppointments() {
     : isLate
       ? `باقي أقل من ${CANCEL_WINDOW_HOURS} ساعة على الموعد: الإلغاء يُحسب غياب على المريض${cancelTarget.paid ? " ولا يُرجع المبلغ المدفوع" : ""}.`
       : refund
-        ? `راح يرجع للمريض ${formatIQD(refund)}.`
+        ? `المريض راح يستلم ${formatIQD(refund)} من الحسابات.`
         : "ما أكو مبلغ مدفوع للإرجاع.";
 
   const cancelAppointment = () => {

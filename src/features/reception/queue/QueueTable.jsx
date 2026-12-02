@@ -1,4 +1,4 @@
-import { AlertTriangle, Banknote, LogIn, UserX } from "lucide-react";
+import { LogIn, UserX } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,7 +13,7 @@ import EmptyState from "@/components/ui-states/EmptyState";
 import { formatTime } from "@/lib/utils";
 import { statuses } from "@/pages/reception/queue/schema";
 
-function Actions({ row, onCheckIn, onEmergency, onNoShow }) {
+function Actions({ row, onCheckIn, onNoShow }) {
   if (row.status === "booked") {
     return (
       <div className="flex gap-1">
@@ -33,43 +33,24 @@ function Actions({ row, onCheckIn, onEmergency, onNoShow }) {
       </div>
     );
   }
-  if (row.status === "waiting" && !row.isEmergency) {
-    return (
-      <Button
-        size="sm"
-        variant="outline"
-        className="text-destructive hover:text-destructive"
-        onClick={() => onEmergency(row)}
-      >
-        <AlertTriangle className="h-4 w-4 ml-1" />
-        حالة طارئة
-      </Button>
-    );
-  }
   return <span className="text-muted-foreground">—</span>;
 }
 
-function Payment({ row, onPay }) {
-  if (row.paid) {
-    return <Badge className="bg-success/15 text-success">مدفوع</Badge>;
-  }
+function Payment({ row }) {
   if (row.status === "noShow") {
     return <span className="text-muted-foreground">—</span>;
   }
-  return (
-    <Button size="sm" variant="outline" onClick={() => onPay(row)}>
-      <Banknote className="h-4 w-4 ml-1" />
-      استلام الدفع
-    </Button>
+  return row.paid ? (
+    <Badge className="bg-success/15 text-success">مدفوع</Badge>
+  ) : (
+    <Badge className="bg-muted text-muted-foreground">بانتظار الدفع</Badge>
   );
 }
 
 export default function QueueTable({
   rows,
   onCheckIn,
-  onEmergency,
   onNoShow,
-  onPay,
 }) {
   return (
     <div className="rounded-lg border bg-card">
@@ -105,11 +86,6 @@ export default function QueueTable({
                 <TableCell>
                   <div className="flex items-center gap-2">
                     <span className="font-semibold">{row.patient}</span>
-                    {row.isEmergency && (
-                      <Badge className="bg-destructive text-destructive-foreground">
-                        طارئ
-                      </Badge>
-                    )}
                   </div>
                 </TableCell>
                 <TableCell className="text-sm">{row.doctor.name}</TableCell>
@@ -122,13 +98,12 @@ export default function QueueTable({
                   </Badge>
                 </TableCell>
                 <TableCell>
-                  <Payment row={row} onPay={onPay} />
+                  <Payment row={row} />
                 </TableCell>
                 <TableCell>
                   <Actions
                     row={row}
                     onCheckIn={onCheckIn}
-                    onEmergency={onEmergency}
                     onNoShow={onNoShow}
                   />
                 </TableCell>

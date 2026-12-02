@@ -12,7 +12,6 @@ import StatCard from "@/components/shared/StatCard";
 import ConfirmDialog from "@/components/shared/ConfirmDialog";
 import QueueTable from "@/features/reception/queue/QueueTable";
 import WalkInModal from "@/features/reception/queue/WalkInModal";
-import { formatIQD } from "@/lib/utils";
 import { useQueue } from "./useQueue";
 
 export default function QueuePage() {
@@ -25,15 +24,10 @@ export default function QueuePage() {
     rows,
     counts,
     checkIn,
-    markEmergency,
     noShowTarget,
     confirmNoShow,
     cancelNoShow,
     markNoShow,
-    payTarget,
-    confirmPay,
-    cancelPay,
-    markPaid,
     walkInOpen,
     openWalkIn,
     closeWalkIn,
@@ -78,9 +72,7 @@ export default function QueuePage() {
       <QueueTable
         rows={rows}
         onCheckIn={checkIn}
-        onEmergency={markEmergency}
         onNoShow={confirmNoShow}
-        onPay={confirmPay}
       />
 
       <WalkInModal
@@ -100,15 +92,6 @@ export default function QueuePage() {
         onCancel={cancelNoShow}
       />
 
-      <ConfirmDialog
-        open={!!payTarget}
-        title="استلام الدفع"
-        description={`استلام ${payTarget ? formatIQD(payTarget.doctor.fee) : ""} من ${payTarget?.patient ?? ""}؟`}
-        confirmLabel="تأكيد الاستلام"
-        variant="default"
-        onConfirm={markPaid}
-        onCancel={cancelPay}
-      />
     </div>
   );
 }

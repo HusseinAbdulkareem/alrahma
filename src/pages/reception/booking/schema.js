@@ -7,12 +7,6 @@ export const visitTypes = [
   { value: "followUp", label: "مراجعة" },
 ];
 
-export const payModes = [
-  { value: "later", label: "يدفع عند الوصول بالمجمع" },
-  { value: "deposit", label: "مقدّم للحجز" },
-  { value: "full", label: "الكشفية كاملة نقدًا" },
-];
-
 export const bookingSchema = z.object({
   patientId: z.string().min(1, "اختر المريض"),
   doctorId: z.string().min(1, "اختر الطبيب"),
@@ -25,7 +19,6 @@ export const bookingSchema = z.object({
     { error: "اختر نوع الزيارة" },
   ),
   time: z.string().regex(/^\d{2}:\d{2}$/, "اختر موعدًا من المواعيد الفاضية"),
-  payMode: z.enum(payModes.map((p) => p.value)),
 });
 
 export function validateBooking(form) {

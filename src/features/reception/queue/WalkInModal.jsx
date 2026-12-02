@@ -19,7 +19,7 @@ import {
 import FormField from "@/components/shared/FormField";
 import { validateWalkIn } from "@/pages/reception/queue/schema";
 
-const emptyForm = { patientId: "", doctorId: "", isEmergency: false };
+const emptyForm = { patientId: "", doctorId: "" };
 
 function WalkInForm({ patients, doctors, onClose, onSubmit }) {
   const [form, setForm] = useState(emptyForm);
@@ -75,16 +75,6 @@ function WalkInForm({ patients, doctors, onClose, onSubmit }) {
         </Select>
       </FormField>
 
-      <Label className="flex cursor-pointer items-center gap-2">
-        <input
-          type="checkbox"
-          className="h-4 w-4 accent-primary"
-          checked={form.isEmergency}
-          onChange={(e) => setField("isEmergency", e.target.checked)}
-        />
-        حالة طارئة (تدخل أول الطابور)
-      </Label>
-
       <DialogFooter className="gap-2 sm:space-x-0">
         <Button type="submit">إضافة للطابور</Button>
         <Button type="button" variant="outline" onClick={onClose}>
@@ -108,8 +98,8 @@ export default function WalkInModal({
         <DialogHeader className="text-right sm:text-right">
           <DialogTitle>مراجع بدون موعد</DialogTitle>
           <DialogDescription>
-            يدخل الطابور بعد أصحاب المواعيد، إلا إذا كانت حالة طارئة. المريض
-            الجديد سجّله أول من صفحة المرضى.
+            يدخل الطابور بعد أصحاب المواعيد. المريض الجديد سجّله أول من صفحة
+            المرضى.
           </DialogDescription>
         </DialogHeader>
         <WalkInForm

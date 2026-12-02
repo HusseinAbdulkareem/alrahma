@@ -12,7 +12,6 @@ export const statuses = {
 export const walkInSchema = z.object({
   patientId: z.string().min(1, "اختر المريض"),
   doctorId: z.string().min(1, "اختر الطبيب"),
-  isEmergency: z.boolean(),
 });
 
 export function validateWalkIn(form) {
