@@ -2,4 +2,5 @@
 export const USER_TYPES = {
   admin: "المدير",
   reception: "موظف الاستقبال",
+  accountant: "المحاسب",
 };

@@ -12,6 +12,7 @@ import {
   Tags,
   UserCog,
   Users,
+  Wallet,
 } from "lucide-react";
 import { Context } from "@/hooks/Context";
 
@@ -37,6 +38,11 @@ const AppointmentsPage = lazy(
 );
 const PatientsPage = lazy(
   () => import("@/pages/reception/patients/PatientsPage"),
+);
+
+// المحاسب
+const PaymentsPage = lazy(
+  () => import("@/pages/accountant/payments/PaymentsPage"),
 );
 
 const useHandleRoutes = () => {
@@ -110,6 +116,18 @@ const useHandleRoutes = () => {
         component: PatientsPage,
         icon: Users,
         name: "المرضى",
+      },
+    ];
+  }
+
+  if (userType === "accountant") {
+    return [
+      { path: "/", component: PaymentsPage, icon: Wallet, name: "المدفوعات" },
+      {
+        path: "/settlements",
+        component: SettlementsPage,
+        icon: HandCoins,
+        name: "مستحقات الأطباء",
       },
     ];
   }
