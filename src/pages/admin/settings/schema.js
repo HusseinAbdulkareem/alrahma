@@ -19,7 +19,6 @@ export const policiesSchema = z.object({
   cancelWindowHours: whole("مهلة الإلغاء", 0, 72),
   noShowLimit: whole("عدد الغيابات", 1, 10),
   noShowBlockDays: whole("مدة التقييد", 1, 365),
-  prescriptionValidityDays: whole("صلاحية الوصفة", 1, 365),
 });
 
 export function validatePolicies(form) {

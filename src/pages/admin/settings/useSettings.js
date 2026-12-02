@@ -8,7 +8,6 @@ const initialPolicies = {
   cancelWindowHours: 2,
   noShowLimit: 3,
   noShowBlockDays: 30,
-  prescriptionValidityDays: 30,
 };
 
 const toForm = (policies) =>
