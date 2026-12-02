@@ -8,18 +8,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
+import { formatDateTime } from "@/lib/utils";
 import { actions } from "@/pages/admin/audit/schema";
 
 const findAction = (value) => actions.find((a) => a.value === value);
-
-// "2026-12-02T09:05" -> "02/12/2026 - 9:05 ص"
-const formatDateTime = (iso) => {
-  const [date, time] = iso.split("T");
-  const [year, month, day] = date.split("-");
-  const [hours, minutes] = time.split(":").map(Number);
-  const period = hours < 12 ? "ص" : "م";
-  return `${day}/${month}/${year} - ${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${period}`;
-};
 
 export default function AuditTable({ rows }) {
   return (

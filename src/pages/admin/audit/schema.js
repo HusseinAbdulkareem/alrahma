@@ -6,3 +6,10 @@ export const actions = [
   { value: "delete", label: "حذف", className: "bg-destructive/10 text-destructive" },
   { value: "payment", label: "دفعة / صرف", className: "bg-warning/15 text-warning" },
 ];
+
+// سبب السماح للمستخدم بفتح الملف
+export const accessBasis = {
+  appointment: "موعد اليوم",
+  previous: "كشف سابق",
+  manager: "صلاحية المدير",
+};

@@ -13,8 +13,9 @@ export default function HomePage() {
     revenuePeriod,
     setRevenuePeriod,
     revenuePeriods,
-    revenueDaily,
-    revenueTotal,
+    revenueSeries,
+    revenueExpected,
+    revenueCollected,
     rows,
     noShowPatients,
   } = useHome();
@@ -47,8 +48,9 @@ export default function HomePage() {
       </div>
 
       <RevenueChart
-        daily={revenueDaily}
-        total={revenueTotal}
+        series={revenueSeries}
+        expected={revenueExpected}
+        collected={revenueCollected}
         period={revenuePeriod}
         periods={revenuePeriods}
         onPeriodChange={setRevenuePeriod}

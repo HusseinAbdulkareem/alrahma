@@ -12,7 +12,7 @@ export default function SettingsPage() {
     <form onSubmit={save} className="space-y-4">
       <PageHeader
         title="السياسات والإعدادات"
-        subtitle="قواعد الحجز والإلغاء والغياب"
+        subtitle="قواعد الحجز والإلغاء والغياب والدفع"
         action={
           <div className="flex gap-2">
             <Button type="button" variant="outline" disabled={!isDirty} onClick={reset}>
@@ -68,6 +68,19 @@ export default function SettingsPage() {
           label="مدة التقييد"
           unit="يوم"
           hint="المدة اللي ما يقدر المريض يحجز خلالها."
+        />
+      </PolicySection>
+
+      <PolicySection
+        title="الدفع المقدّم"
+        description="مبلغ يدفعه المريض عند الحجز بالموقع، والباقي يدفعه بالمجمع."
+      >
+        <PolicyField
+          {...field}
+          name="depositAmount"
+          label="مبلغ المقدّم"
+          unit="د.ع"
+          hint="اكتب 0 إذا ما تريد مقدّم. يرجع للمريض إذا ألغى بالوقت المسموح."
         />
       </PolicySection>
     </form>

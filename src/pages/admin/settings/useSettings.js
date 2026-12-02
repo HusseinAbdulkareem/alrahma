@@ -8,6 +8,7 @@ const initialPolicies = {
   cancelWindowHours: 2,
   noShowLimit: 3,
   noShowBlockDays: 30,
+  depositAmount: 5000,
 };
 
 const toForm = (policies) =>

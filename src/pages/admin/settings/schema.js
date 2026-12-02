@@ -19,6 +19,7 @@ export const policiesSchema = z.object({
   cancelWindowHours: whole("مهلة الإلغاء", 0, 72),
   noShowLimit: whole("عدد الغيابات", 1, 10),
   noShowBlockDays: whole("مدة التقييد", 1, 365),
+  depositAmount: whole("مبلغ المقدم", 0, 1000000),
 });
 
 export function validatePolicies(form) {
