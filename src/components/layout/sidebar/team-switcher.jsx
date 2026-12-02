@@ -1,10 +1,4 @@
-import * as React from "react";
-import { ChevronsUpDown, Plus, Users } from "lucide-react";
-
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { Stethoscope } from "lucide-react";
 import {
   SidebarMenu,
   SidebarMenuButton,
@@ -15,22 +9,15 @@ export function TeamSwitcher() {
   return (
     <SidebarMenu>
       <SidebarMenuItem>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <SidebarMenuButton
-              size="lg"
-              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
-            >
-              <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                <Users className="size-4" />
-              </div>
-              <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-semibold">نظام إدارة المستخدمين</span>
-                <span className="truncate text-xs">لوحة التحكم</span>
-              </div>
-            </SidebarMenuButton>
-          </DropdownMenuTrigger>
-        </DropdownMenu>
+        <SidebarMenuButton size="lg" className="cursor-default">
+          <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+            <Stethoscope className="size-4" />
+          </div>
+          <div className="grid flex-1 text-right text-sm leading-tight">
+            <span className="truncate font-semibold">مجمع الرحمة الطبي</span>
+            <span className="truncate text-xs opacity-70">لوحة التحكم</span>
+          </div>
+        </SidebarMenuButton>
       </SidebarMenuItem>
     </SidebarMenu>
   );

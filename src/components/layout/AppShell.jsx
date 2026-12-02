@@ -38,9 +38,9 @@ export default function AppShell({ children }) {
   });
 
   return (
-    <SidebarProvider>
+    <SidebarProvider dir="ltr">
       <SidebarInset>
-        <header className="sticky top-0 z-50 flex h-16 shrink-0 items-center gap-2 border-b px-4 bg-background">
+        <header dir="rtl" className="sticky top-0 z-50 flex h-16 shrink-0 items-center gap-2 border-b px-4 bg-background">
           {/* Theme toggle  */}
           <div className="flex items-center gap-1 rounded-lg bg-muted p-1">
             <button
@@ -64,10 +64,10 @@ export default function AppShell({ children }) {
               <Moon className="h-4 w-4" />
             </button>
           </div>
-          <SidebarTrigger className="-ml-1" />
+          <SidebarTrigger className="-me-1" />
           <Separator
             orientation="vertical"
-            className="mr-2 data-[orientation=vertical]:h-4"
+            className="me-2 data-[orientation=vertical]:h-4"
           />
           <Breadcrumb>
             <BreadcrumbList>
@@ -97,7 +97,7 @@ export default function AppShell({ children }) {
         </header>
         <div className="flex-1 overflow-auto">{children}</div>
       </SidebarInset>
-      <AppSidebar side="right" />
+      <AppSidebar side="right" dir="rtl" />
     </SidebarProvider>
   );
 }

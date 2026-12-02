@@ -1,110 +1,45 @@
-import * as React from "react";
+import { Link, useLocation } from "react-router-dom";
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import { Link } from "react-router-dom";
-import { ChevronDown } from "lucide-react";
 import { NavUser } from "@/components/layout/sidebar/nav-user";
-import HandleRoutes from "@/app/router";
 import { TeamSwitcher } from "@/components/layout/sidebar/team-switcher";
+import HandleRoutes from "@/app/router";
 
 export function AppSidebar({ ...props }) {
-  const allRoutes = HandleRoutes();
-  const sidebarItems = allRoutes.filter(
-    (route) => route.name && (route.path || route.type === "header"),
-  );
-  const [openDropdown, setOpenDropdown] = React.useState(null);
+  const { pathname } = useLocation();
+  const items = HandleRoutes().filter((route) => route.name);
 
   return (
-    <Sidebar {...props} dir="ltr">
+    <Sidebar {...props}>
       <SidebarHeader>
         <TeamSwitcher />
       </SidebarHeader>
 
-      {/* المحتوى */}
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel> Dashboard </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {sidebarItems.map((item, index) => {
-                if (item.type === "header") {
-                  return (
-                    <div
-                      key={index}
-                      className="px-2 py-2 font-medium mr-  underline"
-                    >
-                      <h3 className="text-[12px]  text-muted-foreground">
-                        {item.name}
-                      </h3>
-                    </div>
-                  );
-                }
-
-                const isActive = location.pathname === item.path;
+              {items.map((item) => {
                 const Icon = item.icon;
-                // إذا كان هناك عناصر فرعية (items) اعرضها كدروب داون
-                if (item.items && item.items.length > 0) {
-                  const isOpen = openDropdown === item.path;
-                  return (
-                    <SidebarMenuItem key={item.path}>
-                      <SidebarMenuButton
-                        asChild
-                        isActive={isActive}
-                        onClick={() =>
-                          setOpenDropdown(isOpen ? null : item.path)
-                        }
-                        aria-expanded={isOpen}
-                      >
-                        <div className="flex items-center gap-3 w-full">
-                          <Icon className="h-4 w-4" />
-                          <span className="font-medium">{item.name}</span>
-                          <ChevronDown
-                            className={`ml-auto transition-transform duration-200 ${isOpen ? "rotate-180" : "rotate-0"}`}
-                          />
-                        </div>
-                      </SidebarMenuButton>
-                      {isOpen && (
-                        <SidebarMenuSub>
-                          {item.items.map((subItem) => (
-                            <SidebarMenuSubItem key={subItem.url}>
-                              <SidebarMenuSubButton asChild>
-                                <Link
-                                  to={subItem.url}
-                                  className="flex items-center gap-3"
-                                >
-                                  <span className="font-medium">
-                                    {subItem.title}
-                                  </span>
-                                </Link>
-                              </SidebarMenuSubButton>
-                            </SidebarMenuSubItem>
-                          ))}
-                        </SidebarMenuSub>
-                      )}
-                    </SidebarMenuItem>
-                  );
-                }
-
                 return (
                   <SidebarMenuItem key={item.path}>
-                    <SidebarMenuButton asChild isActive={isActive}>
-                      <Link to={item.path} className="flex items-center gap-3">
-                        <Icon className="h-4 w-4" />
-                        <span className="font-medium">{item.name}</span>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={pathname === item.path}
+                    >
+                      <Link to={item.path}>
+                        <Icon className="size-4" />
+                        <span className="font-semibold">{item.name}</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -115,7 +50,6 @@ export function AppSidebar({ ...props }) {
         </SidebarGroup>
       </SidebarContent>
 
-      {/* معلومات المستخدم وتسجيل الخروج */}
       <SidebarFooter>
         <NavUser />
       </SidebarFooter>

@@ -4,66 +4,79 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    /* الهوية: أساسي 60% أزرق، ثانوي 30% كحلي، تجميلي 10% أحمر */
+    --background: 218 67% 98%;
+    --foreground: 225 45% 14%;
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --card-foreground: 225 45% 14%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
+    --popover-foreground: 225 45% 14%;
+    --primary: 221 71% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 225 65% 22%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 218 60% 95%;
+    --muted-foreground: 220 22% 45%;
+    --accent: 218 60% 94%;
+    --accent-foreground: 225 65% 22%;
+    --highlight: 354 68% 50%;
+    --highlight-foreground: 0 0% 100%;
+    --destructive: 0 66% 47%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 65% 34%;
+    --success-foreground: 0 0% 100%;
+    --warning: 40 82% 50%;
+    --warning-foreground: 30 100% 14%;
+    --border: 220 47% 89%;
+    --input: 220 47% 89%;
+    --ring: 221 71% 42%;
     --radius: 0.5rem;
-    /* shadcn/ui sidebar colors */
-    --sidebar: 240 4.8% 95.9%;
-    --sidebar-foreground: 240 6% 10%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 240 5.9% 90%;
-    --sidebar-ring: 240 4.9% 83.9%;
+
+    --sidebar-background: 225 65% 22%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 221 71% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 221 71% 42%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 225 50% 30%;
+    --sidebar-ring: 222 100% 68%;
   }
 
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    /* shadcn/ui sidebar colors */
-    --sidebar: 240 3.7% 15.9%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 0 0% 98%;
-    --sidebar-primary-foreground: 240 5.9% 10%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 240 4.9% 83.9%;
+    --background: 224 63% 12%;
+    --foreground: 221 70% 95%;
+    --card: 225 61% 18%;
+    --card-foreground: 221 70% 95%;
+    --popover: 225 61% 18%;
+    --popover-foreground: 221 70% 95%;
+    --primary: 222 100% 68%;
+    --primary-foreground: 224 63% 12%;
+    --secondary: 224 48% 28%;
+    --secondary-foreground: 221 70% 95%;
+    --muted: 225 55% 22%;
+    --muted-foreground: 221 40% 73%;
+    --accent: 225 55% 24%;
+    --accent-foreground: 221 70% 95%;
+    --highlight: 353 100% 68%;
+    --highlight-foreground: 224 63% 12%;
+    --destructive: 0 72% 60%;
+    --destructive-foreground: 224 63% 12%;
+    --success: 152 55% 48%;
+    --success-foreground: 224 63% 12%;
+    --warning: 40 90% 58%;
+    --warning-foreground: 30 100% 14%;
+    --border: 224 48% 28%;
+    --input: 224 48% 28%;
+    --ring: 222 100% 68%;
+
+    --sidebar-background: 225 65% 8%;
+    --sidebar-foreground: 221 70% 95%;
+    --sidebar-primary: 222 100% 68%;
+    --sidebar-primary-foreground: 224 63% 12%;
+    --sidebar-accent: 225 55% 22%;
+    --sidebar-accent-foreground: 221 70% 95%;
+    --sidebar-border: 224 48% 20%;
+    --sidebar-ring: 222 100% 68%;
   }
 }
 
@@ -72,6 +85,18 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
