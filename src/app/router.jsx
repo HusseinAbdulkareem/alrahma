@@ -1,5 +1,6 @@
 import { lazy, useContext } from "react";
 import {
+  BarChart3,
   CalendarClock,
   CalendarDays,
   CalendarPlus,
@@ -43,6 +44,9 @@ const PatientsPage = lazy(
 // المحاسب
 const PaymentsPage = lazy(
   () => import("@/pages/accountant/payments/PaymentsPage"),
+);
+const ReportsPage = lazy(
+  () => import("@/pages/accountant/reports/ReportsPage"),
 );
 
 const useHandleRoutes = () => {
@@ -128,6 +132,12 @@ const useHandleRoutes = () => {
         component: SettlementsPage,
         icon: HandCoins,
         name: "مستحقات الأطباء",
+      },
+      {
+        path: "/reports",
+        component: ReportsPage,
+        icon: BarChart3,
+        name: "التقارير",
       },
     ];
   }

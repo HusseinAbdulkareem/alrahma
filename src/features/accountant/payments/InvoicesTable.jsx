@@ -1,4 +1,4 @@
-import { Banknote, Undo2 } from "lucide-react";
+import { Banknote, Printer, Undo2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,7 +13,7 @@ import EmptyState from "@/components/ui-states/EmptyState";
 import { formatIQD } from "@/lib/utils";
 import { invoiceStatuses } from "@/pages/accountant/payments/schema";
 
-export default function InvoicesTable({ rows, onReceive, onRefund }) {
+export default function InvoicesTable({ rows, onReceive, onRefund, onPrint }) {
   return (
     <div className="rounded-lg border bg-card">
       <Table>
@@ -85,6 +85,17 @@ export default function InvoicesTable({ rows, onReceive, onRefund }) {
                       >
                         <Undo2 className="h-4 w-4 ml-1" />
                         استرجاع
+                      </Button>
+                    )}
+                    {row.lastReceipt && (
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        title="طباعة آخر وصل"
+                        aria-label="طباعة آخر وصل"
+                        onClick={() => onPrint(row.lastReceipt)}
+                      >
+                        <Printer className="h-4 w-4" />
                       </Button>
                     )}
                   </div>

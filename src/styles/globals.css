@@ -100,3 +100,23 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* طباعة الوصل: نخفي التطبيق وخلفية النافذة ونطبع الوصل بس */
+@media print {
+  #root,
+  body > div[data-state]:not([role="dialog"]),
+  [data-print-hide] {
+    display: none !important;
+  }
+  [role="dialog"].print-receipt {
+    position: static !important;
+    transform: none !important;
+    width: 80mm !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    animation: none !important;
+  }
+}

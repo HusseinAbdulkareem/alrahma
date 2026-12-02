@@ -1,4 +1,4 @@
-import { RotateCcw } from "lucide-react";
+import { Printer, RotateCcw } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,7 +13,7 @@ import EmptyState from "@/components/ui-states/EmptyState";
 import { formatDateTime } from "@/lib/utils";
 import { entryKinds } from "@/pages/accountant/payments/schema";
 
-function Action({ row, onReverse }) {
+function Action({ row, onReverse, onPrint }) {
   if (row.kind === "reversal") {
     return <span className="text-sm text-muted-foreground">تصحيح لعملية سابقة</span>;
   }
@@ -21,14 +21,20 @@ function Action({ row, onReverse }) {
     return <span className="text-sm text-muted-foreground">معكوسة</span>;
   }
   return (
-    <Button size="sm" variant="outline" onClick={() => onReverse(row)}>
-      <RotateCcw className="h-4 w-4 ml-1" />
-      عكس العملية
-    </Button>
+    <div className="flex gap-1">
+      <Button size="sm" variant="outline" onClick={() => onPrint(row)}>
+        <Printer className="h-4 w-4 ml-1" />
+        الوصل
+      </Button>
+      <Button size="sm" variant="ghost" onClick={() => onReverse(row)}>
+        <RotateCcw className="h-4 w-4 ml-1" />
+        عكس العملية
+      </Button>
+    </div>
   );
 }
 
-export default function LedgerTable({ rows, onReverse }) {
+export default function LedgerTable({ rows, onReverse, onPrint }) {
   return (
     <div className="rounded-lg border bg-card">
       <Table>
@@ -83,7 +89,7 @@ export default function LedgerTable({ rows, onReverse }) {
                   {row.note || "—"}
                 </TableCell>
                 <TableCell>
-                  <Action row={row} onReverse={onReverse} />
+                  <Action row={row} onReverse={onReverse} onPrint={onPrint} />
                 </TableCell>
               </TableRow>
             );

@@ -13,6 +13,7 @@ import StatCard from "@/components/shared/StatCard";
 import InvoicesTable from "@/features/accountant/payments/InvoicesTable";
 import LedgerTable from "@/features/accountant/payments/LedgerTable";
 import PaymentModal from "@/features/accountant/payments/PaymentModal";
+import ReceiptDialog from "@/features/accountant/payments/ReceiptDialog";
 import ReverseModal from "@/features/accountant/payments/ReverseModal";
 import { formatIQD } from "@/lib/utils";
 import { invoiceStatuses } from "./schema";
@@ -45,6 +46,9 @@ export default function PaymentsPage() {
     openReverse,
     closeReverse,
     saveReverse,
+    receipt,
+    openReceipt,
+    closeReceipt,
   } = usePayments();
 
   const isInvoices = tab === "invoices";
@@ -106,9 +110,14 @@ export default function PaymentsPage() {
           rows={invoiceRows}
           onReceive={openReceive}
           onRefund={openRefund}
+          onPrint={openReceipt}
         />
       ) : (
-        <LedgerTable rows={ledgerRows} onReverse={openReverse} />
+        <LedgerTable
+          rows={ledgerRows}
+          onReverse={openReverse}
+          onPrint={openReceipt}
+        />
       )}
 
       <PaymentModal
@@ -123,6 +132,8 @@ export default function PaymentsPage() {
         onClose={closeReverse}
         onSubmit={saveReverse}
       />
+
+      <ReceiptDialog receipt={receipt} onClose={closeReceipt} />
     </div>
   );
 }

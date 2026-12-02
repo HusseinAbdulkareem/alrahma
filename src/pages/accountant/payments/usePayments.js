@@ -37,6 +37,7 @@ export function usePayments() {
   const [statusFilter, setStatusFilter] = useState(ALL);
   const [paymentTarget, setPaymentTarget] = useState(null); // { invoice, mode }
   const [reverseTarget, setReverseTarget] = useState(null);
+  const [receiptId, setReceiptId] = useState(null);
 
   const invoices = baseInvoices.map((inv) => {
     const total = sum(inv.items.map((i) => i.amount));
@@ -49,6 +50,10 @@ export function usePayments() {
       paid,
       remaining: total - paid,
       status,
+      // آخر وصل (دفعة أو استرجاع) للفاتورة، حتى يقدر يعيد طباعته
+      lastReceipt: entries
+        .filter((e) => e.invoiceId === inv.id && e.kind !== "reversal")
+        .at(-1),
     };
   });
 
@@ -69,11 +74,44 @@ export function usePayments() {
     .filter((e) => matches(e.patient))
     .sort((a, b) => b.at.localeCompare(a.at));
 
-  const addEntry = (entry) =>
+  const addEntry = (entry) => {
+    const id = Date.now();
     setEntries((prev) => [
       ...prev,
-      { id: Date.now(), at: `${TODAY}T${nowTime()}`, by: CURRENT_USER, ...entry },
+      { id, at: `${TODAY}T${nowTime()}`, by: CURRENT_USER, ...entry },
     ]);
+    return id;
+  };
+
+  // الوصل: المدفوع والمتبقي محسوبين لحد هذي العملية (مو الحالي)
+  const receipt = (() => {
+    const index = entries.findIndex((e) => e.id === receiptId);
+    if (index < 0) return null;
+    const entry = entries[index];
+    const invoice = invoices.find((i) => i.id === entry.invoiceId);
+    const paid = sum(
+      entries
+        .slice(0, index + 1)
+        .filter((e) => e.invoiceId === invoice.id)
+        .map((e) => e.amount),
+    );
+    return {
+      number: String(index + 1).padStart(5, "0"),
+      at: entry.at,
+      kind: entry.kind,
+      amount: Math.abs(entry.amount),
+      by: entry.by,
+      note: entry.note,
+      patient: invoice.patient,
+      doctor: invoice.doctor.name,
+      items: invoice.items,
+      total: invoice.total,
+      paid,
+      remaining: invoice.total - paid,
+    };
+  })();
+  const openReceipt = (entry) => setReceiptId(entry.id);
+  const closeReceipt = () => setReceiptId(null);
 
   // ── استلام دفعة / استرجاع ─────────────────────
   const openReceive = (invoice) => setPaymentTarget({ invoice, mode: "receive" });
@@ -83,10 +121,10 @@ export function usePayments() {
   const savePayment = ({ amount, note }) => {
     const { invoice, mode } = paymentTarget;
     if (mode === "receive") {
-      addEntry({ invoiceId: invoice.id, kind: "payment", amount, note });
+      setReceiptId(addEntry({ invoiceId: invoice.id, kind: "payment", amount, note }));
       toast.success("تم تسجيل الدفعة");
     } else {
-      addEntry({ invoiceId: invoice.id, kind: "refund", amount: -amount, note });
+      setReceiptId(addEntry({ invoiceId: invoice.id, kind: "refund", amount: -amount, note }));
       toast.success("تم تسجيل الاسترجاع");
     }
     setPaymentTarget(null);
@@ -144,5 +182,9 @@ export function usePayments() {
     openReverse,
     closeReverse,
     saveReverse,
+
+    receipt,
+    openReceipt,
+    closeReceipt,
   };
 }
