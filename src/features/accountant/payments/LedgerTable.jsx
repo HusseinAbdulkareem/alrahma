@@ -22,10 +22,12 @@ function Action({ row, onReverse, onPrint }) {
   }
   return (
     <div className="flex gap-1">
-      <Button size="sm" variant="outline" onClick={() => onPrint(row)}>
-        <Printer className="h-4 w-4 ml-1" />
-        الوصل
-      </Button>
+      {row.kind === "payment" && (
+        <Button size="sm" variant="outline" onClick={() => onPrint(row)}>
+          <Printer className="h-4 w-4 ml-1" />
+          الوصل
+        </Button>
+      )}
       <Button size="sm" variant="ghost" onClick={() => onReverse(row)}>
         <RotateCcw className="h-4 w-4 ml-1" />
         عكس العملية

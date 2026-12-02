@@ -50,10 +50,13 @@ export function usePayments() {
       paid,
       remaining: total - paid,
       status,
-      // آخر وصل (دفعة أو استرجاع) للفاتورة، حتى يقدر يعيد طباعته
-      lastReceipt: entries
-        .filter((e) => e.invoiceId === inv.id && e.kind !== "reversal")
-        .at(-1),
+      // آخر دفعة فعلية (مو معكوسة) للفاتورة المدفوعة، حتى يقدر يعيد طباعة وصلها
+      lastReceipt:
+        paid > 0
+          ? entries
+              .filter((e) => e.invoiceId === inv.id && e.kind === "payment" && !e.reversed)
+              .at(-1)
+          : undefined,
     };
   });
 
@@ -124,7 +127,7 @@ export function usePayments() {
       setReceiptId(addEntry({ invoiceId: invoice.id, kind: "payment", amount, note }));
       toast.success("تم تسجيل الدفعة");
     } else {
-      setReceiptId(addEntry({ invoiceId: invoice.id, kind: "refund", amount: -amount, note }));
+      addEntry({ invoiceId: invoice.id, kind: "refund", amount: -amount, note });
       toast.success("تم تسجيل الاسترجاع");
     }
     setPaymentTarget(null);
