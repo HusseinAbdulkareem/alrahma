@@ -13,11 +13,11 @@ import {
 } from "@/components/ui/sidebar";
 import { NavUser } from "@/components/layout/sidebar/nav-user";
 import { TeamSwitcher } from "@/components/layout/sidebar/team-switcher";
-import HandleRoutes from "@/app/router";
+import useHandleRoutes from "@/app/router";
 
 export function AppSidebar({ ...props }) {
   const { pathname } = useLocation();
-  const items = HandleRoutes().filter((route) => route.name);
+  const items = useHandleRoutes().filter((route) => route.name);
 
   return (
     <Sidebar {...props}>

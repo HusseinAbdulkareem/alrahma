@@ -9,7 +9,7 @@ export const doctorOptions = [
   { id: 3, name: "د. علي الموسوي" },
 ];
 
-const initialSchedules = [
+export const initialSchedules = [
   { id: 1, doctorId: 1, day: "sat", from: "09:00", to: "13:00" },
   { id: 2, doctorId: 1, day: "mon", from: "16:00", to: "20:00" },
   { id: 3, doctorId: 2, day: "sun", from: "09:00", to: "13:00" },

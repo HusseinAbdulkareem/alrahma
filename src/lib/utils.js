@@ -15,3 +15,10 @@ export const formatDateTime = (iso) => {
   const period = hours < 12 ? "ص" : "م";
   return `${day}/${month}/${year} - ${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${period}`;
 };
+
+// "13:30" -> "1:30 م"
+export const formatTime = (value) => {
+  const [hours, minutes] = value.split(":").map(Number);
+  const period = hours < 12 ? "ص" : "م";
+  return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${period}`;
+};

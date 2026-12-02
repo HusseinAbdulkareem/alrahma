@@ -19,13 +19,13 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { useLocation } from "react-router-dom";
-import HandleRoutes from "@/app/router";
+import useHandleRoutes from "@/app/router";
 
 export default function AppShell({ children }) {
   const { theme, setTheme } = useTheme();
 
   const location = useLocation();
-  const routes = HandleRoutes();
+  const routes = useHandleRoutes();
   const pathParts = location.pathname.split("/").filter(Boolean);
   let breadcrumbs = [];
   let currentPath = "";

@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import AppShell from "@/components/layout/AppShell";
-import HandleRoutes from "@/app/router";
+import useHandleRoutes from "@/app/router";
 import PageSkeleton from "@/components/ui-states/PageSkeleton";
 
 function Layout() {
-  const routes = HandleRoutes();
+  const routes = useHandleRoutes();
 
   return (
     <AppShell>

@@ -9,15 +9,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
+import { formatTime } from "@/lib/utils";
 import { days } from "@/pages/admin/schedules/schema";
 
 const dayLabel = (value) => days.find((d) => d.value === value)?.label;
-
-const formatTime = (value) => {
-  const [hours, minutes] = value.split(":").map(Number);
-  const period = hours < 12 ? "ص" : "م";
-  return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${period}`;
-};
 
 export default function SchedulesTable({ schedules, onEdit, onDelete }) {
   return (

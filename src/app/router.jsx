@@ -1,70 +1,110 @@
-import { lazy } from "react";
-import { CalendarClock, ScrollText, HandCoins, Home, Stethoscope, Settings, Tags, UserCog } from "lucide-react";
+import { lazy, useContext } from "react";
+import {
+  CalendarClock,
+  CalendarPlus,
+  HandCoins,
+  Home,
+  ListOrdered,
+  ScrollText,
+  Settings,
+  Stethoscope,
+  Tags,
+  UserCog,
+  Users,
+} from "lucide-react";
+import { Context } from "@/hooks/Context";
 
+// المدير
 const HomePage = lazy(() => import("@/pages/admin/home/HomePage"));
 const DoctorsPage = lazy(() => import("@/pages/admin/doctors/DoctorsPage"));
 const SchedulesPage = lazy(
   () => import("@/pages/admin/schedules/SchedulesPage"),
 );
-const StaffPage = lazy(() => import("@/pages/admin/staff/StaffPage"));
-const SettingsPage = lazy(() => import("@/pages/admin/settings/SettingsPage"));
+const ServicesPage = lazy(() => import("@/pages/admin/services/ServicesPage"));
 const SettlementsPage = lazy(
   () => import("@/pages/admin/settlements/SettlementsPage"),
 );
+const StaffPage = lazy(() => import("@/pages/admin/staff/StaffPage"));
 const AuditPage = lazy(() => import("@/pages/admin/audit/AuditPage"));
-const ServicesPage = lazy(() => import("@/pages/admin/services/ServicesPage"));
+const SettingsPage = lazy(() => import("@/pages/admin/settings/SettingsPage"));
 
-const HandleRoutes = () => {
-  return [
-    {
-      path: "/",
-      component: HomePage,
-      icon: Home,
-      name: "الرئيسية",
-    },
-    {
-      path: "/doctors",
-      component: DoctorsPage,
-      icon: Stethoscope,
-      name: "الأطباء",
-    },
-    {
-      path: "/schedules",
-      component: SchedulesPage,
-      icon: CalendarClock,
-      name: "جداول الدوام",
-    },
-    {
-      path: "/services",
-      component: ServicesPage,
-      icon: Tags,
-      name: "الخدمات والأسعار",
-    },
-    {
-      path: "/settlements",
-      component: SettlementsPage,
-      icon: HandCoins,
-      name: "مستحقات الأطباء",
-    },
-    {
-      path: "/staff",
-      component: StaffPage,
-      icon: UserCog,
-      name: "الموظفون والصلاحيات",
-    },
-    {
-      path: "/audit",
-      component: AuditPage,
-      icon: ScrollText,
-      name: "سجل العمليات",
-    },
-    {
-      path: "/settings",
-      component: SettingsPage,
-      icon: Settings,
-      name: "السياسات والإعدادات",
-    },
-  ];
+// الاستقبال
+const QueuePage = lazy(() => import("@/pages/reception/queue/QueuePage"));
+const BookingPage = lazy(() => import("@/pages/reception/booking/BookingPage"));
+const PatientsPage = lazy(
+  () => import("@/pages/reception/patients/PatientsPage"),
+);
+
+const useHandleRoutes = () => {
+  const { userType } = useContext(Context);
+
+  if (userType === "admin") {
+    return [
+      { path: "/", component: HomePage, icon: Home, name: "الرئيسية" },
+      {
+        path: "/doctors",
+        component: DoctorsPage,
+        icon: Stethoscope,
+        name: "الأطباء",
+      },
+      {
+        path: "/schedules",
+        component: SchedulesPage,
+        icon: CalendarClock,
+        name: "جداول الدوام",
+      },
+      {
+        path: "/services",
+        component: ServicesPage,
+        icon: Tags,
+        name: "الخدمات والأسعار",
+      },
+      {
+        path: "/settlements",
+        component: SettlementsPage,
+        icon: HandCoins,
+        name: "مستحقات الأطباء",
+      },
+      {
+        path: "/staff",
+        component: StaffPage,
+        icon: UserCog,
+        name: "الموظفون والصلاحيات",
+      },
+      {
+        path: "/audit",
+        component: AuditPage,
+        icon: ScrollText,
+        name: "سجل العمليات",
+      },
+      {
+        path: "/settings",
+        component: SettingsPage,
+        icon: Settings,
+        name: "السياسات والإعدادات",
+      },
+    ];
+  }
+
+  if (userType === "reception") {
+    return [
+      { path: "/", component: QueuePage, icon: ListOrdered, name: "الطابور" },
+      {
+        path: "/booking",
+        component: BookingPage,
+        icon: CalendarPlus,
+        name: "حجز موعد",
+      },
+      {
+        path: "/patients",
+        component: PatientsPage,
+        icon: Users,
+        name: "المرضى",
+      },
+    ];
+  }
+
+  return [];
 };
 
-export default HandleRoutes;
+export default useHandleRoutes;

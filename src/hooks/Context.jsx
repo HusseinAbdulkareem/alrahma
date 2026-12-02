@@ -1,4 +1,5 @@
 import React, { createContext, useEffect, useState } from "react";
+import { USER_TYPES } from "@/app/userTypes";
 export const Context = createContext(null);
 export const ContextProvider = ({ children }) => {
   const [token, setToken] = useState(
@@ -8,6 +9,16 @@ export const ContextProvider = ({ children }) => {
     const user = localStorage.getItem("user");
     return user ? JSON.parse(user) : null;
   });
+
+  // نوع المستخدم (الدور): تجريبي لحد ما ينجاب من الباك إند مع تسجيل الدخول
+  const [userType, setUserType] = useState(() => {
+    const saved = localStorage.getItem("userType");
+    return USER_TYPES[saved] ? saved : "admin";
+  });
+
+  useEffect(() => {
+    localStorage.setItem("userType", userType);
+  }, [userType]);
 
   useEffect(() => {
     if (token) {
@@ -37,6 +48,8 @@ export const ContextProvider = ({ children }) => {
     setToken,
     userToken,
     setUserToken,
+    userType,
+    setUserType,
     removeToken,
     removeUserToken,
   };
