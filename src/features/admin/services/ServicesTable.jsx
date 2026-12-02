@@ -25,6 +25,7 @@ export default function ServicesTable({ services, onEdit, onDelete }) {
       <Table>
         <TableHeader>
           <TableRow>
+            <TableHead className="text-right w-12">#</TableHead>
             <TableHead className="text-right">الخدمة</TableHead>
             <TableHead className="text-right">التصنيف</TableHead>
             <TableHead className="text-right">السعر</TableHead>
@@ -35,13 +36,14 @@ export default function ServicesTable({ services, onEdit, onDelete }) {
         <TableBody>
           {services.length === 0 && (
             <EmptyState
-              colSpan={5}
+              colSpan={6}
               title="لا توجد خدمات"
               description="أضف أول خدمة مع سعرها."
             />
           )}
-          {services.map((service) => (
+          {services.map((service, index) => (
             <TableRow key={service.id}>
+              <TableCell className="text-muted-foreground">{index + 1}</TableCell>
               <TableCell className="font-semibold">{service.name}</TableCell>
               <TableCell>
                 <Badge variant="outline">{categoryLabel(service.category)}</Badge>

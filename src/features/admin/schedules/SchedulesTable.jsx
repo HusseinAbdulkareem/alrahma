@@ -25,6 +25,7 @@ export default function SchedulesTable({ schedules, onEdit, onDelete }) {
       <Table>
         <TableHeader>
           <TableRow>
+            <TableHead className="text-right w-12">#</TableHead>
             <TableHead className="text-right">اليوم</TableHead>
             <TableHead className="text-right">الوقت</TableHead>
             <TableHead className="text-right w-24">إجراءات</TableHead>
@@ -33,13 +34,14 @@ export default function SchedulesTable({ schedules, onEdit, onDelete }) {
         <TableBody>
           {schedules.length === 0 && (
             <EmptyState
-              colSpan={3}
+              colSpan={4}
               title="لا يوجد دوام"
               description="أضف أيام ومواعيد دوام هذا الطبيب."
             />
           )}
-          {schedules.map((schedule) => (
+          {schedules.map((schedule, index) => (
             <TableRow key={schedule.id}>
+              <TableCell className="text-muted-foreground">{index + 1}</TableCell>
               <TableCell className="font-semibold">
                 {dayLabel(schedule.day)}
               </TableCell>

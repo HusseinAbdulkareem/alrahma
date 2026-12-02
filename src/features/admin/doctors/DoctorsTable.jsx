@@ -18,6 +18,7 @@ export default function DoctorsTable({ doctors, onEdit, onDelete }) {
       <Table>
         <TableHeader>
           <TableRow>
+            <TableHead className="text-right w-12">#</TableHead>
             <TableHead className="text-right">الطبيب</TableHead>
             <TableHead className="text-right">الكشفية</TableHead>
             <TableHead className="text-right">الحالة</TableHead>
@@ -27,13 +28,14 @@ export default function DoctorsTable({ doctors, onEdit, onDelete }) {
         <TableBody>
           {doctors.length === 0 && (
             <EmptyState
-              colSpan={4}
+              colSpan={5}
               title="لا يوجد أطباء"
               description="أضف أول طبيب للمجمع."
             />
           )}
-          {doctors.map((doctor) => (
+          {doctors.map((doctor, index) => (
             <TableRow key={doctor.id}>
+              <TableCell className="text-muted-foreground">{index + 1}</TableCell>
               <TableCell>
                 <div className="font-semibold">{doctor.name}</div>
                 <div className="text-xs text-muted-foreground">

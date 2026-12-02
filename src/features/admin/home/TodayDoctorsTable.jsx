@@ -16,6 +16,7 @@ export default function TodayDoctorsTable({ rows }) {
       <Table>
         <TableHeader>
           <TableRow>
+            <TableHead className="text-right w-12">#</TableHead>
             <TableHead className="text-right">الطبيب</TableHead>
             <TableHead className="text-right">المرضى</TableHead>
             <TableHead className="text-right">المحجوز</TableHead>
@@ -26,13 +27,14 @@ export default function TodayDoctorsTable({ rows }) {
         <TableBody>
           {rows.length === 0 && (
             <EmptyState
-              colSpan={5}
+              colSpan={6}
               title="لا توجد بيانات"
               description="ما أكو مرضى اليوم."
             />
           )}
-          {rows.map((row) => (
+          {rows.map((row, index) => (
             <TableRow key={row.id}>
+              <TableCell className="text-muted-foreground">{index + 1}</TableCell>
               <TableCell>
                 <div className="font-semibold">{row.doctor}</div>
               </TableCell>
