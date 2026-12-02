@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import {
   Table,
   TableBody,
@@ -10,9 +9,7 @@ import {
 import EmptyState from "@/components/ui-states/EmptyState";
 import { formatIQD } from "@/lib/utils";
 
-export default function TodayDoctorsTable({ rows, branches }) {
-  const branchName = (id) => branches.find((b) => b.id === id)?.name;
-
+export default function TodayDoctorsTable({ rows }) {
   return (
     <div className="rounded-lg border bg-card">
       <div className="border-b px-4 py-3 font-semibold">اليوم حسب الطبيب</div>
@@ -31,16 +28,13 @@ export default function TodayDoctorsTable({ rows, branches }) {
             <EmptyState
               colSpan={5}
               title="لا توجد بيانات"
-              description="ما أكو مرضى اليوم بهذا الفرع."
+              description="ما أكو مرضى اليوم."
             />
           )}
           {rows.map((row) => (
             <TableRow key={row.id}>
               <TableCell>
                 <div className="font-semibold">{row.doctor}</div>
-                <Badge variant="outline" className="mt-1">
-                  {branchName(row.branchId)}
-                </Badge>
               </TableCell>
               <TableCell>{row.patients}</TableCell>
               <TableCell>{row.booked}</TableCell>

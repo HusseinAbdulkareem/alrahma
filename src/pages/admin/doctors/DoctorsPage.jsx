@@ -9,7 +9,6 @@ import { useDoctors } from "./useDoctors";
 export default function DoctorsPage() {
   const {
     doctors,
-    branches,
     formOpen,
     editTarget,
     openAdd,
@@ -37,7 +36,6 @@ export default function DoctorsPage() {
 
       <DoctorsTable
         doctors={doctors}
-        branches={branches}
         onEdit={openEdit}
         onDelete={confirmDelete}
       />
@@ -45,7 +43,6 @@ export default function DoctorsPage() {
       <DoctorFormModal
         open={formOpen}
         doctor={editTarget}
-        branches={branches}
         onClose={closeForm}
         onSubmit={saveDoctor}
       />

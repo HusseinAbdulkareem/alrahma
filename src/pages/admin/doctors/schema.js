@@ -20,7 +20,6 @@ export const doctorSchema = z
       .string()
       .trim()
       .regex(/^07\d{9}$/, "رقم الموبايل غير صحيح، مثال: 07701234567"),
-    branchIds: z.array(z.number()).min(1, "اختر فرعًا واحدًا على الأقل"),
     consultationFee: amount("سعر الكشفية", 1),
     clinicShare: amount("حصة المجمع", 0),
     isActive: z.boolean(),

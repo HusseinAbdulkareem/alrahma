@@ -1,5 +1,4 @@
 import { Pencil, Trash2 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -10,44 +9,42 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
+import { days } from "@/pages/admin/schedules/schema";
 
-export default function BranchesTable({ branches, onEdit, onDelete }) {
+const dayLabel = (value) => days.find((d) => d.value === value)?.label;
+
+const formatTime = (value) => {
+  const [hours, minutes] = value.split(":").map(Number);
+  const period = hours < 12 ? "ص" : "م";
+  return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${period}`;
+};
+
+export default function SchedulesTable({ schedules, onEdit, onDelete }) {
   return (
     <div className="rounded-lg border bg-card">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="text-right">الفرع</TableHead>
-            <TableHead className="text-right">العنوان</TableHead>
-            <TableHead className="text-right">الحالة</TableHead>
+            <TableHead className="text-right">اليوم</TableHead>
+            <TableHead className="text-right">الوقت</TableHead>
             <TableHead className="text-right w-24">إجراءات</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {branches.length === 0 && (
+          {schedules.length === 0 && (
             <EmptyState
-              colSpan={4}
-              title="لا توجد فروع"
-              description="أضف أول فرع للمجمع."
+              colSpan={3}
+              title="لا يوجد دوام"
+              description="أضف أيام ومواعيد دوام هذا الطبيب."
             />
           )}
-          {branches.map((branch) => (
-            <TableRow key={branch.id}>
-              <TableCell>
-                <div className="font-semibold">{branch.name}</div>
-                <div className="text-xs text-muted-foreground" dir="ltr">
-                  {branch.phone}
-                </div>
+          {schedules.map((schedule) => (
+            <TableRow key={schedule.id}>
+              <TableCell className="font-semibold">
+                {dayLabel(schedule.day)}
               </TableCell>
-              <TableCell className="text-sm">{branch.address}</TableCell>
-              <TableCell>
-                {branch.isActive ? (
-                  <Badge className="bg-success/15 text-success">فعّال</Badge>
-                ) : (
-                  <Badge className="bg-muted text-muted-foreground">
-                    غير فعّال
-                  </Badge>
-                )}
+              <TableCell className="text-sm">
+                {formatTime(schedule.from)} - {formatTime(schedule.to)}
               </TableCell>
               <TableCell>
                 <div className="flex gap-1">
@@ -55,7 +52,7 @@ export default function BranchesTable({ branches, onEdit, onDelete }) {
                     variant="ghost"
                     size="icon"
                     aria-label="تعديل"
-                    onClick={() => onEdit(branch)}
+                    onClick={() => onEdit(schedule)}
                   >
                     <Pencil className="h-4 w-4" />
                   </Button>
@@ -64,7 +61,7 @@ export default function BranchesTable({ branches, onEdit, onDelete }) {
                     size="icon"
                     aria-label="حذف"
                     className="text-destructive hover:text-destructive"
-                    onClick={() => onDelete(branch)}
+                    onClick={() => onDelete(schedule)}
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>

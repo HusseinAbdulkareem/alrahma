@@ -1,9 +1,11 @@
 import { lazy } from "react";
-import { Building2, Home, Stethoscope, Tags } from "lucide-react";
+import { CalendarClock, Home, Stethoscope, Tags } from "lucide-react";
 
 const HomePage = lazy(() => import("@/pages/admin/home/HomePage"));
 const DoctorsPage = lazy(() => import("@/pages/admin/doctors/DoctorsPage"));
-const BranchesPage = lazy(() => import("@/pages/admin/branches/BranchesPage"));
+const SchedulesPage = lazy(
+  () => import("@/pages/admin/schedules/SchedulesPage"),
+);
 const ServicesPage = lazy(() => import("@/pages/admin/services/ServicesPage"));
 
 const HandleRoutes = () => {
@@ -21,10 +23,10 @@ const HandleRoutes = () => {
       name: "الأطباء",
     },
     {
-      path: "/branches",
-      component: BranchesPage,
-      icon: Building2,
-      name: "الفروع",
+      path: "/schedules",
+      component: SchedulesPage,
+      icon: CalendarClock,
+      name: "جداول الدوام",
     },
     {
       path: "/services",

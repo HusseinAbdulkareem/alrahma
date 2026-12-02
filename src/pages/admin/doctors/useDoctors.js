@@ -2,18 +2,12 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 // الدمي داتا (تنحذف لما يجهز الباك إند)
-export const branches = [
-  { id: 1, name: "الفرع الرئيسي" },
-  { id: 2, name: "الفرع الثاني" },
-];
-
 const initialDoctors = [
   {
     id: 1,
     name: "د. أحمد الكربلائي",
     specialty: "باطنية",
     phone: "07701234567",
-    branchIds: [1],
     consultationFee: 25000,
     clinicShare: 5000,
     isActive: true,
@@ -23,7 +17,6 @@ const initialDoctors = [
     name: "د. سارة الحسيني",
     specialty: "أطفال",
     phone: "07801234567",
-    branchIds: [1, 2],
     consultationFee: 20000,
     clinicShare: 5000,
     isActive: true,
@@ -33,7 +26,6 @@ const initialDoctors = [
     name: "د. علي الموسوي",
     specialty: "عظام",
     phone: "07901234567",
-    branchIds: [2],
     consultationFee: 30000,
     clinicShare: 10000,
     isActive: false,
@@ -81,7 +73,6 @@ export function useDoctors() {
 
   return {
     doctors,
-    branches,
 
     // Add / Edit
     formOpen,

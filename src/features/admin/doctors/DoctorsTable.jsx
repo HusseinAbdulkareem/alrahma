@@ -12,16 +12,13 @@ import {
 import EmptyState from "@/components/ui-states/EmptyState";
 import { formatIQD } from "@/lib/utils";
 
-export default function DoctorsTable({ doctors, branches, onEdit, onDelete }) {
-  const branchName = (id) => branches.find((b) => b.id === id)?.name;
-
+export default function DoctorsTable({ doctors, onEdit, onDelete }) {
   return (
     <div className="rounded-lg border bg-card">
       <Table>
         <TableHeader>
           <TableRow>
             <TableHead className="text-right">الطبيب</TableHead>
-            <TableHead className="text-right">الفروع</TableHead>
             <TableHead className="text-right">الكشفية</TableHead>
             <TableHead className="text-right">الحالة</TableHead>
             <TableHead className="text-right w-24">إجراءات</TableHead>
@@ -30,7 +27,7 @@ export default function DoctorsTable({ doctors, branches, onEdit, onDelete }) {
         <TableBody>
           {doctors.length === 0 && (
             <EmptyState
-              colSpan={5}
+              colSpan={4}
               title="لا يوجد أطباء"
               description="أضف أول طبيب للمجمع."
             />
@@ -41,15 +38,6 @@ export default function DoctorsTable({ doctors, branches, onEdit, onDelete }) {
                 <div className="font-semibold">{doctor.name}</div>
                 <div className="text-xs text-muted-foreground">
                   {doctor.specialty} · <span dir="ltr">{doctor.phone}</span>
-                </div>
-              </TableCell>
-              <TableCell>
-                <div className="flex flex-wrap gap-1">
-                  {doctor.branchIds.map((id) => (
-                    <Badge key={id} variant="outline">
-                      {branchName(id)}
-                    </Badge>
-                  ))}
                 </div>
               </TableCell>
               <TableCell className="text-sm">

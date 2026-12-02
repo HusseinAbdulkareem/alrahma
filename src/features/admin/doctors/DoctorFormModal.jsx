@@ -18,13 +18,12 @@ const emptyForm = {
   name: "",
   specialty: "",
   phone: "",
-  branchIds: [],
   consultationFee: "",
   clinicShare: "",
   isActive: true,
 };
 
-function DoctorForm({ doctor, branches, onClose, onSubmit }) {
+function DoctorForm({ doctor, onClose, onSubmit }) {
   const [form, setForm] = useState(
     doctor
       ? {
@@ -40,14 +39,6 @@ function DoctorForm({ doctor, branches, onClose, onSubmit }) {
     setForm((prev) => ({ ...prev, [field]: value }));
     setErrors((prev) => ({ ...prev, [field]: undefined }));
   };
-
-  const toggleBranch = (id) =>
-    setField(
-      "branchIds",
-      form.branchIds.includes(id)
-        ? form.branchIds.filter((b) => b !== id)
-        : [...form.branchIds, id],
-    );
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -85,25 +76,6 @@ function DoctorForm({ doctor, branches, onClose, onSubmit }) {
           />
         </FormField>
       </div>
-
-      <FormField label="الفروع" error={errors.branchIds}>
-        <div className="flex flex-wrap gap-4 pt-1">
-          {branches.map((branch) => (
-            <label
-              key={branch.id}
-              className="flex cursor-pointer items-center gap-2 text-sm"
-            >
-              <input
-                type="checkbox"
-                className="h-4 w-4 accent-primary"
-                checked={form.branchIds.includes(branch.id)}
-                onChange={() => toggleBranch(branch.id)}
-              />
-              {branch.name}
-            </label>
-          ))}
-        </div>
-      </FormField>
 
       <div className="grid grid-cols-2 gap-3">
         <FormField
@@ -150,13 +122,7 @@ function DoctorForm({ doctor, branches, onClose, onSubmit }) {
   );
 }
 
-export default function DoctorFormModal({
-  open,
-  doctor,
-  branches,
-  onClose,
-  onSubmit,
-}) {
+export default function DoctorFormModal({ open, doctor, onClose, onSubmit }) {
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <DialogContent className="max-w-xl">
@@ -168,7 +134,6 @@ export default function DoctorFormModal({
         </DialogHeader>
         <DoctorForm
           doctor={doctor}
-          branches={branches}
           onClose={onClose}
           onSubmit={onSubmit}
         />

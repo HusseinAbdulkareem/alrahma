@@ -1,16 +1,8 @@
-import { useState } from "react";
-
 // الدمي داتا (تنحذف لما يجهز الباك إند)
-export const branchOptions = [
-  { id: 1, name: "الفرع الرئيسي" },
-  { id: 2, name: "الفرع الثاني" },
-];
-
 const todayRows = [
-  { id: 1, doctor: "د. أحمد الكربلائي", branchId: 1, patients: 14, booked: 18, waiting: 3, expected: 350000, collected: 325000 },
-  { id: 2, doctor: "د. سارة الحسيني", branchId: 1, patients: 11, booked: 15, waiting: 2, expected: 220000, collected: 200000 },
-  { id: 3, doctor: "د. سارة الحسيني", branchId: 2, patients: 6, booked: 8, waiting: 1, expected: 120000, collected: 120000 },
-  { id: 4, doctor: "د. علي الموسوي", branchId: 2, patients: 9, booked: 12, waiting: 4, expected: 300000, collected: 270000 },
+  { id: 1, doctor: "د. أحمد الكربلائي", patients: 14, booked: 18, waiting: 3, expected: 350000, collected: 325000 },
+  { id: 2, doctor: "د. سارة الحسيني", patients: 17, booked: 23, waiting: 3, expected: 340000, collected: 320000 },
+  { id: 3, doctor: "د. علي الموسوي", patients: 9, booked: 12, waiting: 4, expected: 300000, collected: 270000 },
 ];
 
 const noShowPatients = [
@@ -23,12 +15,7 @@ const noShowPatients = [
 const sum = (rows, key) => rows.reduce((total, row) => total + row[key], 0);
 
 export function useHome() {
-  const [branch, setBranch] = useState("all"); // "all" أو رقم الفرع كنص
-
-  const rows =
-    branch === "all"
-      ? todayRows
-      : todayRows.filter((r) => r.branchId === Number(branch));
+  const rows = todayRows;
 
   const stats = {
     patients: sum(rows, "patients"),
@@ -39,9 +26,6 @@ export function useHome() {
   };
 
   return {
-    branch,
-    setBranch,
-    branchOptions,
     stats,
     rows,
     noShowPatients,
