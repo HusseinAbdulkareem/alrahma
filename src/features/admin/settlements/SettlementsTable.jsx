@@ -12,6 +12,11 @@ import {
 import EmptyState from "@/components/ui-states/EmptyState";
 import { formatIQD } from "@/lib/utils";
 
+const formatDate = (iso) => {
+  const [year, month, day] = iso.split("-");
+  return `${day}/${month}/${year}`;
+};
+
 export default function SettlementsTable({ rows, onPay }) {
   return (
     <div className="rounded-lg border bg-card">
@@ -25,7 +30,7 @@ export default function SettlementsTable({ rows, onPay }) {
             <TableHead className="text-right">حصة المجمع</TableHead>
             <TableHead className="text-right">مستحق الطبيب</TableHead>
             <TableHead className="text-right">الحالة</TableHead>
-            <TableHead className="text-right w-40">إجراء</TableHead>
+            <TableHead className="text-right w-48">إجراء</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -52,13 +57,21 @@ export default function SettlementsTable({ rows, onPay }) {
               </TableCell>
               <TableCell>
                 {row.isPaid ? (
-                  <Badge className="bg-success/15 text-success">تم الصرف</Badge>
+                  <Badge className="whitespace-nowrap bg-success/15 text-success">
+                    تم الصرف
+                  </Badge>
                 ) : (
-                  <Badge className="bg-warning/15 text-warning">بانتظار الصرف</Badge>
+                  <Badge className="whitespace-nowrap bg-warning/15 text-warning">
+                    بانتظار الصرف
+                  </Badge>
                 )}
               </TableCell>
               <TableCell>
-                {!row.isPaid && (
+                {row.isPaid ? (
+                  <span className="whitespace-nowrap text-xs text-muted-foreground">
+                    صُرف بتاريخ {formatDate(row.paidAt)}
+                  </span>
+                ) : (
                   <Button size="sm" variant="outline" onClick={() => onPay(row)}>
                     <CheckCircle2 className="h-4 w-4 ml-1" />
                     تسجيل الصرف
