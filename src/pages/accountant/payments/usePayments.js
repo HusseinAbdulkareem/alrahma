@@ -111,6 +111,11 @@ export function usePayments() {
       total: invoice.total,
       paid,
       remaining: invoice.total - paid,
+      // كل الدفعات والاسترجاعات لحد هذا الوصل (بتاريخها)، حتى يبين شوكت دفع الجزئي وشوكت دفع الباقي
+      payments: entries
+        .slice(0, index + 1)
+        .filter((e) => e.invoiceId === invoice.id && e.kind !== "reversal" && !e.reversed)
+        .map((e) => ({ id: e.id, at: e.at, amount: e.amount, kind: e.kind })),
     };
   })();
   const openReceipt = (entry) => setReceiptId(entry.id);

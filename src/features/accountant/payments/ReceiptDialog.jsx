@@ -55,6 +55,18 @@ export default function ReceiptDialog({ receipt, onClose }) {
                 value={formatIQD(receipt.amount)}
                 bold
               />
+              {receipt.payments.length > 1 && (
+                <div className="space-y-1 border-y py-2">
+                  <div className="text-xs font-semibold">الدفعات</div>
+                  {receipt.payments.map((p) => (
+                    <Row
+                      key={p.id}
+                      label={`${formatDateTime(p.at)}${p.kind === "refund" ? " (استرجاع)" : ""}`}
+                      value={`${p.amount < 0 ? "− " : ""}${formatIQD(Math.abs(p.amount))}`}
+                    />
+                  ))}
+                </div>
+              )}
               <Row label="المدفوع للفاتورة" value={formatIQD(receipt.paid)} />
               <Row label="المتبقي" value={formatIQD(receipt.remaining)} />
             </div>
