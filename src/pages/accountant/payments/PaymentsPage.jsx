@@ -14,7 +14,6 @@ import InvoicesTable from "@/features/accountant/payments/InvoicesTable";
 import LedgerTable from "@/features/accountant/payments/LedgerTable";
 import PaymentModal from "@/features/accountant/payments/PaymentModal";
 import ReceiptDialog from "@/features/accountant/payments/ReceiptDialog";
-import ReverseModal from "@/features/accountant/payments/ReverseModal";
 import { formatIQD } from "@/lib/utils";
 import { invoiceStatuses } from "./schema";
 import { usePayments } from "./usePayments";
@@ -41,11 +40,6 @@ export default function PaymentsPage() {
     openRefund,
     closePayment,
     savePayment,
-    reverseTarget,
-    reverseInfo,
-    openReverse,
-    closeReverse,
-    saveReverse,
     receipt,
     openReceipt,
     closeReceipt,
@@ -115,7 +109,6 @@ export default function PaymentsPage() {
       ) : (
         <LedgerTable
           rows={ledgerRows}
-          onReverse={openReverse}
           onPrint={openReceipt}
         />
       )}
@@ -126,12 +119,6 @@ export default function PaymentsPage() {
         onSubmit={savePayment}
       />
 
-      <ReverseModal
-        target={reverseTarget}
-        info={reverseInfo}
-        onClose={closeReverse}
-        onSubmit={saveReverse}
-      />
 
       <ReceiptDialog receipt={receipt} onClose={closeReceipt} />
     </div>

@@ -16,7 +16,7 @@ const baseInvoices = [
   { id: 7, patient: "كرار حيدر", phone: "07808889900", doctorId: 3, items: [{ label: "كشفية", amount: 30000 }] },
 ];
 
-// السجل المالي: المبلغ بإشارته (+ دفعة، - استرجاع أو عكس)
+// السجل المالي: المبلغ بإشارته (+ دفعة، - استرجاع)
 const initialEntries = [
   { id: 1, invoiceId: 2, kind: "payment", amount: 5000, at: "2026-12-01T18:20", by: "الموقع الإلكتروني", note: "مقدّم الحجز" },
   { id: 2, invoiceId: 4, kind: "payment", amount: 5000, at: "2026-12-01T21:05", by: "الموقع الإلكتروني", note: "مقدّم الحجز" },
@@ -36,7 +36,6 @@ export function usePayments() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState(ALL);
   const [paymentTarget, setPaymentTarget] = useState(null); // { invoice, mode }
-  const [reverseTarget, setReverseTarget] = useState(null);
   const [receiptId, setReceiptId] = useState(null);
 
   const invoices = baseInvoices.map((inv) => {
@@ -50,11 +49,11 @@ export function usePayments() {
       paid,
       remaining: total - paid,
       status,
-      // آخر دفعة فعلية (مو معكوسة) للفاتورة المدفوعة، حتى يقدر يعيد طباعة وصلها
+      // آخر دفعة فعلية للفاتورة المدفوعة، حتى يقدر يعيد طباعة وصلها
       lastReceipt:
         paid > 0
           ? entries
-              .filter((e) => e.invoiceId === inv.id && e.kind === "payment" && !e.reversed)
+              .filter((e) => e.invoiceId === inv.id && e.kind === "payment")
               .at(-1)
           : undefined,
     };
@@ -114,7 +113,7 @@ export function usePayments() {
       // كل الدفعات والاسترجاعات لحد هذا الوصل (بتاريخها)، حتى يبين شوكت دفع الجزئي وشوكت دفع الباقي
       payments: entries
         .slice(0, index + 1)
-        .filter((e) => e.invoiceId === invoice.id && e.kind !== "reversal" && !e.reversed)
+        .filter((e) => e.invoiceId === invoice.id)
         .map((e) => ({ id: e.id, at: e.at, amount: e.amount, kind: e.kind })),
     };
   })();
@@ -138,35 +137,6 @@ export function usePayments() {
     setPaymentTarget(null);
   };
 
-  // ── عكس عملية (الدفعة المسجلة ما تنمسح) ────────
-  const openReverse = (entry) => setReverseTarget(entry);
-  const closeReverse = () => setReverseTarget(null);
-
-  const reverseInfo = reverseTarget
-    ? (() => {
-        const invoice = invoices.find((i) => i.id === reverseTarget.invoiceId);
-        return {
-          total: invoice.total,
-          resultingPaid: invoice.paid - reverseTarget.amount,
-        };
-      })()
-    : null;
-
-  const saveReverse = ({ note }) => {
-    setEntries((prev) =>
-      prev.map((e) => (e.id === reverseTarget.id ? { ...e, reversed: true } : e)),
-    );
-    addEntry({
-      invoiceId: reverseTarget.invoiceId,
-      kind: "reversal",
-      amount: -reverseTarget.amount,
-      reversesId: reverseTarget.id,
-      note,
-    });
-    setReverseTarget(null);
-    toast.success("تم تسجيل العملية العكسية");
-  };
-
   return {
     ALL,
     tab,
@@ -184,12 +154,6 @@ export function usePayments() {
     openRefund,
     closePayment,
     savePayment,
-
-    reverseTarget,
-    reverseInfo,
-    openReverse,
-    closeReverse,
-    saveReverse,
 
     receipt,
     openReceipt,

@@ -1,4 +1,4 @@
-import { Printer, RotateCcw } from "lucide-react";
+import { Printer } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,30 +13,19 @@ import EmptyState from "@/components/ui-states/EmptyState";
 import { formatDateTime } from "@/lib/utils";
 import { entryKinds } from "@/pages/accountant/payments/schema";
 
-function Action({ row, onReverse, onPrint }) {
-  if (row.kind === "reversal") {
-    return <span className="text-sm text-muted-foreground">تصحيح لعملية سابقة</span>;
-  }
-  if (row.reversed) {
-    return <span className="text-sm text-muted-foreground">معكوسة</span>;
+function Action({ row, onPrint }) {
+  if (row.kind !== "payment") {
+    return <span className="text-muted-foreground">—</span>;
   }
   return (
-    <div className="flex gap-1">
-      {row.kind === "payment" && (
-        <Button size="sm" variant="outline" onClick={() => onPrint(row)}>
-          <Printer className="h-4 w-4 ml-1" />
-          الوصل
-        </Button>
-      )}
-      <Button size="sm" variant="ghost" onClick={() => onReverse(row)}>
-        <RotateCcw className="h-4 w-4 ml-1" />
-        عكس العملية
-      </Button>
-    </div>
+    <Button size="sm" variant="outline" onClick={() => onPrint(row)}>
+      <Printer className="h-4 w-4 ml-1" />
+      الوصل
+    </Button>
   );
 }
 
-export default function LedgerTable({ rows, onReverse, onPrint }) {
+export default function LedgerTable({ rows, onPrint }) {
   return (
     <div className="rounded-lg border bg-card">
       <Table>
@@ -64,7 +53,7 @@ export default function LedgerTable({ rows, onReverse, onPrint }) {
             const kind = entryKinds[row.kind];
             const isIncome = row.amount > 0;
             return (
-              <TableRow key={row.id} className={row.reversed ? "opacity-60" : ""}>
+              <TableRow key={row.id}>
                 <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                 <TableCell className="whitespace-nowrap text-sm">
                   {formatDateTime(row.at)}
@@ -91,7 +80,7 @@ export default function LedgerTable({ rows, onReverse, onPrint }) {
                   {row.note || "—"}
                 </TableCell>
                 <TableCell>
-                  <Action row={row} onReverse={onReverse} onPrint={onPrint} />
+                  <Action row={row} onPrint={onPrint} />
                 </TableCell>
               </TableRow>
             );
