@@ -22,7 +22,7 @@ import {
   categories,
   currencies,
   validateService,
-} from "@/pages/services/schema";
+} from "@/pages/admin/services/schema";
 
 const emptyForm = {
   name: "",

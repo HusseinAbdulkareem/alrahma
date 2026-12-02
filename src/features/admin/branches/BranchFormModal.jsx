@@ -10,7 +10,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import FormField from "@/components/shared/FormField";
-import { validateBranch } from "@/pages/branches/schema";
+import { validateBranch } from "@/pages/admin/branches/schema";
 
 const emptyForm = { name: "", address: "", phone: "", isActive: true };
 

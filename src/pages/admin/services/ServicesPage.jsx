@@ -2,57 +2,57 @@ import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHeader from "@/components/shared/PageHeader";
 import ConfirmDialog from "@/components/shared/ConfirmDialog";
-import BranchesTable from "@/features/branches/BranchesTable";
-import BranchFormModal from "@/features/branches/BranchFormModal";
-import { useBranches } from "./useBranches";
+import ServicesTable from "@/features/admin/services/ServicesTable";
+import ServiceFormModal from "@/features/admin/services/ServiceFormModal";
+import { useServices } from "./useServices";
 
-export default function BranchesPage() {
+export default function ServicesPage() {
   const {
-    branches,
+    services,
     formOpen,
     editTarget,
     openAdd,
     openEdit,
     closeForm,
-    saveBranch,
+    saveService,
     deleteTarget,
     confirmDelete,
     cancelDelete,
-    deleteBranch,
-  } = useBranches();
+    deleteService,
+  } = useServices();
 
   return (
     <div className="space-y-4">
       <PageHeader
-        title="الفروع"
-        subtitle={`إجمالي: ${branches.length}`}
+        title="الخدمات والأسعار"
+        subtitle={`إجمالي: ${services.length}`}
         action={
           <Button onClick={openAdd}>
             <Plus className="h-4 w-4 ml-2" />
-            إضافة فرع
+            إضافة خدمة
           </Button>
         }
       />
 
-      <BranchesTable
-        branches={branches}
+      <ServicesTable
+        services={services}
         onEdit={openEdit}
         onDelete={confirmDelete}
       />
 
-      <BranchFormModal
+      <ServiceFormModal
         open={formOpen}
-        branch={editTarget}
+        service={editTarget}
         onClose={closeForm}
-        onSubmit={saveBranch}
+        onSubmit={saveService}
       />
 
       <ConfirmDialog
         open={!!deleteTarget}
-        title="حذف الفرع"
-        description={`هل تريد حذف ${deleteTarget?.name}؟ لا يمكن التراجع عن هذا الإجراء.`}
+        title="حذف الخدمة"
+        description={`هل تريد حذف ${deleteTarget?.name}؟ الفواتير السابقة ما تتأثر.`}
         confirmLabel="حذف"
-        onConfirm={deleteBranch}
+        onConfirm={deleteService}
         onCancel={cancelDelete}
       />
     </div>

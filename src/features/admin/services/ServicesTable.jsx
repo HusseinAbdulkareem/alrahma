@@ -10,7 +10,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
-import { categories } from "@/pages/services/schema";
+import { categories } from "@/pages/admin/services/schema";
 
 const categoryLabel = (value) => categories.find((c) => c.value === value)?.label;
 

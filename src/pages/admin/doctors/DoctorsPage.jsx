@@ -2,8 +2,8 @@ import { UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHeader from "@/components/shared/PageHeader";
 import ConfirmDialog from "@/components/shared/ConfirmDialog";
-import DoctorsTable from "@/features/doctors/DoctorsTable";
-import DoctorFormModal from "@/features/doctors/DoctorFormModal";
+import DoctorsTable from "@/features/admin/doctors/DoctorsTable";
+import DoctorFormModal from "@/features/admin/doctors/DoctorFormModal";
 import { useDoctors } from "./useDoctors";
 
 export default function DoctorsPage() {

@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import FormField from "@/components/shared/FormField";
 import NumberInput from "@/components/shared/NumberInput";
-import { validateDoctor } from "@/pages/doctors/schema";
+import { validateDoctor } from "@/pages/admin/doctors/schema";
 
 const emptyForm = {
   name: "",

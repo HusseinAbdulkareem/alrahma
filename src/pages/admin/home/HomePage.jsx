@@ -7,9 +7,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import PageHeader from "@/components/shared/PageHeader";
-import StatCard from "@/features/home/StatCard";
-import TodayDoctorsTable from "@/features/home/TodayDoctorsTable";
-import NoShowList from "@/features/home/NoShowList";
+import StatCard from "@/features/admin/home/StatCard";
+import TodayDoctorsTable from "@/features/admin/home/TodayDoctorsTable";
+import NoShowList from "@/features/admin/home/NoShowList";
 import { formatIQD } from "@/lib/utils";
 import { useHome } from "./useHome";
 
