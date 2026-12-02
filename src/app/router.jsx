@@ -1,7 +1,8 @@
 import { lazy } from "react";
-import { Home } from "lucide-react";
+import { Home, Stethoscope } from "lucide-react";
 
 const HomePage = lazy(() => import("@/pages/Home"));
+const DoctorsPage = lazy(() => import("@/pages/doctors/DoctorsPage"));
 
 const HandleRoutes = () => {
   return [
@@ -10,6 +11,12 @@ const HandleRoutes = () => {
       component: HomePage,
       icon: Home,
       name: "الرئيسية",
+    },
+    {
+      path: "/doctors",
+      component: DoctorsPage,
+      icon: Stethoscope,
+      name: "الأطباء",
     },
   ];
 };
