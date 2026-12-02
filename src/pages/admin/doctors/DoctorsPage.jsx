@@ -50,7 +50,7 @@ export default function DoctorsPage() {
       <ConfirmDialog
         open={!!deleteTarget}
         title="حذف الطبيب"
-        description={`هل تريد حذف ${deleteTarget?.name}؟ لا يمكن التراجع عن هذا الإجراء.`}
+        description={`هل تريد حذف ${deleteTarget?.name ?? ""}؟ لا يمكن التراجع عن هذا الإجراء.`}
         confirmLabel="حذف"
         onConfirm={deleteDoctor}
         onCancel={cancelDelete}

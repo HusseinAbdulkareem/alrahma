@@ -1,6 +1,6 @@
 import { CalendarCheck, Users, Wallet, Hourglass } from "lucide-react";
 import PageHeader from "@/components/shared/PageHeader";
-import StatCard from "@/features/admin/home/StatCard";
+import StatCard from "@/components/shared/StatCard";
 import TodayDoctorsTable from "@/features/admin/home/TodayDoctorsTable";
 import NoShowList from "@/features/admin/home/NoShowList";
 import { formatIQD } from "@/lib/utils";

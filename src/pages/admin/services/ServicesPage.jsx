@@ -50,7 +50,7 @@ export default function ServicesPage() {
       <ConfirmDialog
         open={!!deleteTarget}
         title="حذف الخدمة"
-        description={`هل تريد حذف ${deleteTarget?.name}؟ الفواتير السابقة ما تتأثر.`}
+        description={`هل تريد حذف ${deleteTarget?.name ?? ""}؟ الفواتير السابقة ما تتأثر.`}
         confirmLabel="حذف"
         onConfirm={deleteService}
         onCancel={cancelDelete}

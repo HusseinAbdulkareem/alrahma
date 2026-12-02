@@ -52,7 +52,7 @@ export default function StaffPage() {
       <ConfirmDialog
         open={!!deleteTarget}
         title="حذف الحساب"
-        description={`هل تريد حذف حساب ${deleteTarget?.name}؟ لا يمكن التراجع عن هذا الإجراء.`}
+        description={`هل تريد حذف حساب ${deleteTarget?.name ?? ""}؟ لا يمكن التراجع عن هذا الإجراء.`}
         confirmLabel="حذف"
         onConfirm={deleteStaff}
         onCancel={cancelDelete}
