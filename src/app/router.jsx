@@ -1,11 +1,12 @@
 import { lazy } from "react";
-import { CalendarClock, Home, Stethoscope, Tags } from "lucide-react";
+import { CalendarClock, Home, Stethoscope, Tags, UserCog } from "lucide-react";
 
 const HomePage = lazy(() => import("@/pages/admin/home/HomePage"));
 const DoctorsPage = lazy(() => import("@/pages/admin/doctors/DoctorsPage"));
 const SchedulesPage = lazy(
   () => import("@/pages/admin/schedules/SchedulesPage"),
 );
+const StaffPage = lazy(() => import("@/pages/admin/staff/StaffPage"));
 const ServicesPage = lazy(() => import("@/pages/admin/services/ServicesPage"));
 
 const HandleRoutes = () => {
@@ -33,6 +34,12 @@ const HandleRoutes = () => {
       component: ServicesPage,
       icon: Tags,
       name: "الخدمات والأسعار",
+    },
+    {
+      path: "/staff",
+      component: StaffPage,
+      icon: UserCog,
+      name: "الموظفون والصلاحيات",
     },
   ];
 };
