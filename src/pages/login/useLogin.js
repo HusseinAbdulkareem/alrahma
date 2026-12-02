@@ -1,8 +1,9 @@
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import { useAxios } from "@/lib/axios";
 import { Context } from "@/hooks/Context";
-import { toast } from "sonner";
+import { loginSchema } from "./schema";
 
 export function useLogin() {
   const [username, setUsername] = useState("");
@@ -15,46 +16,38 @@ export function useLogin() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    e.stopPropagation();
 
-    if (!username.trim()) {
-      toast("يرجى إدخال اسم المستخدم");
-      return;
-    }
-
-    if (!password.trim()) {
-      toast("يرجى إدخال كلمة المرور");
+    const parsed = loginSchema.safeParse({ username, password });
+    if (!parsed.success) {
+      toast(parsed.error.issues[0].message);
       return;
     }
 
     setIsLoading(true);
 
     try {
-      const response = await axios.post("auth/login", { username, password });
+      const response = await axios.post("auth/login", parsed.data);
 
       if (!response.data?.success) {
         toast(response.data?.message || "حدث خطأ أثناء تسجيل الدخول");
-        setIsLoading(false);
         return;
       }
 
       const token = response.data?.data?.token || response.data?.token;
       const user = response.data?.data?.user || response.data?.user;
 
-      if (token) {
-        localStorage.setItem("token", token);
-        localStorage.setItem("user", JSON.stringify(user));
-        setToken(token);
-        setUserToken(user);
-        toast("تم تسجيل الدخول بنجاح", { duration: 700 });
-        navigate("/");
-      } else {
+      if (!token) {
         toast("حدث خطأ في البيانات المستلمة");
-        setIsLoading(false);
+        return;
       }
+
+      setToken(token);
+      setUserToken(user);
+      toast("تم تسجيل الدخول بنجاح", { duration: 700 });
+      navigate("/");
     } catch (error) {
-      console.error("Login error:", error);
       toast(error?.response?.data?.message || "حدث خطأ أثناء تسجيل الدخول");
+    } finally {
       setIsLoading(false);
     }
   };
