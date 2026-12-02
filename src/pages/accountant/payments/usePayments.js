@@ -32,7 +32,6 @@ const sum = (list) => list.reduce((total, n) => total + n, 0);
 
 export function usePayments() {
   const [entries, setEntries] = useState(initialEntries);
-  const [tab, setTab] = useState("invoices");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState(ALL);
   const [paymentTarget, setPaymentTarget] = useState(null); // { invoice, mode }
@@ -70,11 +69,6 @@ export function usePayments() {
   const invoiceRows = invoices
     .filter((i) => matches(i.patient))
     .filter((i) => statusFilter === ALL || i.status === statusFilter);
-
-  const ledgerRows = entries
-    .map((e) => ({ ...e, patient: invoices.find((i) => i.id === e.invoiceId).patient }))
-    .filter((e) => matches(e.patient))
-    .sort((a, b) => b.at.localeCompare(a.at));
 
   const addEntry = (entry) => {
     const id = Date.now();
@@ -139,15 +133,12 @@ export function usePayments() {
 
   return {
     ALL,
-    tab,
-    setTab,
     search,
     setSearch,
     statusFilter,
     setStatusFilter,
     stats,
     invoiceRows,
-    ledgerRows,
 
     paymentTarget,
     openReceive,

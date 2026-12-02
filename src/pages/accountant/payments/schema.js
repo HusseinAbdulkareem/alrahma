@@ -7,11 +7,6 @@ export const invoiceStatuses = {
   paid: { label: "مدفوع", className: "bg-success/15 text-success" },
 };
 
-export const entryKinds = {
-  payment: { label: "دفعة", className: "bg-success/15 text-success" },
-  refund: { label: "استرجاع", className: "bg-destructive/10 text-destructive" },
-};
-
 const toErrors = (issues) => {
   const errors = {};
   for (const issue of issues) {
