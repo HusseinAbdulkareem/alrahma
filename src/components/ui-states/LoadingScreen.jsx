@@ -1,21 +1,13 @@
-import React from "react";
-import { PropagateLoader } from "react-spinners";
 import { useTranslation } from "react-i18next";
+import { Spinner } from "@/components/ui/spinner";
 
 const LoadingScreen = () => {
   const { t } = useTranslation();
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-background/80 backdrop-blur-sm z-50">
-      <div className="text-center">
-        <PropagateLoader
-          color="hsl(var(--primary))"
-          loading={true}
-          size={25}
-          speedMultiplier={1.5}
-        />
-        <p className="text-foreground mt-8 text-xl font-medium">
-          {t("loading")}
-        </p>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
+      <div className="flex flex-col items-center gap-4">
+        <Spinner className="size-10 text-primary" />
+        <p className="text-xl font-medium text-foreground">{t("loading")}</p>
       </div>
     </div>
   );

@@ -11,11 +11,12 @@ import {
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
 import { formatDate } from "@/lib/utils";
+import { Card } from "@/components/ui/card";
 
 export default function DoctorPatientsTable({ rows, onOpen }) {
   const { t } = useTranslation("doctor");
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow>
@@ -65,6 +66,6 @@ export default function DoctorPatientsTable({ rows, onOpen }) {
           ))}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }

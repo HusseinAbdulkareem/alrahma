@@ -13,6 +13,7 @@ import {
 import EmptyState from "@/components/ui-states/EmptyState";
 import { formatIQD } from "@/lib/utils";
 import { categories } from "@/pages/admin/services/schema";
+import { Card } from "@/components/ui/card";
 
 const categoryLabel = (value) => categories.find((c) => c.value === value)?.label;
 
@@ -24,7 +25,7 @@ const formatPrice = ({ price, currency }) =>
 export default function ServicesTable({ services, onEdit, onDelete }) {
   const { t } = useTranslation("admin");
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow>
@@ -88,6 +89,6 @@ export default function ServicesTable({ services, onEdit, onDelete }) {
           ))}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }

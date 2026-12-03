@@ -1,20 +1,34 @@
-import { cn } from "@/lib/utils";
+import * as React from "react"
+import { cva } from "class-variance-authority";
 
-const variants = {
-  default:     "bg-primary text-primary-foreground",
-  secondary:   "bg-secondary text-secondary-foreground",
-  destructive: "bg-destructive text-destructive-foreground",
-  outline:     "border border-border text-foreground",
-};
+import { cn } from "@/lib/utils"
 
-export function Badge({ className, variant = "default", children }) {
-  return (
-    <span className={cn(
-      "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium",
-      variants[variant],
-      className
-    )}>
-      {children}
-    </span>
-  );
+const badgeVariants = cva(
+  "inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+  {
+    variants: {
+      variant: {
+        default:
+          "border-transparent bg-primary text-primary-foreground",
+        secondary:
+          "border-transparent bg-secondary text-secondary-foreground",
+        destructive:
+          "border-transparent bg-destructive text-destructive-foreground",
+        outline: "text-foreground",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+)
+
+function Badge({
+  className,
+  variant,
+  ...props
+}) {
+  return (<div className={cn(badgeVariants({ variant }), className)} {...props} />);
 }
+
+export { Badge, badgeVariants }

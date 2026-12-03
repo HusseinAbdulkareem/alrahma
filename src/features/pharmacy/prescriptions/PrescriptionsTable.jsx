@@ -13,11 +13,12 @@ import {
 import EmptyState from "@/components/ui-states/EmptyState";
 import { formatDateTime } from "@/lib/utils";
 import { statuses } from "@/pages/pharmacy/prescriptions/schema";
+import { Card } from "@/components/ui/card";
 
 export default function PrescriptionsTable({ rows, onOpen }) {
   const { t } = useTranslation("pharmacy");
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow>
@@ -89,6 +90,6 @@ export default function PrescriptionsTable({ rows, onOpen }) {
           })}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }

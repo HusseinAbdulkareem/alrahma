@@ -13,13 +13,14 @@ import {
 import EmptyState from "@/components/ui-states/EmptyState";
 import { formatDate, formatIQD, formatTime } from "@/lib/utils";
 import { statuses, visitTypes } from "@/pages/reception/appointments/schema";
+import { Card } from "@/components/ui/card";
 
 const visitLabel = (value) => visitTypes.find((v) => v.value === value)?.label;
 
 export default function AppointmentsTable({ rows, onReschedule, onCancel }) {
   const { t } = useTranslation("reception");
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow>
@@ -103,6 +104,6 @@ export default function AppointmentsTable({ rows, onReschedule, onCancel }) {
           })}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }

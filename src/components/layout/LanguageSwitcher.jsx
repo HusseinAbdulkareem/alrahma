@@ -1,29 +1,24 @@
 import { useTranslation } from "react-i18next";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { LANGUAGES } from "@/i18n";
 
 export default function LanguageSwitcher() {
   const { i18n, t } = useTranslation();
 
   return (
-    <div
-      role="group"
+    <ToggleGroup
+      type="single"
+      variant="outline"
+      size="sm"
       aria-label={t("language")}
-      className="flex items-center gap-1 rounded-lg bg-muted p-1"
+      value={i18n.language}
+      onValueChange={(code) => code && i18n.changeLanguage(code)}
     >
       {Object.entries(LANGUAGES).map(([code, lang]) => (
-        <button
-          key={code}
-          type="button"
-          title={lang.label}
-          aria-pressed={i18n.language === code}
-          onClick={() => i18n.changeLanguage(code)}
-          className={`rounded-md px-2.5 py-1.5 text-sm font-semibold transition-colors ${
-            i18n.language === code ? "bg-background shadow-sm" : "hover:bg-background"
-          }`}
-        >
+        <ToggleGroupItem key={code} value={code} title={lang.label} aria-label={lang.label}>
           {lang.short}
-        </button>
+        </ToggleGroupItem>
       ))}
-    </div>
+    </ToggleGroup>
   );
 }

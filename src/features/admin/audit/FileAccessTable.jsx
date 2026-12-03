@@ -11,11 +11,12 @@ import {
 import EmptyState from "@/components/ui-states/EmptyState";
 import { formatDateTime } from "@/lib/utils";
 import { accessBasis } from "@/pages/admin/audit/schema";
+import { Card } from "@/components/ui/card";
 
 export default function FileAccessTable({ rows }) {
   const { t } = useTranslation("admin");
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow>
@@ -54,6 +55,6 @@ export default function FileAccessTable({ rows }) {
           ))}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }

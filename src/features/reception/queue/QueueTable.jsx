@@ -13,6 +13,7 @@ import {
 import EmptyState from "@/components/ui-states/EmptyState";
 import { formatTime } from "@/lib/utils";
 import { statuses } from "@/pages/reception/queue/schema";
+import { Card } from "@/components/ui/card";
 
 function Actions({ row, onCheckIn, onNoShow }) {
   const { t } = useTranslation("reception");
@@ -57,7 +58,7 @@ export default function QueueTable({
 }) {
   const { t } = useTranslation("reception");
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow>
@@ -116,6 +117,6 @@ export default function QueueTable({
           })}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }

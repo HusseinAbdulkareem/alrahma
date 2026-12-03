@@ -11,13 +11,14 @@ import {
 import EmptyState from "@/components/ui-states/EmptyState";
 import { formatDateTime } from "@/lib/utils";
 import { actions } from "@/pages/admin/audit/schema";
+import { Card } from "@/components/ui/card";
 
 const findAction = (value) => actions.find((a) => a.value === value);
 
 export default function AuditTable({ rows }) {
   const { t } = useTranslation("admin");
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow>
@@ -59,6 +60,6 @@ export default function AuditTable({ rows }) {
           })}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }

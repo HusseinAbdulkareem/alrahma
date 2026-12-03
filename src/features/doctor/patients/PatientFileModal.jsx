@@ -9,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import Section from "@/components/shared/Section";
 import { formatDate, formatDateTime } from "@/lib/utils";
 import { formatResult, isAbnormal } from "@/pages/lab/requests/useLabRequests";
@@ -30,10 +31,8 @@ function FileBody({ file, onClose }) {
   // نفس هيكل نافذة الكشف: الجسم يسكرول والزر ثابت تحت
   return (
     <div style={{ display: "flex", flexDirection: "column", minHeight: 0, flex: 1 }}>
-      <div
-        className="space-y-4 px-6 py-4"
-        style={{ flex: 1, minHeight: 0, overflowY: "auto" }}
-      >
+      <ScrollArea className="[&>[data-radix-scroll-area-viewport]]:max-h-[calc(90vh-11rem)]">
+        <div className="space-y-4 px-6 py-4">
         <Section icon={History} title={t("patients.file.visits")}>
           {visits.length === 0 ? (
             <Empty>{t("patients.file.noVisits")}</Empty>
@@ -123,7 +122,8 @@ function FileBody({ file, onClose }) {
             </ul>
           )}
         </Section>
-      </div>
+        </div>
+      </ScrollArea>
 
       <div className="flex justify-end border-t bg-background px-6 py-3">
         <Button type="button" variant="outline" onClick={onClose}>

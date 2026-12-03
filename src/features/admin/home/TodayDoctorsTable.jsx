@@ -9,11 +9,12 @@ import {
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
 import { formatIQD } from "@/lib/utils";
+import { Card } from "@/components/ui/card";
 
 export default function TodayDoctorsTable({ rows }) {
   const { t } = useTranslation("admin");
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="overflow-hidden">
       <div className="border-b px-4 py-3 font-semibold">{t("home.byDoctor.title")}</div>
       <Table>
         <TableHeader>
@@ -53,6 +54,6 @@ export default function TodayDoctorsTable({ rows }) {
           ))}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }

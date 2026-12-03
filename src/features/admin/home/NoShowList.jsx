@@ -1,10 +1,11 @@
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 
 export default function NoShowList({ patients }) {
   const { t } = useTranslation("admin");
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="overflow-hidden">
       <div className="border-b px-4 py-3 font-semibold">{t("home.noShow.title")}</div>
       <ul className="divide-y">
         {patients.map((patient) => (
@@ -24,6 +25,6 @@ export default function NoShowList({ patients }) {
           </li>
         ))}
       </ul>
-    </div>
+    </Card>
   );
 }

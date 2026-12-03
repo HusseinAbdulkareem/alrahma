@@ -1,6 +1,5 @@
 import i18n from "@/i18n";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -9,6 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import PageHeader from "@/components/shared/PageHeader";
 import AuditTable from "@/features/admin/audit/AuditTable";
 import FileAccessTable from "@/features/admin/audit/FileAccessTable";
@@ -86,18 +86,15 @@ export default function AuditPage() {
         }
       />
 
-      <div className="flex gap-1">
-        {tabs.map((t) => (
-          <Button
-            key={t.value}
-            size="sm"
-            variant={t.value === tab ? "secondary" : "ghost"}
-            onClick={() => setTab(t.value)}
-          >
-            {t.label}
-          </Button>
-        ))}
-      </div>
+      <Tabs value={tab} onValueChange={setTab}>
+        <TabsList>
+          {tabs.map((t) => (
+            <TabsTrigger key={t.value} value={t.value}>
+              {t.label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </Tabs>
 
       {isOperations ? <AuditTable rows={rows} /> : <FileAccessTable rows={fileRows} />}
     </div>

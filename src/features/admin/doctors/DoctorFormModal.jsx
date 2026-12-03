@@ -9,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import FormField from "@/components/shared/FormField";
@@ -131,11 +132,9 @@ function DoctorForm({ doctor, onClose, onSubmit }) {
       </div>
 
       <Label className="flex cursor-pointer items-center gap-2">
-        <input
-          type="checkbox"
-          className="h-4 w-4 accent-primary"
+        <Checkbox
           checked={form.isActive}
-          onChange={(e) => setField("isActive", e.target.checked)}
+          onCheckedChange={(checked) => setField("isActive", checked === true)}
         />
         {t("doctors.form.active")}
       </Label>

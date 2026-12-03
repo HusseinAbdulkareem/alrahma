@@ -12,11 +12,12 @@ import {
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
 import { formatDate, formatIQD } from "@/lib/utils";
+import { Card } from "@/components/ui/card";
 
 export default function SettlementsTable({ rows, onPay }) {
   const { t } = useTranslation("admin");
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow>
@@ -79,6 +80,6 @@ export default function SettlementsTable({ rows, onPay }) {
           ))}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }

@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
 import { genders } from "@/pages/reception/patients/schema";
+import { Card } from "@/components/ui/card";
 
 const genderLabel = (value) => genders.find((g) => g.value === value)?.label;
 
@@ -22,7 +23,7 @@ const formatBirthDate = (iso) => {
 export default function PatientsTable({ patients, onEdit }) {
   const { t } = useTranslation("reception");
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow>
@@ -69,6 +70,6 @@ export default function PatientsTable({ patients, onEdit }) {
           ))}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }

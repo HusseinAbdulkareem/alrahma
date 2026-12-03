@@ -8,6 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -109,11 +110,9 @@ function ServiceForm({ service, onClose, onSubmit }) {
       </div>
 
       <Label className="flex cursor-pointer items-center gap-2">
-        <input
-          type="checkbox"
-          className="h-4 w-4 accent-primary"
+        <Checkbox
           checked={form.isActive}
-          onChange={(e) => setField("isActive", e.target.checked)}
+          onCheckedChange={(checked) => setField("isActive", checked === true)}
         />
         {t("services.form.active")}
       </Label>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FlaskConical, History, Pill, Plus, Stethoscope, X } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -10,6 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Select,
@@ -80,10 +82,8 @@ function ConsultationForm({ history, tests, onClose, onSubmit }) {
       onSubmit={handleSubmit}
       style={{ display: "flex", flexDirection: "column", minHeight: 0, flex: 1 }}
     >
-      <div
-        className="space-y-4 px-6 py-4"
-        style={{ flex: 1, minHeight: 0, overflowY: "auto" }}
-      >
+      <ScrollArea className="[&>[data-radix-scroll-area-viewport]]:max-h-[calc(90vh-11rem)]">
+        <div className="space-y-4 px-6 py-4">
         <Section icon={History} title={t("consult.history")}>
           {history.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t("consult.noHistory")}</p>
@@ -223,25 +223,27 @@ function ConsultationForm({ history, tests, onClose, onSubmit }) {
           {form.testKeys.length > 0 && (
             <ul className="flex flex-wrap gap-2">
               {form.testKeys.map((key) => (
-                <li
-                  key={key}
-                  className="flex items-center gap-1 rounded-full bg-primary/10 py-1 ps-3 pe-1 text-sm text-primary"
-                >
-                  {tests[key].name}
-                  <button
-                    type="button"
-                    aria-label={t("consult.removeTest")}
-                    className="rounded-full p-1 hover:bg-primary/20"
-                    onClick={() => removeTest(key)}
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
+                <li key={key}>
+                  <Badge variant="secondary" className="gap-1 py-1 ps-3 pe-1 text-sm">
+                    {tests[key].name}
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="h-5 w-5 rounded-full"
+                      aria-label={t("consult.removeTest")}
+                      onClick={() => removeTest(key)}
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </Button>
+                  </Badge>
                 </li>
               ))}
             </ul>
           )}
         </Section>
-      </div>
+        </div>
+      </ScrollArea>
 
       <div className="flex flex-wrap items-center justify-end gap-2 border-t bg-background px-6 py-3">
         <Button type="button" variant="outline" onClick={onClose}>

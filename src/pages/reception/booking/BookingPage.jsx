@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -10,6 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import PageHeader from "@/components/shared/PageHeader";
+import DatePicker from "@/components/shared/DatePicker";
 import FormField from "@/components/shared/FormField";
 import SlotPicker from "@/components/shared/SlotPicker";
 import { formatIQD } from "@/lib/utils";
@@ -39,7 +41,7 @@ export default function BookingPage() {
         subtitle={t("booking.subtitle")}
       />
 
-      <section className="space-y-4 rounded-lg border bg-card p-5">
+      <Card className="space-y-4 p-5">
         <FormField label={t("booking.patient")} htmlFor="patientId" error={errors.patientId}>
           <Select
             value={form.patientId}
@@ -77,14 +79,11 @@ export default function BookingPage() {
             </Select>
           </FormField>
           <FormField label={t("booking.date")} htmlFor="date" error={errors.date}>
-            <Input
+            <DatePicker
               id="date"
-              type="date"
-              dir="ltr"
-              className="text-start"
               min={TODAY}
               value={form.date}
-              onChange={(e) => setField("date", e.target.value)}
+              onChange={(value) => setField("date", value)}
             />
           </FormField>
           <FormField label={t("booking.visitType")} htmlFor="visitType" error={errors.visitType}>
@@ -124,9 +123,9 @@ export default function BookingPage() {
             error={errors.time}
           />
         </div>
-      </section>
+      </Card>
 
-      <section className="space-y-4 rounded-lg border bg-card p-5">
+      <Card className="space-y-4 p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="text-sm text-muted-foreground">
             {t("booking.fee")}{" "}
@@ -137,7 +136,7 @@ export default function BookingPage() {
           </div>
           <Button type="submit">{t("booking.confirm")}</Button>
         </div>
-      </section>
+      </Card>
     </form>
   );
 }

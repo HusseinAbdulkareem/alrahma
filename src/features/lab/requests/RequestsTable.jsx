@@ -17,6 +17,7 @@ import {
   formatResult,
   isAbnormal,
 } from "@/pages/lab/requests/useLabRequests";
+import { Card } from "@/components/ui/card";
 
 function Actions({ row, onEnter, onConfirm }) {
   const { t } = useTranslation("lab");
@@ -47,7 +48,7 @@ function Actions({ row, onEnter, onConfirm }) {
 export default function RequestsTable({ rows, onEnter, onConfirm }) {
   const { t } = useTranslation("lab");
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow>
@@ -124,6 +125,6 @@ export default function RequestsTable({ rows, onEnter, onConfirm }) {
           })}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }

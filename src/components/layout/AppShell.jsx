@@ -9,6 +9,7 @@ import {
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "@/components/layout/theme-provider.jsx";
 import { Separator } from "@/components/ui/separator";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -51,30 +52,20 @@ export default function AppShell({ children }) {
           className="sticky top-0 z-50 flex h-16 shrink-0 items-center gap-2 border-b px-4 bg-background"
         >
           {/* Theme toggle  */}
-          <div className="flex items-center gap-1 rounded-lg bg-muted p-1">
-            <button
-              className={`rounded-md p-2 transition-colors ${
-                theme === "light"
-                  ? "bg-background shadow-sm"
-                  : "hover:bg-background"
-              }`}
-              aria-label={t("theme.light")}
-              onClick={() => setTheme("light")}
-            >
+          <ToggleGroup
+            type="single"
+            variant="outline"
+            size="sm"
+            value={theme}
+            onValueChange={(value) => value && setTheme(value)}
+          >
+            <ToggleGroupItem value="light" aria-label={t("theme.light")}>
               <Sun className="h-4 w-4" />
-            </button>
-            <button
-              className={`rounded-md p-2 transition-colors ${
-                theme === "dark"
-                  ? "bg-background shadow-sm"
-                  : "hover:bg-background"
-              }`}
-              aria-label={t("theme.dark")}
-              onClick={() => setTheme("dark")}
-            >
+            </ToggleGroupItem>
+            <ToggleGroupItem value="dark" aria-label={t("theme.dark")}>
               <Moon className="h-4 w-4" />
-            </button>
-          </div>
+            </ToggleGroupItem>
+          </ToggleGroup>
           <LanguageSwitcher />
           <SidebarTrigger className="-me-1" />
           <Separator

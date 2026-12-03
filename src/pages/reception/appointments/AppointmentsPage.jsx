@@ -9,6 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import DatePicker from "@/components/shared/DatePicker";
 import PageHeader from "@/components/shared/PageHeader";
 import ConfirmDialog from "@/components/shared/ConfirmDialog";
 import AppointmentsTable from "@/features/reception/appointments/AppointmentsTable";
@@ -70,13 +71,12 @@ export default function AppointmentsPage() {
             ))}
           </SelectContent>
         </Select>
-        <Input
-          type="date"
-          dir="ltr"
-          className="w-44 text-start"
+        <DatePicker
+          className="w-44"
           aria-label={t("appointments.date")}
+          placeholder={t("appointments.date")}
           value={dateFilter}
-          onChange={(e) => setDateFilter(e.target.value)}
+          onChange={setDateFilter}
         />
         {dateFilter && (
           <Button variant="ghost" onClick={() => setDateFilter("")}>

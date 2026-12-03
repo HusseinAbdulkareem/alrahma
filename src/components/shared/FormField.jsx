@@ -1,17 +1,17 @@
 import { AlertCircle } from "lucide-react";
-import { Label } from "@/components/ui/label";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 
 export default function FormField({ label, htmlFor, error, children }) {
   return (
-    <div className="space-y-1.5">
-      <Label htmlFor={htmlFor}>{label}</Label>
+    <Field data-invalid={!!error} className="gap-1.5">
+      <FieldLabel htmlFor={htmlFor}>{label}</FieldLabel>
       {children}
       {error && (
-        <p className="flex items-center gap-1 text-xs text-destructive">
+        <FieldError className="flex items-center gap-1 text-xs">
           <AlertCircle className="h-3.5 w-3.5" />
           {error}
-        </p>
+        </FieldError>
       )}
-    </div>
+    </Field>
   );
 }

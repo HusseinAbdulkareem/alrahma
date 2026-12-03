@@ -12,11 +12,12 @@ import {
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
 import { formatIQD } from "@/lib/utils";
+import { Card } from "@/components/ui/card";
 
 export default function DoctorsTable({ doctors, onEdit, onDelete }) {
   const { t } = useTranslation("admin");
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow>
@@ -89,6 +90,6 @@ export default function DoctorsTable({ doctors, onEdit, onDelete }) {
           ))}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }

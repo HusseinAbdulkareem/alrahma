@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import DatePicker from "@/components/shared/DatePicker";
 import FormField from "@/components/shared/FormField";
 import SlotPicker from "@/components/shared/SlotPicker";
 import { TODAY } from "@/data";
@@ -46,14 +47,11 @@ function RescheduleForm({ appointment, getSlots, onClose, onSubmit }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <FormField label={t("appointments.reschedule.newDate")} htmlFor="date" error={errors.date}>
-        <Input
+        <DatePicker
           id="date"
-          type="date"
-          dir="ltr"
-          className="text-start"
           min={TODAY}
           value={form.date}
-          onChange={(e) => setField("date", e.target.value)}
+          onChange={(value) => setField("date", value)}
         />
       </FormField>
 

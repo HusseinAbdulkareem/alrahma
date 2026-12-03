@@ -17,6 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import DatePicker from "@/components/shared/DatePicker";
 import FormField from "@/components/shared/FormField";
 import NumberInput from "@/components/shared/NumberInput";
 import { TODAY } from "@/data";
@@ -68,14 +69,11 @@ function AbsenceForm({ doctors, affectedBy, onClose, onSubmit }) {
 
       <div className="grid grid-cols-2 gap-3">
         <FormField label={t("appointments.absenceForm.date")} htmlFor="date" error={errors.date}>
-          <Input
+          <DatePicker
             id="date"
-            type="date"
-            dir="ltr"
-            className="text-start"
             min={TODAY}
             value={form.date}
-            onChange={(e) => setField("date", e.target.value)}
+            onChange={(value) => setField("date", value)}
           />
         </FormField>
         <FormField label={t("appointments.absenceForm.kind")} htmlFor="kind" error={errors.kind}>

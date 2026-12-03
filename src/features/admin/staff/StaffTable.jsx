@@ -12,13 +12,14 @@ import {
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
 import { roles } from "@/pages/admin/staff/schema";
+import { Card } from "@/components/ui/card";
 
 const findRole = (value) => roles.find((r) => r.value === value);
 
 export default function StaffTable({ staff, onEdit, onToggleActive, onDelete }) {
   const { t } = useTranslation("admin");
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow>
@@ -95,6 +96,6 @@ export default function StaffTable({ staff, onEdit, onToggleActive, onDelete }) 
           ))}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }

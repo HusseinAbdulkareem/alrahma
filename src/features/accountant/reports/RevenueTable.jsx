@@ -9,11 +9,12 @@ import {
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
 import { formatIQD } from "@/lib/utils";
+import { Card } from "@/components/ui/card";
 
 export default function RevenueTable({ rows, isMonthly }) {
   const { t } = useTranslation("accountant");
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow>
@@ -49,6 +50,6 @@ export default function RevenueTable({ rows, isMonthly }) {
           ))}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }

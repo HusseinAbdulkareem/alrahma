@@ -13,11 +13,12 @@ import {
 import EmptyState from "@/components/ui-states/EmptyState";
 import { formatIQD } from "@/lib/utils";
 import { invoiceStatuses } from "@/pages/accountant/payments/schema";
+import { Card } from "@/components/ui/card";
 
 export default function InvoicesTable({ rows, onReceive, onRefund, onPrint }) {
   const { t } = useTranslation("accountant");
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow>
@@ -108,6 +109,6 @@ export default function InvoicesTable({ rows, onReceive, onRefund, onPrint }) {
           })}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }

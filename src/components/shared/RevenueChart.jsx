@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { formatIQD } from "@/lib/utils";
 
 export default function RevenueChart({
@@ -14,7 +15,7 @@ export default function RevenueChart({
   const max = Math.max(...series.map((d) => d.expected));
 
   return (
-    <div className="rounded-lg border bg-card p-4">
+    <Card className="p-4">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
           <div className="font-semibold">{t("revenue.title")}</div>
@@ -22,18 +23,19 @@ export default function RevenueChart({
             {t("revenue.summary", { collected: formatIQD(collected), expected: formatIQD(expected) })}
           </div>
         </div>
-        <div className="flex gap-1">
+        <ToggleGroup
+          type="single"
+          variant="outline"
+          size="sm"
+          value={period}
+          onValueChange={(value) => value && onPeriodChange(value)}
+        >
           {periods.map((p) => (
-            <Button
-              key={p.value}
-              size="sm"
-              variant={p.value === period ? "secondary" : "ghost"}
-              onClick={() => onPeriodChange(p.value)}
-            >
+            <ToggleGroupItem key={p.value} value={p.value}>
               {t(`revenue.periods.${p.value}`)}
-            </Button>
+            </ToggleGroupItem>
           ))}
-        </div>
+        </ToggleGroup>
       </div>
 
       <div className="flex h-44 items-end gap-1">
@@ -69,6 +71,6 @@ export default function RevenueChart({
           {t("revenue.collected")}
         </span>
       </div>
-    </div>
+    </Card>
   );
 }

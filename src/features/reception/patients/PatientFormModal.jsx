@@ -17,6 +17,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { TODAY } from "@/data";
+import DatePicker from "@/components/shared/DatePicker";
 import FormField from "@/components/shared/FormField";
 import { genders, validatePatient } from "@/pages/reception/patients/schema";
 
@@ -83,13 +85,12 @@ function PatientForm({ patient, others, onClose, onSubmit }) {
           htmlFor="birthDate"
           error={errors.birthDate}
         >
-          <Input
+          <DatePicker
             id="birthDate"
-            type="date"
-            dir="ltr"
-            className="text-start"
+            yearPicker
+            max={TODAY}
             value={form.birthDate}
-            onChange={(e) => setField("birthDate", e.target.value)}
+            onChange={(value) => setField("birthDate", value)}
           />
         </FormField>
       </div>

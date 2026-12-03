@@ -1,5 +1,5 @@
-import { Toaster } from "sonner";
 import { useTranslation } from "react-i18next";
+import { Toaster } from "@/components/ui/sonner";
 
 export default function AppToaster() {
   const { i18n } = useTranslation();

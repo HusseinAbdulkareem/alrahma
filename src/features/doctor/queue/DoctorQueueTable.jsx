@@ -13,20 +13,25 @@ import {
 import EmptyState from "@/components/ui-states/EmptyState";
 import { formatTime } from "@/lib/utils";
 import { statuses } from "@/pages/reception/queue/schema";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Card } from "@/components/ui/card";
 
 function Actions({ row, hasActive, onStart, onOpen }) {
   const { t } = useTranslation("doctor");
   if (row.status === "waiting") {
     return (
-      <Button
-        size="sm"
-        disabled={hasActive}
-        title={hasActive ? t("queue.table.finishFirst") : undefined}
-        onClick={() => onStart(row)}
-      >
-        <Play className="h-4 w-4 me-1" />
-        {t("queue.table.start")}
-      </Button>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          {/* الزر المعطّل ما يطلع Tooltip، فنلفّه بـ span */}
+          <span className="inline-block" tabIndex={hasActive ? 0 : undefined}>
+            <Button size="sm" disabled={hasActive} onClick={() => onStart(row)}>
+              <Play className="h-4 w-4 me-1" />
+              {t("queue.table.start")}
+            </Button>
+          </span>
+        </TooltipTrigger>
+        {hasActive && <TooltipContent>{t("queue.table.finishFirst")}</TooltipContent>}
+      </Tooltip>
     );
   }
   if (row.status === "inConsult") {
@@ -43,7 +48,7 @@ function Actions({ row, hasActive, onStart, onOpen }) {
 export default function DoctorQueueTable({ rows, hasActive, onStart, onOpen }) {
   const { t } = useTranslation("doctor");
   return (
-    <div className="rounded-lg border bg-card">
+    <Card className="overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow>
@@ -91,6 +96,6 @@ export default function DoctorQueueTable({ rows, hasActive, onStart, onOpen }) {
           })}
         </TableBody>
       </Table>
-    </div>
+    </Card>
   );
 }
