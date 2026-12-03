@@ -1,6 +1,5 @@
 import * as React from "react";
 
-
 import { AppSidebar } from "@/components/layout/sidebar/app-sidebar";
 import {
   SidebarInset,
@@ -42,10 +41,15 @@ export default function AppShell({ children }) {
   });
 
   return (
-    // الفراغ اللي يحجزه السايدبار يجي بعد المحتوى بالـ DOM، فبالإنجليزي (سايدبار يسار) نعكس الترتيب
-    <SidebarProvider dir="ltr" className={dir === "rtl" ? "" : "flex-row-reverse"}>
+    <SidebarProvider
+      dir="ltr"
+      className={dir === "rtl" ? "" : "flex-row-reverse"}
+    >
       <SidebarInset>
-        <header dir={dir} className="sticky top-0 z-50 flex h-16 shrink-0 items-center gap-2 border-b px-4 bg-background">
+        <header
+          dir={dir}
+          className="sticky top-0 z-50 flex h-16 shrink-0 items-center gap-2 border-b px-4 bg-background"
+        >
           {/* Theme toggle  */}
           <div className="flex items-center gap-1 rounded-lg bg-muted p-1">
             <button
