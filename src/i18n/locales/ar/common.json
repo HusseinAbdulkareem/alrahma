@@ -17,7 +17,8 @@
     "reception": "موظف الاستقبال",
     "accountant": "المحاسب",
     "lab": "المختبر",
-    "pharmacy": "الصيدلية"
+    "pharmacy": "الصيدلية",
+    "doctor": "الطبيب"
   },
   "nav": {
     "home": "الرئيسية",
@@ -35,7 +36,8 @@
     "payments": "المدفوعات",
     "reports": "التقارير",
     "labRequests": "طلبات التحاليل",
-    "prescriptions": "الوصفات"
+    "prescriptions": "الوصفات",
+    "doctorQueue": "طابور الكشف"
   },
   "actions": {
     "confirm": "تأكيد",

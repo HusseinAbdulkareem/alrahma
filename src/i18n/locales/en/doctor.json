@@ -1,0 +1,60 @@
+{
+  "gender": {
+    "male": "Male",
+    "female": "Female"
+  },
+  "queue": {
+    "title": "Consultation queue",
+    "subtitle": "Your patients today in order",
+    "stats": {
+      "waiting": "Waiting",
+      "inConsult": "With you now",
+      "done": "Seen"
+    },
+    "table": {
+      "patient": "Patient",
+      "appointment": "Appointment",
+      "status": "Status",
+      "action": "Action",
+      "age": "{{age}} years",
+      "noAppointment": "No appointment",
+      "start": "Start consultation",
+      "continue": "Continue consultation",
+      "finishFirst": "Finish the current patient first",
+      "emptyTitle": "No patients",
+      "emptyDesc": "There are no patients in the queue today."
+    }
+  },
+  "consult": {
+    "title": "Consultation: {{patient}}",
+    "description": "Enter the diagnosis, prescription and requested tests, then finish the consultation.",
+    "history": "Previous visits",
+    "noHistory": "This is the patient's first visit.",
+    "complaint": "Complaint",
+    "diagnosis": "Diagnosis",
+    "notes": "Notes",
+    "prescription": "Prescription",
+    "drugName": "Medicine name",
+    "dose": "Dose",
+    "qty": "Qty",
+    "addDrug": "Add medicine",
+    "removeDrug": "Remove medicine",
+    "tests": "Requested tests and imaging",
+    "addTest": "Add a test or imaging",
+    "removeTest": "Remove test",
+    "finish": "Finish consultation",
+    "later": "Close (continue later)"
+  },
+  "validation": {
+    "diagnosis": "Diagnosis is required (at least 3 characters)",
+    "drugName": "Enter the medicine name",
+    "qty": "Enter the quantity",
+    "qtyInteger": "The quantity must be a whole number",
+    "qtyPositive": "The quantity must be greater than zero"
+  },
+  "toast": {
+    "finished": "Consultation for {{patient}} finished",
+    "toPharmacy": "Prescription ({{count}} medicines) sent to the pharmacy",
+    "toLab": "{{count}} test request(s) sent to the lab"
+  }
+}

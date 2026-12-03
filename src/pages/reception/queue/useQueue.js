@@ -10,7 +10,7 @@ export const doctors = [
   { id: 3, name: "د. علي الموسوي", fee: 30000 },
 ];
 
-const initialTickets = [
+export const initialTickets = [
   { id: 1, patient: "محمد جاسم", doctorId: 1, time: "09:00", status: "inConsult", arrivedAt: "08:50", paid: true },
   { id: 2, patient: "زينب كاظم", doctorId: 1, time: "09:15", status: "waiting", arrivedAt: "09:05", paid: true },
   { id: 3, patient: "فاطمة حسن", doctorId: 2, time: "09:30", status: "waiting", arrivedAt: "09:25", paid: false },

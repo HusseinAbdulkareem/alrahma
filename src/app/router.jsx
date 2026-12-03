@@ -44,6 +44,11 @@ const PatientsPage = lazy(
   () => import("@/pages/reception/patients/PatientsPage"),
 );
 
+// الطبيب
+const DoctorQueuePage = lazy(
+  () => import("@/pages/doctor/queue/DoctorQueuePage"),
+);
+
 // المحاسب
 const PaymentsPage = lazy(
   () => import("@/pages/accountant/payments/PaymentsPage"),
@@ -134,6 +139,17 @@ const useHandleRoutes = () => {
         component: PatientsPage,
         icon: Users,
         name: t("nav.patients"),
+      },
+    ];
+  }
+
+  if (userType === "doctor") {
+    return [
+      {
+        path: "/",
+        component: DoctorQueuePage,
+        icon: Stethoscope,
+        name: t("nav.doctorQueue"),
       },
     ];
   }

@@ -37,3 +37,10 @@ export const formatTime = (value) => {
   const period = i18n.t(hours < 12 ? "units.am" : "units.pm");
   return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${period}`;
 };
+
+// العمر بالسنوات من تاريخ الميلاد (YYYY-MM-DD) بالنسبة لتاريخ معيّن
+export const ageFrom = (birthDate, onDate) => {
+  const [by, bm, bd] = birthDate.split("-").map(Number);
+  const [y, m, d] = onDate.split("-").map(Number);
+  return y - by - (m < bm || (m === bm && d < bd) ? 1 : 0);
+};

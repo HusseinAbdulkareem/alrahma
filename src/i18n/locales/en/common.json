@@ -17,7 +17,8 @@
     "reception": "Receptionist",
     "accountant": "Accountant",
     "lab": "Laboratory",
-    "pharmacy": "Pharmacy"
+    "pharmacy": "Pharmacy",
+    "doctor": "Doctor"
   },
   "nav": {
     "home": "Home",
@@ -35,7 +36,8 @@
     "payments": "Payments",
     "reports": "Reports",
     "labRequests": "Lab requests",
-    "prescriptions": "Prescriptions"
+    "prescriptions": "Prescriptions",
+    "doctorQueue": "Consultation queue"
   },
   "actions": {
     "confirm": "Confirm",
