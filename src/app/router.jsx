@@ -8,6 +8,7 @@ import {
   HandCoins,
   Home,
   ListOrdered,
+  Pill,
   ScrollText,
   Settings,
   Stethoscope,
@@ -53,6 +54,11 @@ const ReportsPage = lazy(
 // المختبر
 const LabRequestsPage = lazy(
   () => import("@/pages/lab/requests/LabRequestsPage"),
+);
+
+// الصيدلية
+const PrescriptionsPage = lazy(
+  () => import("@/pages/pharmacy/prescriptions/PrescriptionsPage"),
 );
 
 const useHandleRoutes = () => {
@@ -156,6 +162,12 @@ const useHandleRoutes = () => {
         icon: FlaskConical,
         name: "طلبات التحاليل",
       },
+    ];
+  }
+
+  if (userType === "pharmacy") {
+    return [
+      { path: "/", component: PrescriptionsPage, icon: Pill, name: "الوصفات" },
     ];
   }
 

@@ -4,4 +4,5 @@ export const USER_TYPES = {
   reception: "موظف الاستقبال",
   accountant: "المحاسب",
   lab: "المختبر",
+  pharmacy: "الصيدلية",
 };
