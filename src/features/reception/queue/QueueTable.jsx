@@ -63,7 +63,7 @@ export default function QueueTable({
         <TableHeader>
           <TableRow>
             <TableHead className="text-start w-12">#</TableHead>
-            <TableHead className="text-start w-16">{t("queue.table.turn")}</TableHead>
+            <TableHead className="text-start whitespace-nowrap">{t("queue.table.turn")}</TableHead>
             <TableHead className="text-start">{t("queue.table.patient")}</TableHead>
             <TableHead className="text-start">{t("queue.table.doctor")}</TableHead>
             <TableHead className="text-start">{t("queue.table.appointment")}</TableHead>
@@ -85,8 +85,17 @@ export default function QueueTable({
             return (
               <TableRow key={row.id}>
                 <TableCell className="text-muted-foreground">{index + 1}</TableCell>
-                <TableCell className="font-bold text-primary">
-                  {row.position ?? "—"}
+                <TableCell className="whitespace-nowrap">
+                  {row.position ? (
+                    <>
+                      <div className="font-bold text-primary">{row.position}</div>
+                      <div className="text-xs text-muted-foreground">
+                        {t("queue.table.turnAt", { doctor: row.doctor.name })}
+                      </div>
+                    </>
+                  ) : (
+                    "—"
+                  )}
                 </TableCell>
                 <TableCell>
                   <div className="flex items-center gap-2">
