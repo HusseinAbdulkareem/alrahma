@@ -3,10 +3,6 @@
   "dashboard": "Dashboard",
   "home": "Home",
   "language": "Language",
-  "theme": {
-    "light": "Light",
-    "dark": "Dark"
-  },
   "user": {
     "name": "Staff name",
     "viewAs": "View as (demo)",

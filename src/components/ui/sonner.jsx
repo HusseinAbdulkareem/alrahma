@@ -1,15 +1,11 @@
 import { Toaster as Sonner } from "sonner"
 
-import { useTheme } from "@/components/layout/theme-provider.jsx"
-
 const Toaster = ({
   ...props
 }) => {
-  const { theme = "system" } = useTheme()
-
   return (
     <Sonner
-      theme={theme}
+      theme="light"
       className="toaster group"
       toastOptions={{
         classNames: {

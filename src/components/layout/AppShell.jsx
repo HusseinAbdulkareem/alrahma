@@ -6,10 +6,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { Moon, Sun } from "lucide-react";
-import { useTheme } from "@/components/layout/theme-provider.jsx";
 import { Separator } from "@/components/ui/separator";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -24,7 +21,6 @@ import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 
 export default function AppShell({ children }) {
-  const { theme, setTheme } = useTheme();
   const { t, i18n } = useTranslation();
   const dir = i18n.dir();
 
@@ -79,20 +75,6 @@ export default function AppShell({ children }) {
 
           <div className="ms-auto flex items-center gap-2">
             <LanguageSwitcher />
-            <ToggleGroup
-              type="single"
-              variant="outline"
-              size="sm"
-              value={theme}
-              onValueChange={(value) => value && setTheme(value)}
-            >
-              <ToggleGroupItem value="light" aria-label={t("theme.light")}>
-                <Sun className="h-4 w-4" />
-              </ToggleGroupItem>
-              <ToggleGroupItem value="dark" aria-label={t("theme.dark")}>
-                <Moon className="h-4 w-4" />
-              </ToggleGroupItem>
-            </ToggleGroup>
           </div>
         </header>
         <div className="flex-1 overflow-auto">{children}</div>
