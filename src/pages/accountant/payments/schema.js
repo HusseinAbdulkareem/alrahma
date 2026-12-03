@@ -1,11 +1,12 @@
+import i18n from "@/i18n";
 import { z } from "zod";
-import { toErrors } from "@/lib/validation";
+import { msg, toErrors } from "@/lib/validation";
 import { formatIQD } from "@/lib/utils";
 
 export const invoiceStatuses = {
-  unpaid: { label: "غير مدفوع", className: "bg-muted text-muted-foreground" },
-  partial: { label: "مدفوع جزئيًا", className: "bg-warning/15 text-warning" },
-  paid: { label: "مدفوع", className: "bg-success/15 text-success" },
+  unpaid: { get label() { return i18n.t("accountant:payments.status.unpaid"); }, className: "bg-muted text-muted-foreground" },
+  partial: { get label() { return i18n.t("accountant:payments.status.partial"); }, className: "bg-warning/15 text-warning" },
+  paid: { get label() { return i18n.t("accountant:payments.status.paid"); }, className: "bg-success/15 text-success" },
 };
 
 // ── استلام دفعة / استرجاع ─────────────────────────
@@ -15,16 +16,16 @@ export function validatePayment(form, { max, requireNote }) {
   const schema = z.object({
     amount: z
       .string()
-      .min(1, "اكتب المبلغ")
+      .min(1, msg("accountant:payments.validation.amountRequired"))
       .pipe(
         z.coerce
           .number()
-          .int("المبلغ لازم يكون رقم صحيح")
-          .min(1, "المبلغ لازم يكون أكثر من صفر")
-          .max(max, `المبلغ ما يزيد عن ${formatIQD(max)}`),
+          .int(msg("accountant:payments.validation.integer"))
+          .min(1, msg("accountant:payments.validation.positive"))
+          .max(max, { error: () => i18n.t("accountant:payments.validation.max", { amount: formatIQD(max) }) }),
       ),
     note: requireNote
-      ? z.string().trim().min(3, "اكتب السبب")
+      ? z.string().trim().min(3, msg("accountant:payments.validation.reason"))
       : z.string().trim(),
   });
   const result = schema.safeParse(form);

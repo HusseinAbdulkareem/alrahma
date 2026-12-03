@@ -1,3 +1,4 @@
+import i18n from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
 import { doctorOptions } from "@/pages/admin/schedules/useSchedules";
@@ -123,10 +124,10 @@ export function usePayments() {
     const { invoice, mode } = paymentTarget;
     if (mode === "receive") {
       setReceiptId(addEntry({ invoiceId: invoice.id, kind: "payment", amount, note }));
-      toast.success("تم تسجيل الدفعة");
+      toast.success(i18n.t("accountant:payments.toast.payment"));
     } else {
       addEntry({ invoiceId: invoice.id, kind: "refund", amount: -amount, note });
-      toast.success("تم تسجيل الاسترجاع");
+      toast.success(i18n.t("accountant:payments.toast.refund"));
     }
     setPaymentTarget(null);
   };

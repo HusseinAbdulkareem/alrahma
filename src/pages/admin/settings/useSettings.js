@@ -1,3 +1,4 @@
+import i18n from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
 import { validatePolicies } from "./schema";
@@ -37,7 +38,7 @@ export function useSettings() {
     const next = toForm(data);
     setSaved(next);
     setForm(next);
-    toast.success("تم حفظ السياسات");
+    toast.success(i18n.t("admin:settings.toast.saved"));
   };
 
   const reset = () => {

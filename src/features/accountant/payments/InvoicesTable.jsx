@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Banknote, Printer, Undo2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,27 +15,28 @@ import { formatIQD } from "@/lib/utils";
 import { invoiceStatuses } from "@/pages/accountant/payments/schema";
 
 export default function InvoicesTable({ rows, onReceive, onRefund, onPrint }) {
+  const { t } = useTranslation("accountant");
   return (
     <div className="rounded-lg border bg-card">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="text-right w-12">#</TableHead>
-            <TableHead className="text-right">المريض</TableHead>
-            <TableHead className="text-right">البنود</TableHead>
-            <TableHead className="text-right">الإجمالي</TableHead>
-            <TableHead className="text-right">المدفوع</TableHead>
-            <TableHead className="text-right">المتبقي</TableHead>
-            <TableHead className="text-right">الحالة</TableHead>
-            <TableHead className="text-right">إجراءات</TableHead>
+            <TableHead className="text-start w-12">#</TableHead>
+            <TableHead className="text-start">{t("payments.table.patient")}</TableHead>
+            <TableHead className="text-start">{t("payments.table.items")}</TableHead>
+            <TableHead className="text-start">{t("payments.table.total")}</TableHead>
+            <TableHead className="text-start">{t("payments.table.paid")}</TableHead>
+            <TableHead className="text-start">{t("payments.table.remaining")}</TableHead>
+            <TableHead className="text-start">{t("payments.table.status")}</TableHead>
+            <TableHead className="text-start">{t("payments.table.actions")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {rows.length === 0 && (
             <EmptyState
               colSpan={8}
-              title="لا توجد فواتير"
-              description="غيّر البحث أو الفلتر لعرض فواتير ثانية."
+              title={t("payments.table.emptyTitle")}
+              description={t("payments.table.emptyDesc")}
             />
           )}
           {rows.map((row, index) => {
@@ -72,8 +74,8 @@ export default function InvoicesTable({ rows, onReceive, onRefund, onPrint }) {
                   <div className="flex gap-1">
                     {row.remaining > 0 && (
                       <Button size="sm" onClick={() => onReceive(row)}>
-                        <Banknote className="h-4 w-4 ml-1" />
-                        استلام الدفع
+                        <Banknote className="h-4 w-4 me-1" />
+                        {t("payments.table.receive")}
                       </Button>
                     )}
                     {row.paid > 0 && (
@@ -83,16 +85,16 @@ export default function InvoicesTable({ rows, onReceive, onRefund, onPrint }) {
                         className="text-destructive hover:text-destructive"
                         onClick={() => onRefund(row)}
                       >
-                        <Undo2 className="h-4 w-4 ml-1" />
-                        استرجاع
+                        <Undo2 className="h-4 w-4 me-1" />
+                        {t("payments.table.refund")}
                       </Button>
                     )}
                     {row.lastReceipt && (
                       <Button
                         size="icon"
                         variant="ghost"
-                        title="طباعة آخر وصل"
-                        aria-label="طباعة آخر وصل"
+                        title={t("payments.table.printLast")}
+                        aria-label={t("payments.table.printLast")}
                         onClick={() => onPrint(row.lastReceipt)}
                       >
                         <Printer className="h-4 w-4" />

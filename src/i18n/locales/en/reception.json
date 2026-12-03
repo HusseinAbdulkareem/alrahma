@@ -1,0 +1,207 @@
+{
+  "queue": {
+    "status": {
+      "booked": "Booked",
+      "waiting": "Waiting",
+      "inConsult": "With the doctor",
+      "done": "Done",
+      "noShow": "No-show"
+    },
+    "title": "Queue",
+    "subtitle": "Today's patients in order",
+    "doctor": "Doctor",
+    "allDoctors": "All doctors",
+    "walkIn": "Walk-in patient",
+    "stats": {
+      "booked": "Booked, not arrived",
+      "waiting": "Waiting",
+      "inConsult": "With the doctor",
+      "done": "Done"
+    },
+    "noShow": {
+      "title": "Record no-show",
+      "confirm": "Record no-show",
+      "description": "Mark {{patient}} as a no-show? The absence counts against them."
+    },
+    "toast": {
+      "noShow": "No-show recorded",
+      "walkIn": "Patient added to the queue",
+      "arrived": "{{patient}} marked as arrived"
+    },
+    "table": {
+      "arrive": "Mark arrived",
+      "noShow": "No-show",
+      "paid": "Paid",
+      "unpaid": "Awaiting payment",
+      "turn": "Turn",
+      "patient": "Patient",
+      "doctor": "Doctor",
+      "appointment": "Appointment",
+      "status": "Status",
+      "payment": "Payment",
+      "action": "Action",
+      "emptyTitle": "No patients",
+      "emptyDesc": "There are no appointments or patients in the queue.",
+      "noAppointment": "No appointment"
+    },
+    "walkInForm": {
+      "patient": "Patient",
+      "pickPatient": "Choose the patient",
+      "doctor": "Doctor",
+      "pickDoctor": "Choose the doctor",
+      "add": "Add to queue",
+      "cancel": "Cancel",
+      "title": "Walk-in patient",
+      "description": "They join the queue after those with appointments. Register a new patient first from the Patients page."
+    }
+  },
+  "validation": {
+    "patient": "Choose the patient",
+    "doctor": "Choose the doctor"
+  },
+  "booking": {
+    "visitTypes": {
+      "new": "New visit",
+      "followUp": "Follow-up"
+    },
+    "validation": {
+      "date": "Choose the date",
+      "past": "Booking in the past is not allowed",
+      "visitType": "Choose the visit type",
+      "time": "Choose a time from the available slots"
+    },
+    "title": "Book an appointment",
+    "subtitle": "Choose the patient and doctor, then an available time",
+    "patient": "Patient",
+    "pickPatient": "Choose the patient",
+    "doctor": "Doctor",
+    "pickDoctor": "Choose the doctor",
+    "date": "Date",
+    "visitType": "Visit type",
+    "confirm": "Confirm booking",
+    "available": "Available times",
+    "duration": "Visit length {{minutes}} min",
+    "fee": "Fee:",
+    "payAtAccounts": "paid by the patient at the accounts desk",
+    "toast": {
+      "taken": "This time was just booked, choose another one",
+      "booked": "Appointment booked"
+    }
+  },
+  "appointments": {
+    "status": {
+      "booked": "Booked",
+      "needsRebook": "Needs rebooking",
+      "cancelled": "Cancelled"
+    },
+    "absence": {
+      "delay": "Doctor is late",
+      "absent": "Doctor is absent (not working)"
+    },
+    "validation": {
+      "delayMinutes": "Enter the delay in minutes",
+      "noBookings": "There are no bookings for this doctor on this day"
+    },
+    "title": "Appointments",
+    "absenceBtn": "Doctor late or absent",
+    "doctor": "Doctor",
+    "allDoctors": "All doctors",
+    "date": "Date",
+    "allDates": "All dates",
+    "cancel": {
+      "title": "Cancel appointment",
+      "description": "Cancel {{patient}}'s appointment? {{message}}"
+    },
+    "count": "Appointments: {{count}}",
+    "cancelMsg": {
+      "late": "Less than {{hours}} hours remain: cancelling counts as a no-show for the patient.",
+      "lateWithPaid": "Less than {{hours}} hours remain: cancelling counts as a no-show for the patient and the paid amount is not refunded.",
+      "refund": "The patient will receive {{amount}} from the accounts desk.",
+      "nothing": "There is no paid amount to refund."
+    },
+    "toast": {
+      "notified": "{{count}} patients notified",
+      "rescheduled": "Appointment changed and the patient notified",
+      "cancelled": "Appointment cancelled"
+    },
+    "table": {
+      "patient": "Patient",
+      "doctor": "Doctor",
+      "appointment": "Appointment",
+      "paid": "Paid",
+      "status": "Status",
+      "actions": "Actions",
+      "emptyTitle": "No appointments",
+      "emptyDesc": "Change the filter to see other appointments.",
+      "notPaid": "Not paid",
+      "rebook": "Rebook",
+      "reschedule": "Reschedule",
+      "cancel": "Cancel"
+    },
+    "absenceForm": {
+      "doctor": "Doctor",
+      "pickDoctor": "Choose the doctor",
+      "date": "Date",
+      "kind": "Status",
+      "minutes": "Delay (minutes)",
+      "send": "Send notification",
+      "cancel": "Cancel",
+      "title": "Notify patients about doctor delay or absence",
+      "description": "A notification is sent to all booked patients at once, without calling them one by one.",
+      "willNotify": "The notification will reach {{count}} booked patients.",
+      "pickToCount": "Choose the doctor to see how many patients are booked.",
+      "rebookNote": "Their appointments become \"Needs rebooking\" and they book again."
+    },
+    "reschedule": {
+      "newDate": "New date",
+      "save": "Save new appointment",
+      "cancel": "Cancel",
+      "title": "Reschedule {{patient}}",
+      "description": "With {{doctor}}. The patient is notified of the new time."
+    }
+  },
+  "patients": {
+    "gender": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "validation": {
+      "name": "Patient name is required (at least 3 characters)",
+      "phone": "Invalid phone number, e.g. 07701234567",
+      "gender": "Choose the gender",
+      "birth": "Birth date is required",
+      "birthFuture": "Birth date cannot be in the future",
+      "duplicate": "This patient is already registered with the same name and birth date"
+    },
+    "title": "Patients",
+    "add": "Register patient",
+    "search": "Search by name or phone number",
+    "searchLabel": "Search",
+    "total": "Total registered: {{count}}",
+    "toast": {
+      "updated": "Patient details updated",
+      "added": "Patient added"
+    },
+    "form": {
+      "name": "Patient name",
+      "phone": "Phone number",
+      "gender": "Gender",
+      "pick": "Choose",
+      "birth": "Birth date",
+      "save": "Save",
+      "cancel": "Cancel",
+      "editTitle": "Edit patient",
+      "addTitle": "Register patient",
+      "description": "Each person has a single file. Family members can share the same phone number."
+    },
+    "table": {
+      "patient": "Patient",
+      "gender": "Gender",
+      "birth": "Birth date",
+      "actions": "Actions",
+      "emptyTitle": "No patients",
+      "emptyDesc": "Try another name or number, or register a new patient.",
+      "edit": "Edit"
+    }
+  }
+}

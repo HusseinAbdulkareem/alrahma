@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHeader from "@/components/shared/PageHeader";
@@ -7,6 +8,7 @@ import DoctorFormModal from "@/features/admin/doctors/DoctorFormModal";
 import { useDoctors } from "./useDoctors";
 
 export default function DoctorsPage() {
+  const { t } = useTranslation("admin");
   const {
     doctors,
     formOpen,
@@ -24,12 +26,12 @@ export default function DoctorsPage() {
   return (
     <div className="space-y-4">
       <PageHeader
-        title="الأطباء"
-        subtitle={`إجمالي: ${doctors.length}`}
+        title={t("doctors.title")}
+        subtitle={t("doctors.total", { count: doctors.length })}
         action={
           <Button onClick={openAdd}>
-            <UserPlus className="h-4 w-4 ml-2" />
-            إضافة طبيب
+            <UserPlus className="h-4 w-4 me-2" />
+            {t("doctors.add")}
           </Button>
         }
       />
@@ -49,9 +51,9 @@ export default function DoctorsPage() {
 
       <ConfirmDialog
         open={!!deleteTarget}
-        title="حذف الطبيب"
-        description={`هل تريد حذف ${deleteTarget?.name ?? ""}؟ لا يمكن التراجع عن هذا الإجراء.`}
-        confirmLabel="حذف"
+        title={t("doctors.delete.title")}
+        description={t("doctors.delete.description", { name: deleteTarget?.name ?? "" })}
+        confirmLabel={t("doctors.delete.confirm")}
         onConfirm={deleteDoctor}
         onCancel={cancelDelete}
       />

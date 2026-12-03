@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,7 @@ import { formatDateTime } from "@/lib/utils";
 import { statuses, validateDispense } from "@/pages/pharmacy/prescriptions/schema";
 
 function DispenseForm({ prescription, onClose, onSubmit }) {
+  const { t } = useTranslation("pharmacy");
   const [form, setForm] = useState(
     Object.fromEntries(prescription.items.map((i) => [String(i.id), String(i.qty)])),
   );
@@ -45,10 +47,10 @@ function DispenseForm({ prescription, onClose, onSubmit }) {
               </div>
               <div className="w-28 shrink-0 space-y-1">
                 <div className="text-xs text-muted-foreground">
-                  المطلوب {item.qty}، المصروف:
+                  {t("prescriptions.modal.requested", { qty: item.qty })}
                 </div>
                 <NumberInput
-                  aria-label={`الكمية المصروفة من ${item.name}`}
+                  aria-label={t("prescriptions.modal.qtyLabel", { name: item.name })}
                   value={form[String(item.id)]}
                   onValueChange={(v) => setQty(String(item.id), v)}
                 />
@@ -72,9 +74,9 @@ function DispenseForm({ prescription, onClose, onSubmit }) {
       )}
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">تأكيد الصرف</Button>
+        <Button type="submit">{t("prescriptions.modal.confirm")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
-          إلغاء
+          {t("prescriptions.modal.cancel")}
         </Button>
       </DialogFooter>
     </form>
@@ -82,6 +84,7 @@ function DispenseForm({ prescription, onClose, onSubmit }) {
 }
 
 function Details({ prescription, onClose }) {
+  const { t } = useTranslation("pharmacy");
   const isDispensed = prescription.status === "dispensed";
   return (
     <div className="space-y-4">
@@ -94,20 +97,20 @@ function Details({ prescription, onClose }) {
             <div className="text-xs text-muted-foreground">{item.dose}</div>
             <div className="mt-1 text-sm">
               {isDispensed
-                ? `انصرف ${item.dispensedQty} من ${item.qty}`
-                : `الكمية المطلوبة ${item.qty}`}
+                ? t("prescriptions.modal.dispensedOf", { done: item.dispensedQty, qty: item.qty })
+                : t("prescriptions.modal.requiredQty", { qty: item.qty })}
             </div>
           </div>
         ))}
       </div>
       <p className="text-sm text-muted-foreground">
         {isDispensed
-          ? `انصرفت بتاريخ ${formatDateTime(prescription.dispensedAt)} بواسطة ${prescription.dispensedBy}. الوصفة تنصرف مرة وحدة بس.`
-          : "هذي الوصفة انتهت صلاحيتها وما تنصرف."}
+          ? t("prescriptions.modal.dispensedNote", { date: formatDateTime(prescription.dispensedAt), by: prescription.dispensedBy })
+          : t("prescriptions.modal.expiredNote")}
       </p>
       <DialogFooter>
         <Button variant="outline" onClick={onClose}>
-          إغلاق
+          {t("prescriptions.modal.close")}
         </Button>
       </DialogFooter>
     </div>
@@ -115,19 +118,20 @@ function Details({ prescription, onClose }) {
 }
 
 export default function DispenseModal({ target, onClose, onSubmit }) {
+  const { t } = useTranslation("pharmacy");
   const isReady = target?.status === "ready";
 
   return (
     <Dialog open={!!target} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <DialogContent className="max-w-md">
-        <DialogHeader className="text-right sm:text-right">
+        <DialogHeader className="text-start sm:text-start">
           <DialogTitle>
-            {target ? `وصفة رقم ${target.id} · ${statuses[target.status].label}` : ""}
+            {target ? t("prescriptions.modal.title", { id: target.id, status: statuses[target.status].label }) : ""}
           </DialogTitle>
           <DialogDescription>
             {target ? `${target.patient} · ${target.doctor}` : ""}
             {isReady
-              ? ". اكتب الكمية اللي انصرفت فعلًا من كل دواء. الوصفة تنصرف مرة وحدة بس."
+              ? t("prescriptions.modal.hint")
               : ""}
           </DialogDescription>
         </DialogHeader>

@@ -1,3 +1,4 @@
+import i18n from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -34,10 +35,10 @@ export function useStaff() {
       setStaff((prev) =>
         prev.map((s) => (s.id === editTarget.id ? { ...s, ...data } : s)),
       );
-      toast.success("تم تعديل حساب الموظف");
+      toast.success(i18n.t("admin:staff.toast.updated"));
     } else {
       setStaff((prev) => [{ id: Date.now(), ...data }, ...prev]);
-      toast.success("تمت إضافة الموظف");
+      toast.success(i18n.t("admin:staff.toast.added"));
     }
     setFormOpen(false);
   };
@@ -49,7 +50,7 @@ export function useStaff() {
         s.id === member.id ? { ...s, isActive: !s.isActive } : s,
       ),
     );
-    toast.success(member.isActive ? "تم تعطيل الحساب" : "تم تفعيل الحساب");
+    toast.success(member.isActive ? i18n.t("admin:staff.toast.disabled") : i18n.t("admin:staff.toast.enabled"));
   };
 
   // ── حذف ───────────────────────────────────────
@@ -58,7 +59,7 @@ export function useStaff() {
   const deleteStaff = () => {
     setStaff((prev) => prev.filter((s) => s.id !== deleteTarget.id));
     setDeleteTarget(null);
-    toast.success("تم حذف الحساب");
+    toast.success(i18n.t("admin:staff.toast.deleted"));
   };
 
   return {

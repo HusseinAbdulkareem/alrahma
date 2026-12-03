@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Pencil, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
+import { formatIQD } from "@/lib/utils";
 import { categories } from "@/pages/admin/services/schema";
 
 const categoryLabel = (value) => categories.find((c) => c.value === value)?.label;
@@ -17,28 +19,29 @@ const categoryLabel = (value) => categories.find((c) => c.value === value)?.labe
 const formatPrice = ({ price, currency }) =>
   currency === "USD"
     ? `$${price.toLocaleString("en-US")}`
-    : `${price.toLocaleString("en-US")} د.ع`;
+    : formatIQD(price);
 
 export default function ServicesTable({ services, onEdit, onDelete }) {
+  const { t } = useTranslation("admin");
   return (
     <div className="rounded-lg border bg-card">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="text-right w-12">#</TableHead>
-            <TableHead className="text-right">الخدمة</TableHead>
-            <TableHead className="text-right">التصنيف</TableHead>
-            <TableHead className="text-right">السعر</TableHead>
-            <TableHead className="text-right">الحالة</TableHead>
-            <TableHead className="text-right w-24">إجراءات</TableHead>
+            <TableHead className="text-start w-12">#</TableHead>
+            <TableHead className="text-start">{t("services.table.service")}</TableHead>
+            <TableHead className="text-start">{t("services.table.category")}</TableHead>
+            <TableHead className="text-start">{t("services.table.price")}</TableHead>
+            <TableHead className="text-start">{t("services.table.status")}</TableHead>
+            <TableHead className="text-start w-24">{t("services.table.actions")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {services.length === 0 && (
             <EmptyState
               colSpan={6}
-              title="لا توجد خدمات"
-              description="أضف أول خدمة مع سعرها."
+              title={t("services.table.emptyTitle")}
+              description={t("services.table.emptyDesc")}
             />
           )}
           {services.map((service, index) => (
@@ -53,10 +56,10 @@ export default function ServicesTable({ services, onEdit, onDelete }) {
               </TableCell>
               <TableCell>
                 {service.isActive ? (
-                  <Badge className="bg-success/15 text-success">فعّالة</Badge>
+                  <Badge className="bg-success/15 text-success">{t("services.status.active")}</Badge>
                 ) : (
                   <Badge className="bg-muted text-muted-foreground">
-                    غير فعّالة
+                    {t("services.status.inactive")}
                   </Badge>
                 )}
               </TableCell>
@@ -65,7 +68,7 @@ export default function ServicesTable({ services, onEdit, onDelete }) {
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label="تعديل"
+                    aria-label={t("services.table.edit")}
                     onClick={() => onEdit(service)}
                   >
                     <Pencil className="h-4 w-4" />
@@ -73,7 +76,7 @@ export default function ServicesTable({ services, onEdit, onDelete }) {
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label="حذف"
+                    aria-label={t("services.table.delete")}
                     className="text-destructive hover:text-destructive"
                     onClick={() => onDelete(service)}
                   >

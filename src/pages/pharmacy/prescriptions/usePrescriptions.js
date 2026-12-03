@@ -1,3 +1,4 @@
+import i18n from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
 import { initialPolicies } from "@/pages/admin/settings/useSettings";
@@ -11,7 +12,7 @@ const EXPIRY_DAYS = initialPolicies.prescriptionValidityDays;
 
 const initialPrescriptions = [
   {
-    id: 1042, patient: "فاطمة حسن", gender: "أنثى", age: 11, doctor: "د. سارة الحسيني", issuedAt: "2026-12-01T10:05",
+    id: 1042, patient: "فاطمة حسن", gender: "female", age: 11, doctor: "د. سارة الحسيني", issuedAt: "2026-12-01T10:05",
     items: [
       { id: 1, name: "أموكسيسيلين 250mg", dose: "حبة 3 مرات يوميًا", qty: 21, dispensedQty: 21 },
       { id: 2, name: "باراسيتامول شراب", dose: "5 مل عند الحاجة", qty: 1, dispensedQty: 1 },
@@ -19,14 +20,14 @@ const initialPrescriptions = [
     dispensedAt: "2026-12-01T16:20", dispensedBy: CURRENT_USER,
   },
   {
-    id: 1043, patient: "محمد جاسم", gender: "ذكر", age: 45, doctor: "د. أحمد الكربلائي", issuedAt: "2026-12-02T09:20",
+    id: 1043, patient: "محمد جاسم", gender: "male", age: 45, doctor: "د. أحمد الكربلائي", issuedAt: "2026-12-02T09:20",
     items: [
       { id: 1, name: "ميتفورمين 500mg", dose: "حبة مرتين يوميًا", qty: 60 },
       { id: 2, name: "أوميبرازول 20mg", dose: "حبة صباحًا قبل الأكل", qty: 30 },
     ],
   },
   {
-    id: 1044, patient: "زينب كاظم", gender: "أنثى", age: 31, doctor: "د. سارة الحسيني", issuedAt: "2026-12-02T09:45",
+    id: 1044, patient: "زينب كاظم", gender: "female", age: 31, doctor: "د. سارة الحسيني", issuedAt: "2026-12-02T09:45",
     items: [
       { id: 1, name: "أموكسيسيلين 500mg", dose: "حبة 3 مرات يوميًا", qty: 21 },
       { id: 2, name: "باراسيتامول 500mg", dose: "حبة عند الحاجة", qty: 20 },
@@ -34,11 +35,11 @@ const initialPrescriptions = [
     ],
   },
   {
-    id: 1045, patient: "علي حسن", gender: "ذكر", age: 8, doctor: "د. علي الموسوي", issuedAt: "2026-12-01T12:30",
+    id: 1045, patient: "علي حسن", gender: "male", age: 8, doctor: "د. علي الموسوي", issuedAt: "2026-12-01T12:30",
     items: [{ id: 1, name: "سيتريزين شراب", dose: "5 مل مرة يوميًا", qty: 1 }],
   },
   {
-    id: 1046, patient: "سارة محمود", gender: "أنثى", age: 64, doctor: "د. علي الموسوي", issuedAt: "2026-12-02T08:50",
+    id: 1046, patient: "سارة محمود", gender: "female", age: 64, doctor: "د. علي الموسوي", issuedAt: "2026-12-02T08:50",
     items: [
       { id: 1, name: "أملوديبين 5mg", dose: "حبة صباحًا", qty: 30, dispensedQty: 30 },
       { id: 2, name: "أتورفاستاتين 20mg", dose: "حبة مساءً", qty: 30, dispensedQty: 14 },
@@ -46,7 +47,7 @@ const initialPrescriptions = [
     dispensedAt: "2026-12-02T09:40", dispensedBy: CURRENT_USER,
   },
   {
-    id: 1031, patient: "حسين علي", gender: "ذكر", age: 38, doctor: "د. أحمد الكربلائي", issuedAt: "2026-10-15T11:00",
+    id: 1031, patient: "حسين علي", gender: "male", age: 38, doctor: "د. أحمد الكربلائي", issuedAt: "2026-10-15T11:00",
     items: [{ id: 1, name: "إيبوبروفين 400mg", dose: "حبة عند الألم", qty: 20 }],
   },
 ];
@@ -103,7 +104,7 @@ export function usePrescriptions() {
       ),
     );
     setTarget(null);
-    toast.success("تم صرف الوصفة");
+    toast.success(i18n.t("pharmacy:prescriptions.toast.dispensed"));
   };
 
   return {

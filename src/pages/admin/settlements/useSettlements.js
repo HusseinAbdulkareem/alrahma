@@ -1,3 +1,4 @@
+import i18n from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
 import { months } from "./schema";
@@ -65,7 +66,7 @@ export function useSettlements() {
           : r)),
     );
     setPayTarget(null);
-    toast.success("تم تسجيل صرف المستحق");
+    toast.success(i18n.t("admin:settlements.toast.paid"));
   };
 
   return {

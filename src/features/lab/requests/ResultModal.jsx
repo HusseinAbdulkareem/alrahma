@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,6 +20,7 @@ import {
 } from "@/pages/lab/requests/schema";
 
 function ResultForm({ request, onClose, onSubmit }) {
+  const { t } = useTranslation("lab");
   const isEdit = request.status !== "pending";
   const { kind, unit } = request.test;
   const [form, setForm] = useState({
@@ -38,7 +40,7 @@ function ResultForm({ request, onClose, onSubmit }) {
     if (!file) return;
     if (file.size > MAX_FILE_MB * 1024 * 1024) {
       setField("fileName", "");
-      setErrors((prev) => ({ ...prev, fileName: `الملف أكبر من ${MAX_FILE_MB}MB` }));
+      setErrors((prev) => ({ ...prev, fileName: t("requests.resultForm.fileTooBig", { mb: MAX_FILE_MB }) }));
       return;
     }
     setField("fileName", file.name);
@@ -54,7 +56,7 @@ function ResultForm({ request, onClose, onSubmit }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {kind === "number" ? (
-        <FormField label={`القيمة (${unit})`} htmlFor="value" error={errors.value}>
+        <FormField label={t("requests.resultForm.value", { unit })} htmlFor="value" error={errors.value}>
           <NumberInput
             id="value"
             decimal
@@ -63,19 +65,19 @@ function ResultForm({ request, onClose, onSubmit }) {
           />
         </FormField>
       ) : (
-        <FormField label="ملف النتيجة (PDF أو صورة)" htmlFor="file" error={errors.fileName}>
+        <FormField label={t("requests.resultForm.file")} htmlFor="file" error={errors.fileName}>
           <Input id="file" type="file" accept={FILE_ACCEPT} onChange={pickFile} />
           {form.fileName && (
-            <p className="text-xs text-muted-foreground">الملف المختار: {form.fileName}</p>
+            <p className="text-xs text-muted-foreground">{t("requests.resultForm.chosenFile", { name: form.fileName })}</p>
           )}
         </FormField>
       )}
 
       {isEdit && (
-        <FormField label="سبب التعديل" htmlFor="reason" error={errors.reason}>
+        <FormField label={t("requests.resultForm.reason")} htmlFor="reason" error={errors.reason}>
           <Input
             id="reason"
-            placeholder="مثال: خطأ بقراءة الجهاز"
+            placeholder={t("requests.resultForm.reasonExample")}
             value={form.reason}
             onChange={(e) => setField("reason", e.target.value)}
           />
@@ -84,10 +86,10 @@ function ResultForm({ request, onClose, onSubmit }) {
 
       {request.history.length > 0 && (
         <div className="space-y-1 rounded-md border bg-muted/40 p-3 text-sm">
-          <div className="font-semibold">التعديلات السابقة</div>
+          <div className="font-semibold">{t("requests.resultForm.history")}</div>
           {request.history.map((h) => (
             <div key={h.at} className="text-xs text-muted-foreground">
-              كانت <span dir="ltr">{h.previous}</span> · {h.by} · {formatDateTime(h.at)}
+              {t("requests.resultForm.was")} <span dir="ltr">{h.previous}</span> · {h.by} · {formatDateTime(h.at)}
               {h.reason ? ` · ${h.reason}` : ""}
             </div>
           ))}
@@ -95,9 +97,9 @@ function ResultForm({ request, onClose, onSubmit }) {
       )}
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">{isEdit ? "حفظ التعديل" : "حفظ النتيجة"}</Button>
+        <Button type="submit">{isEdit ? t("requests.resultForm.saveEdit") : t("requests.resultForm.save")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
-          إلغاء
+          {t("requests.resultForm.cancel")}
         </Button>
       </DialogFooter>
     </form>
@@ -105,18 +107,19 @@ function ResultForm({ request, onClose, onSubmit }) {
 }
 
 export default function ResultModal({ target, onClose, onSubmit }) {
+  const { t } = useTranslation("lab");
   const isEdit = target ? target.status !== "pending" : false;
 
   return (
     <Dialog open={!!target} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <DialogContent className="max-w-md">
-        <DialogHeader className="text-right sm:text-right">
-          <DialogTitle>{isEdit ? "تعديل النتيجة" : "إدخال النتيجة"}</DialogTitle>
+        <DialogHeader className="text-start sm:text-start">
+          <DialogTitle>{isEdit ? t("requests.resultForm.editTitle") : t("requests.resultForm.enterTitle")}</DialogTitle>
           <DialogDescription>
             {target ? `${target.test.name} · ${target.patient}` : ""}
             {isEdit
-              ? ". التعديل يتسجل بالسجل مع القيمة القديمة واسمك."
-              : ". المريض والطبيب ما يشوفونها إلا بعد التأكيد."}
+              ? t("requests.resultForm.editNote")
+              : t("requests.resultForm.enterNote")}
           </DialogDescription>
         </DialogHeader>
         {target && <ResultForm request={target} onClose={onClose} onSubmit={onSubmit} />}

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,6 +23,7 @@ import { genders, validatePatient } from "@/pages/reception/patients/schema";
 const emptyForm = { name: "", phone: "", gender: "", birthDate: "" };
 
 function PatientForm({ patient, others, onClose, onSubmit }) {
+  const { t } = useTranslation("reception");
   const [form, setForm] = useState(patient ?? emptyForm);
   const [errors, setErrors] = useState({});
 
@@ -39,7 +41,7 @@ function PatientForm({ patient, others, onClose, onSubmit }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <FormField label="اسم المريض" htmlFor="name" error={errors.name}>
+      <FormField label={t("patients.form.name")} htmlFor="name" error={errors.name}>
         <Input
           id="name"
           value={form.name}
@@ -47,11 +49,11 @@ function PatientForm({ patient, others, onClose, onSubmit }) {
         />
       </FormField>
 
-      <FormField label="رقم الموبايل" htmlFor="phone" error={errors.phone}>
+      <FormField label={t("patients.form.phone")} htmlFor="phone" error={errors.phone}>
         <Input
           id="phone"
           dir="ltr"
-          className="text-right"
+          className="text-start"
           placeholder="07701234567"
           value={form.phone}
           onChange={(e) => setField("phone", e.target.value)}
@@ -59,15 +61,15 @@ function PatientForm({ patient, others, onClose, onSubmit }) {
       </FormField>
 
       <div className="grid grid-cols-2 gap-3">
-        <FormField label="الجنس" htmlFor="gender" error={errors.gender}>
+        <FormField label={t("patients.form.gender")} htmlFor="gender" error={errors.gender}>
           <Select
             value={form.gender}
             onValueChange={(v) => setField("gender", v)}
           >
-            <SelectTrigger id="gender" dir="rtl">
-              <SelectValue placeholder="اختر" />
+            <SelectTrigger id="gender">
+              <SelectValue placeholder={t("patients.form.pick")} />
             </SelectTrigger>
-            <SelectContent dir="rtl">
+            <SelectContent>
               {genders.map((g) => (
                 <SelectItem key={g.value} value={g.value}>
                   {g.label}
@@ -77,7 +79,7 @@ function PatientForm({ patient, others, onClose, onSubmit }) {
           </Select>
         </FormField>
         <FormField
-          label="تاريخ الميلاد"
+          label={t("patients.form.birth")}
           htmlFor="birthDate"
           error={errors.birthDate}
         >
@@ -85,7 +87,7 @@ function PatientForm({ patient, others, onClose, onSubmit }) {
             id="birthDate"
             type="date"
             dir="ltr"
-            className="text-right"
+            className="text-start"
             value={form.birthDate}
             onChange={(e) => setField("birthDate", e.target.value)}
           />
@@ -93,9 +95,9 @@ function PatientForm({ patient, others, onClose, onSubmit }) {
       </div>
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">حفظ</Button>
+        <Button type="submit">{t("patients.form.save")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
-          إلغاء
+          {t("patients.form.cancel")}
         </Button>
       </DialogFooter>
     </form>
@@ -109,13 +111,14 @@ export default function PatientFormModal({
   onClose,
   onSubmit,
 }) {
+  const { t } = useTranslation("reception");
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <DialogContent className="max-w-md">
-        <DialogHeader className="text-right sm:text-right">
-          <DialogTitle>{patient ? "تعديل مريض" : "تسجيل مريض"}</DialogTitle>
+        <DialogHeader className="text-start sm:text-start">
+          <DialogTitle>{patient ? t("patients.form.editTitle") : t("patients.form.addTitle")}</DialogTitle>
           <DialogDescription>
-            لكل شخص ملف واحد فقط. أفراد العائلة ممكن يشتركون بنفس رقم الموبايل.
+            {t("patients.form.description")}
           </DialogDescription>
         </DialogHeader>
         <PatientForm

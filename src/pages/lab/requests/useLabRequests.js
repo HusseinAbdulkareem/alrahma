@@ -1,3 +1,4 @@
+import i18n from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
 import { doctorOptions } from "@/pages/admin/schedules/useSchedules";
@@ -17,19 +18,18 @@ export const tests = {
 };
 
 const initialRequests = [
-  { id: 1, patient: "محمد جاسم", gender: "ذكر", age: 45, test: tests.sugar, doctor: "د. أحمد الكربلائي", requestedAt: "2026-12-02T08:40", status: "pending", result: null, history: [] },
-  { id: 2, patient: "زينب كاظم", gender: "أنثى", age: 32, test: tests.cbc, doctor: "د. سارة الحسيني", requestedAt: "2026-12-02T08:55", status: "pending", result: null, history: [] },
-  { id: 3, patient: "علي حسن", gender: "ذكر", age: 58, test: tests.sugar, doctor: "د. علي الموسوي", requestedAt: "2026-12-02T09:10", status: "draft", result: { value: "182", fileName: "" }, history: [] },
-  { id: 4, patient: "فاطمة حسن", gender: "أنثى", age: 27, test: tests.kidney, doctor: "د. سارة الحسيني", requestedAt: "2026-12-01T15:30", status: "confirmed", result: { value: "0.9", fileName: "" }, history: [] },
-  { id: 5, patient: "حسين علي", gender: "ذكر", age: 39, test: tests.chest, doctor: "د. أحمد الكربلائي", requestedAt: "2026-12-01T11:20", status: "confirmed", result: { value: "", fileName: "chest-xray.jpg" }, history: [] },
+  { id: 1, patient: "محمد جاسم", gender: "male", age: 45, test: tests.sugar, doctor: "د. أحمد الكربلائي", requestedAt: "2026-12-02T08:40", status: "pending", result: null, history: [] },
+  { id: 2, patient: "زينب كاظم", gender: "female", age: 32, test: tests.cbc, doctor: "د. سارة الحسيني", requestedAt: "2026-12-02T08:55", status: "pending", result: null, history: [] },
+  { id: 3, patient: "علي حسن", gender: "male", age: 58, test: tests.sugar, doctor: "د. علي الموسوي", requestedAt: "2026-12-02T09:10", status: "draft", result: { value: "182", fileName: "" }, history: [] },
+  { id: 4, patient: "فاطمة حسن", gender: "female", age: 27, test: tests.kidney, doctor: "د. سارة الحسيني", requestedAt: "2026-12-01T15:30", status: "confirmed", result: { value: "0.9", fileName: "" }, history: [] },
+  { id: 5, patient: "حسين علي", gender: "male", age: 39, test: tests.chest, doctor: "د. أحمد الكربلائي", requestedAt: "2026-12-01T11:20", status: "confirmed", result: { value: "", fileName: "chest-xray.jpg" }, history: [] },
   {
-    id: 6, patient: "سارة محمود", gender: "أنثى", age: 64, test: tests.sugar, doctor: "د. علي الموسوي", requestedAt: "2026-12-01T09:30", status: "confirmed", result: { value: "126", fileName: "" },
+    id: 6, patient: "سارة محمود", gender: "female", age: 64, test: tests.sugar, doctor: "د. علي الموسوي", requestedAt: "2026-12-01T09:30", status: "confirmed", result: { value: "126", fileName: "" },
     history: [{ previous: "162 mg/dL", by: CURRENT_USER, at: "2026-12-01T10:20", reason: "خطأ بقراءة الجهاز" }],
   },
 ];
 
 const ALL = "all";
-const genderLabels = { male: "ذكر", female: "أنثى" };
 
 const ageOf = (birthDate) => {
   const [y, m, d] = birthDate.split("-").map(Number);
@@ -99,7 +99,7 @@ export function useLabRequests() {
         : request.history,
     });
     setResultTarget(null);
-    toast.success(isEdit ? "تم تعديل النتيجة" : "تم حفظ النتيجة، بانتظار التأكيد");
+    toast.success(isEdit ? i18n.t("lab:requests.toast.updated") : i18n.t("lab:requests.toast.saved"));
   };
 
   // ── طلب جديد من المختبر نفسه ───────────────────
@@ -112,10 +112,10 @@ export function useLabRequests() {
       {
         id: Date.now(),
         patient: patient.name,
-        gender: genderLabels[patient.gender],
+        gender: patient.gender,
         age: ageOf(patient.birthDate),
         test: tests[testKey],
-        doctor: doctorId === EXTERNAL_DOCTOR ? "من خارج المجمع" : doctor.name,
+        doctor: doctorId === EXTERNAL_DOCTOR ? i18n.t("lab:requests.external") : doctor.name,
         requestedAt: `${TODAY}T${nowTime()}`,
         status: "pending",
         result: null,
@@ -124,7 +124,7 @@ export function useLabRequests() {
       ...prev,
     ]);
     setNewOpen(false);
-    toast.success("تمت إضافة الطلب");
+    toast.success(i18n.t("lab:requests.toast.added"));
   };
 
   // ── تأكيد (بعدها تظهر للطبيب والمريض) ──────────
@@ -133,7 +133,7 @@ export function useLabRequests() {
   const markConfirmed = () => {
     update(confirmTarget.id, { status: "confirmed" });
     setConfirmTarget(null);
-    toast.success("تم تأكيد النتيجة وإشعار الطبيب والمريض");
+    toast.success(i18n.t("lab:requests.toast.confirmed"));
   };
 
   return {

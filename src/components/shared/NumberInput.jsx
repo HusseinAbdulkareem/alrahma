@@ -29,7 +29,7 @@ export default function NumberInput({
       {...props}
       dir="ltr"
       inputMode={decimal ? "decimal" : "numeric"}
-      className={cn("text-right", className)}
+      className={cn("text-start", className)}
       value={format(value)}
       onChange={(e) => onValueChange(clean(e.target.value, decimal))}
     />

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import PageHeader from "@/components/shared/PageHeader";
 import PolicySection from "@/features/admin/settings/PolicySection";
@@ -5,95 +6,96 @@ import PolicyField from "@/features/admin/settings/PolicyField";
 import { useSettings } from "./useSettings";
 
 export default function SettingsPage() {
+  const { t } = useTranslation("admin");
   const { form, errors, isDirty, setField, save, reset } = useSettings();
   const field = { form, errors, onChange: setField };
 
   return (
     <form onSubmit={save} className="space-y-4">
       <PageHeader
-        title="السياسات والإعدادات"
-        subtitle="قواعد الحجز والإلغاء والغياب والدفع والوصفات"
+        title={t("settings.title")}
+        subtitle={t("settings.subtitle")}
         action={
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="outline" disabled={!isDirty} onClick={reset}>
-              تراجع
+              {t("settings.undo")}
             </Button>
             <Button type="submit" disabled={!isDirty}>
-              حفظ التغييرات
+              {t("settings.save")}
             </Button>
           </div>
         }
       />
 
       <PolicySection
-        title="الحجز"
-        description="كم يوم مقدماً يقدر المريض يحجز."
+        title={t("settings.booking.title")}
+        description={t("settings.booking.description")}
       >
         <PolicyField
           {...field}
           name="bookingAheadDays"
-          label="أقصى مدة للحجز المسبق"
-          unit="يوم"
-          hint="المريض ما يقدر يحجز لأبعد من هذي المدة."
+          label={t("settings.booking.label")}
+          unit={t("settings.units.day")}
+          hint={t("settings.booking.hint")}
         />
       </PolicySection>
 
       <PolicySection
-        title="الإلغاء"
-        description="متى يقدر المريض يلغي موعده."
+        title={t("settings.cancel.title")}
+        description={t("settings.cancel.description")}
       >
         <PolicyField
           {...field}
           name="cancelWindowHours"
-          label="آخر وقت للإلغاء قبل الموعد"
-          unit="ساعة"
-          hint="بعد هذي المهلة ما يصير الإلغاء ويحسب غياب."
+          label={t("settings.cancel.label")}
+          unit={t("settings.units.hour")}
+          hint={t("settings.cancel.hint")}
         />
       </PolicySection>
 
       <PolicySection
-        title="الغياب"
-        description="تقييد الحجز للمريض المتكرر الغياب."
+        title={t("settings.noShow.title")}
+        description={t("settings.noShow.description")}
       >
         <PolicyField
           {...field}
           name="noShowLimit"
-          label="عدد الغيابات قبل التقييد"
-          unit="مرة"
-          hint="عند الوصول لهذا العدد يتقيد حجز المريض."
+          label={t("settings.noShow.limitLabel")}
+          unit={t("settings.units.times")}
+          hint={t("settings.noShow.limitHint")}
         />
         <PolicyField
           {...field}
           name="noShowBlockDays"
-          label="مدة التقييد"
-          unit="يوم"
-          hint="المدة اللي ما يقدر المريض يحجز خلالها."
+          label={t("settings.noShow.blockLabel")}
+          unit={t("settings.units.day")}
+          hint={t("settings.noShow.blockHint")}
         />
       </PolicySection>
 
       <PolicySection
-        title="الدفع المقدّم"
-        description="مبلغ يدفعه المريض عند الحجز بالموقع، والباقي يدفعه بالمجمع."
+        title={t("settings.deposit.title")}
+        description={t("settings.deposit.description")}
       >
         <PolicyField
           {...field}
           name="depositAmount"
-          label="مبلغ المقدّم"
-          unit="د.ع"
-          hint="اكتب 0 إذا ما تريد مقدّم. يرجع للمريض إذا ألغى بالوقت المسموح."
+          label={t("settings.deposit.label")}
+          unit={t("settings.units.iqd")}
+          hint={t("settings.deposit.hint")}
         />
       </PolicySection>
 
       <PolicySection
-        title="الوصفات"
-        description="مدة صلاحية الوصفة الطبية للصرف."
+        title={t("settings.prescriptions.title")}
+        description={t("settings.prescriptions.description")}
       >
         <PolicyField
           {...field}
           name="prescriptionValidityDays"
-          label="صلاحية الوصفة"
-          unit="يوم"
-          hint="بعد هذي المدة الصيدلية ما تقدر تصرف الوصفة."
+          label={t("settings.prescriptions.label")}
+          unit={t("settings.units.day")}
+          hint={t("settings.prescriptions.hint")}
         />
       </PolicySection>
     </form>

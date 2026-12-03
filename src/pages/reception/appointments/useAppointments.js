@@ -1,3 +1,4 @@
+import i18n from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
 import { buildSlots, visitMinutes } from "@/lib/slots";
@@ -76,7 +77,7 @@ export function useAppointments() {
   const saveReschedule = (data) => {
     update(rescheduleTarget.id, { ...data, status: "booked" });
     setRescheduleTarget(null);
-    toast.success("تم تغيير الموعد وإشعار المريض");
+    toast.success(i18n.t("reception:appointments.toast.rescheduled"));
   };
 
   // ── إلغاء ─────────────────────────────────────
@@ -88,15 +89,15 @@ export function useAppointments() {
   const cancelMessage = !cancelTarget
     ? ""
     : isLate
-      ? `باقي أقل من ${CANCEL_WINDOW_HOURS} ساعة على الموعد: الإلغاء يُحسب غياب على المريض${cancelTarget.paid ? " ولا يُرجع المبلغ المدفوع" : ""}.`
+      ? i18n.t(cancelTarget.paid ? "reception:appointments.cancelMsg.lateWithPaid" : "reception:appointments.cancelMsg.late", { hours: CANCEL_WINDOW_HOURS })
       : refund
-        ? `المريض راح يستلم ${formatIQD(refund)} من الحسابات.`
-        : "ما أكو مبلغ مدفوع للإرجاع.";
+        ? i18n.t("reception:appointments.cancelMsg.refund", { amount: formatIQD(refund) })
+        : i18n.t("reception:appointments.cancelMsg.nothing");
 
   const cancelAppointment = () => {
     update(cancelTarget.id, { status: "cancelled", paid: 0 });
     setCancelTarget(null);
-    toast.success("تم إلغاء الموعد");
+    toast.success(i18n.t("reception:appointments.toast.cancelled"));
   };
 
   // ── غياب أو تأخر طبيب ─────────────────────────
@@ -120,7 +121,7 @@ export function useAppointments() {
       );
     }
     setAbsenceOpen(false);
-    toast.success(`تم إشعار ${affected.length} مريض`);
+    toast.success(i18n.t("reception:appointments.toast.notified", { count: affected.length }));
   };
 
   return {

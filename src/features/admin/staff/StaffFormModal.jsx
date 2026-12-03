@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -29,6 +30,7 @@ const emptyForm = {
 };
 
 function StaffForm({ member, onClose, onSubmit }) {
+  const { t } = useTranslation("admin");
   const isEdit = !!member;
   const [form, setForm] = useState(
     member ? { ...member, password: "" } : emptyForm,
@@ -49,7 +51,7 @@ function StaffForm({ member, onClose, onSubmit }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <FormField label="اسم الموظف" htmlFor="name" error={errors.name}>
+      <FormField label={t("staff.form.name")} htmlFor="name" error={errors.name}>
         <Input
           id="name"
           value={form.name}
@@ -58,22 +60,22 @@ function StaffForm({ member, onClose, onSubmit }) {
       </FormField>
 
       <div className="grid grid-cols-2 gap-3">
-        <FormField label="رقم الموبايل" htmlFor="phone" error={errors.phone}>
+        <FormField label={t("staff.form.phone")} htmlFor="phone" error={errors.phone}>
           <Input
             id="phone"
             dir="ltr"
-            className="text-right"
+            className="text-start"
             placeholder="07701234567"
             value={form.phone}
             onChange={(e) => setField("phone", e.target.value)}
           />
         </FormField>
-        <FormField label="الدور" htmlFor="role" error={errors.role}>
+        <FormField label={t("staff.form.role")} htmlFor="role" error={errors.role}>
           <Select value={form.role} onValueChange={(v) => setField("role", v)}>
-            <SelectTrigger id="role" dir="rtl">
-              <SelectValue placeholder="اختر الدور" />
+            <SelectTrigger id="role">
+              <SelectValue placeholder={t("staff.form.pickRole")} />
             </SelectTrigger>
-            <SelectContent dir="rtl">
+            <SelectContent>
               {roles.map((r) => (
                 <SelectItem key={r.value} value={r.value}>
                   {r.label}
@@ -85,7 +87,7 @@ function StaffForm({ member, onClose, onSubmit }) {
       </div>
 
       <FormField
-        label={isEdit ? "كلمة مرور جديدة (اختياري)" : "كلمة المرور"}
+        label={isEdit ? t("staff.form.newPassword") : t("staff.form.password")}
         htmlFor="password"
         error={errors.password}
       >
@@ -93,9 +95,9 @@ function StaffForm({ member, onClose, onSubmit }) {
           id="password"
           type="password"
           dir="ltr"
-          className="text-right"
+          className="text-start"
           autoComplete="new-password"
-          placeholder={isEdit ? "اتركها فارغة بدون تغيير" : ""}
+          placeholder={isEdit ? t("staff.form.keepPassword") : ""}
           value={form.password}
           onChange={(e) => setField("password", e.target.value)}
         />
@@ -108,13 +110,13 @@ function StaffForm({ member, onClose, onSubmit }) {
           checked={form.isActive}
           onChange={(e) => setField("isActive", e.target.checked)}
         />
-        الحساب فعّال (يقدر يسجل الدخول)
+        {t("staff.form.active")}
       </Label>
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">حفظ</Button>
+        <Button type="submit">{t("staff.form.save")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
-          إلغاء
+          {t("staff.form.cancel")}
         </Button>
       </DialogFooter>
     </form>
@@ -122,13 +124,14 @@ function StaffForm({ member, onClose, onSubmit }) {
 }
 
 export default function StaffFormModal({ open, member, onClose, onSubmit }) {
+  const { t } = useTranslation("admin");
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <DialogContent className="max-w-lg">
-        <DialogHeader className="text-right sm:text-right">
-          <DialogTitle>{member ? "تعديل موظف" : "إضافة موظف"}</DialogTitle>
+        <DialogHeader className="text-start sm:text-start">
+          <DialogTitle>{member ? t("staff.form.editTitle") : t("staff.form.addTitle")}</DialogTitle>
           <DialogDescription>
-            صلاحيات الحساب تتحدد حسب الدور اللي تختاره.
+            {t("staff.form.hint")}
           </DialogDescription>
         </DialogHeader>
         <StaffForm member={member} onClose={onClose} onSubmit={onSubmit} />

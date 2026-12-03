@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,6 +28,7 @@ import {
 const emptyForm = { doctorId: "", date: TODAY, kind: "delay", minutes: "" };
 
 function AbsenceForm({ doctors, affectedBy, onClose, onSubmit }) {
+  const { t } = useTranslation("reception");
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
 
@@ -46,15 +48,15 @@ function AbsenceForm({ doctors, affectedBy, onClose, onSubmit }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <FormField label="الطبيب" htmlFor="doctorId" error={errors.doctorId}>
+      <FormField label={t("appointments.absenceForm.doctor")} htmlFor="doctorId" error={errors.doctorId}>
         <Select
           value={form.doctorId}
           onValueChange={(v) => setField("doctorId", v)}
         >
-          <SelectTrigger id="doctorId" dir="rtl">
-            <SelectValue placeholder="اختر الطبيب" />
+          <SelectTrigger id="doctorId">
+            <SelectValue placeholder={t("appointments.absenceForm.pickDoctor")} />
           </SelectTrigger>
-          <SelectContent dir="rtl">
+          <SelectContent>
             {doctors.map((d) => (
               <SelectItem key={d.id} value={String(d.id)}>
                 {d.name}
@@ -65,23 +67,23 @@ function AbsenceForm({ doctors, affectedBy, onClose, onSubmit }) {
       </FormField>
 
       <div className="grid grid-cols-2 gap-3">
-        <FormField label="التاريخ" htmlFor="date" error={errors.date}>
+        <FormField label={t("appointments.absenceForm.date")} htmlFor="date" error={errors.date}>
           <Input
             id="date"
             type="date"
             dir="ltr"
-            className="text-right"
+            className="text-start"
             min={TODAY}
             value={form.date}
             onChange={(e) => setField("date", e.target.value)}
           />
         </FormField>
-        <FormField label="الحالة" htmlFor="kind" error={errors.kind}>
+        <FormField label={t("appointments.absenceForm.kind")} htmlFor="kind" error={errors.kind}>
           <Select value={form.kind} onValueChange={(v) => setField("kind", v)}>
-            <SelectTrigger id="kind" dir="rtl">
+            <SelectTrigger id="kind">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent dir="rtl">
+            <SelectContent>
               {absenceKinds.map((k) => (
                 <SelectItem key={k.value} value={k.value}>
                   {k.label}
@@ -93,7 +95,7 @@ function AbsenceForm({ doctors, affectedBy, onClose, onSubmit }) {
       </div>
 
       {form.kind === "delay" && (
-        <FormField label="مدة التأخير (دقيقة)" htmlFor="minutes" error={errors.minutes}>
+        <FormField label={t("appointments.absenceForm.minutes")} htmlFor="minutes" error={errors.minutes}>
           <NumberInput
             id="minutes"
             value={form.minutes}
@@ -104,16 +106,16 @@ function AbsenceForm({ doctors, affectedBy, onClose, onSubmit }) {
 
       <p className="rounded-md bg-muted p-3 text-sm">
         {form.doctorId
-          ? `راح يوصل الإشعار لـ ${affected.length} مريض محجوز.`
-          : "اختر الطبيب لمعرفة عدد المرضى المحجوزين."}
+          ? t("appointments.absenceForm.willNotify", { count: affected.length })
+          : t("appointments.absenceForm.pickToCount")}
         {form.kind === "absent" &&
-          " مواعيدهم تصير \"بحاجة إعادة حجز\" ويعيدون الحجز."}
+          ` ${t("appointments.absenceForm.rebookNote")}`}
       </p>
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">إرسال الإشعار</Button>
+        <Button type="submit">{t("appointments.absenceForm.send")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
-          إلغاء
+          {t("appointments.absenceForm.cancel")}
         </Button>
       </DialogFooter>
     </form>
@@ -127,13 +129,14 @@ export default function DoctorAbsenceModal({
   onClose,
   onSubmit,
 }) {
+  const { t } = useTranslation("reception");
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <DialogContent className="max-w-md">
-        <DialogHeader className="text-right sm:text-right">
-          <DialogTitle>إشعار المرضى بتأخر أو غياب الطبيب</DialogTitle>
+        <DialogHeader className="text-start sm:text-start">
+          <DialogTitle>{t("appointments.absenceForm.title")}</DialogTitle>
           <DialogDescription>
-            ينرسل إشعار لكل المحجوزين مرة وحدة بدون ما تتصل بواحد واحد.
+            {t("appointments.absenceForm.description")}
           </DialogDescription>
         </DialogHeader>
         <AbsenceForm

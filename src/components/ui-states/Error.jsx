@@ -1,8 +1,10 @@
 import React from "react";
 import { AlertCircle, RefreshCw, Home } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 
 function Error({ message, onRetry, showHomeButton = false }) {
+  const { t } = useTranslation();
   return (
     <div className="fixed inset-0 w-full h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4 overflow-hidden">
       <div className="max-w-md w-full">
@@ -104,27 +106,26 @@ function Error({ message, onRetry, showHomeButton = false }) {
 
           {/* Title */}
           <h2 className="text-2xl font-bold text-foreground">
-            عذراً، حدث خطأ ما!
+            {t("error.title")}
           </h2>
 
           {/* Message */}
           <p className="text-muted-foreground text-sm leading-relaxed">
-            {message ||
-              "لم نتمكن من تحميل البيانات المطلوبة. يرجى المحاولة مرة أخرى."}
+            {message || t("error.message")}
           </p>
 
           {/* Error Details Box */}
           <div className="bg-destructive/5 border border-destructive/10 rounded-lg p-4">
             <div className="flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" />
-              <div className="text-right text-xs text-muted-foreground">
+              <div className="text-start text-xs text-muted-foreground">
                 <p className="font-medium text-foreground mb-1">
-                  قد يكون السبب:
+                  {t("error.causes")}
                 </p>
                 <ul className="space-y-1 list-disc list-inside">
-                  <li>مشكلة في الاتصال بالإنترنت</li>
-                  <li>خطأ في الخادم</li>
-                  <li>انتهت صلاحية الجلسة</li>
+                  <li>{t("error.network")}</li>
+                  <li>{t("error.server")}</li>
+                  <li>{t("error.session")}</li>
                 </ul>
               </div>
             </div>
@@ -139,7 +140,7 @@ function Error({ message, onRetry, showHomeButton = false }) {
                 variant="default"
               >
                 <RefreshCw className="w-4 h-4" />
-                المحاولة مرة أخرى
+                {t("actions.retry")}
               </Button>
             )}
 
@@ -150,7 +151,7 @@ function Error({ message, onRetry, showHomeButton = false }) {
                 variant="outline"
               >
                 <Home className="w-4 h-4" />
-                العودة للرئيسية
+                {t("actions.backHome")}
               </Button>
             )}
           </div>

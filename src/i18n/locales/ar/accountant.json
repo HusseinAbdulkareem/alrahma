@@ -1,0 +1,91 @@
+{
+  "payments": {
+    "status": {
+      "unpaid": "غير مدفوع",
+      "partial": "مدفوع جزئيًا",
+      "paid": "مدفوع",
+      "label": "الحالة"
+    },
+    "validation": {
+      "amountRequired": "اكتب المبلغ",
+      "integer": "المبلغ لازم يكون رقم صحيح",
+      "positive": "المبلغ لازم يكون أكثر من صفر",
+      "reason": "اكتب السبب",
+      "max": "المبلغ ما يزيد عن {{amount}}"
+    },
+    "title": "المدفوعات",
+    "subtitle": "استلام الكشفيات والاسترجاع وطباعة الوصولات",
+    "search": "ابحث باسم المريض",
+    "searchLabel": "بحث باسم المريض",
+    "allStatuses": "كل الحالات",
+    "stats": {
+      "total": "إجمالي الفواتير",
+      "paid": "المدفوع فعلًا",
+      "remaining": "المتبقي"
+    },
+    "toast": {
+      "payment": "تم تسجيل الدفعة",
+      "refund": "تم تسجيل الاسترجاع"
+    },
+    "table": {
+      "patient": "المريض",
+      "items": "البنود",
+      "total": "الإجمالي",
+      "paid": "المدفوع",
+      "remaining": "المتبقي",
+      "status": "الحالة",
+      "actions": "إجراءات",
+      "emptyTitle": "لا توجد فواتير",
+      "emptyDesc": "غيّر البحث أو الفلتر لعرض فواتير ثانية.",
+      "receive": "استلام الدفع",
+      "refund": "استرجاع",
+      "printLast": "طباعة آخر وصل"
+    },
+    "modal": {
+      "receiveTitle": "استلام دفعة",
+      "receiveSubmit": "تسجيل الدفعة",
+      "refundTitle": "استرجاع مبلغ",
+      "refundSubmit": "تسجيل الاسترجاع",
+      "amount": "المبلغ (د.ع)",
+      "reason": "سبب الاسترجاع",
+      "reasonExample": "مثال: إلغاء الموعد",
+      "cancel": "إلغاء",
+      "receiveHint": "المتبقي على الفاتورة {{amount}}",
+      "refundHint": "المدفوع للمريض لحد الآن {{amount}}"
+    }
+  },
+  "receipt": {
+    "title": "وصل استلام",
+    "description": "اطبع الوصل وسلّمه للمريض، أو أغلق النافذة إذا ما تحتاجه.",
+    "clinic": "مجمع الرحمة الطبي",
+    "patient": "المريض",
+    "doctor": "الطبيب",
+    "total": "الإجمالي",
+    "received": "المبلغ المستلم",
+    "payments": "الدفعات",
+    "paidToDate": "المدفوع للفاتورة",
+    "remaining": "المتبقي",
+    "print": "طباعة",
+    "close": "إغلاق",
+    "number": "رقم {{number}}",
+    "refund": "استرجاع"
+  },
+  "reports": {
+    "title": "التقارير",
+    "subtitle": "الإيرادات اليومية والشهرية مقابل المدفوع فعلًا",
+    "stats": {
+      "expected": "الإيراد المتوقع",
+      "collected": "المدفوع فعلًا",
+      "uncollected": "غير المحصّل"
+    },
+    "table": {
+      "expected": "المتوقع",
+      "collected": "المدفوع فعلًا",
+      "uncollected": "غير المحصّل",
+      "emptyTitle": "لا توجد بيانات",
+      "emptyDesc": "ما أكو إيرادات بهذي الفترة.",
+      "month": "الشهر",
+      "day": "اليوم"
+    }
+  }
+}

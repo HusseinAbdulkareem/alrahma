@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,6 +17,7 @@ import { TODAY, visitTypes } from "./schema";
 import { useBooking } from "./useBooking";
 
 export default function BookingPage() {
+  const { t } = useTranslation("reception");
   const {
     form,
     errors,
@@ -32,20 +34,20 @@ export default function BookingPage() {
   return (
     <form onSubmit={submit} className="space-y-4">
       <PageHeader
-        title="حجز موعد"
-        subtitle="اختر المريض والطبيب ثم الموعد الفاضي"
+        title={t("booking.title")}
+        subtitle={t("booking.subtitle")}
       />
 
       <section className="space-y-4 rounded-lg border bg-card p-5">
-        <FormField label="المريض" htmlFor="patientId" error={errors.patientId}>
+        <FormField label={t("booking.patient")} htmlFor="patientId" error={errors.patientId}>
           <Select
             value={form.patientId}
             onValueChange={(v) => setField("patientId", v)}
           >
-            <SelectTrigger id="patientId" dir="rtl">
-              <SelectValue placeholder="اختر المريض" />
+            <SelectTrigger id="patientId">
+              <SelectValue placeholder={t("booking.pickPatient")} />
             </SelectTrigger>
-            <SelectContent dir="rtl">
+            <SelectContent>
               {patients.map((p) => (
                 <SelectItem key={p.id} value={String(p.id)}>
                   {p.name} — {p.phone}
@@ -56,15 +58,15 @@ export default function BookingPage() {
         </FormField>
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <FormField label="الطبيب" htmlFor="doctorId" error={errors.doctorId}>
+          <FormField label={t("booking.doctor")} htmlFor="doctorId" error={errors.doctorId}>
             <Select
               value={form.doctorId}
               onValueChange={(v) => setField("doctorId", v)}
             >
-              <SelectTrigger id="doctorId" dir="rtl">
-                <SelectValue placeholder="اختر الطبيب" />
+              <SelectTrigger id="doctorId">
+                <SelectValue placeholder={t("booking.pickDoctor")} />
               </SelectTrigger>
-              <SelectContent dir="rtl">
+              <SelectContent>
                 {doctors.map((d) => (
                   <SelectItem key={d.id} value={String(d.id)}>
                     {d.name}
@@ -73,26 +75,26 @@ export default function BookingPage() {
               </SelectContent>
             </Select>
           </FormField>
-          <FormField label="التاريخ" htmlFor="date" error={errors.date}>
+          <FormField label={t("booking.date")} htmlFor="date" error={errors.date}>
             <Input
               id="date"
               type="date"
               dir="ltr"
-              className="text-right"
+              className="text-start"
               min={TODAY}
               value={form.date}
               onChange={(e) => setField("date", e.target.value)}
             />
           </FormField>
-          <FormField label="نوع الزيارة" htmlFor="visitType" error={errors.visitType}>
+          <FormField label={t("booking.visitType")} htmlFor="visitType" error={errors.visitType}>
             <Select
               value={form.visitType}
               onValueChange={(v) => setField("visitType", v)}
             >
-              <SelectTrigger id="visitType" dir="rtl">
+              <SelectTrigger id="visitType">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent dir="rtl">
+              <SelectContent>
                 {visitTypes.map((v) => (
                   <SelectItem key={v.value} value={v.value}>
                     {v.label}
@@ -105,10 +107,10 @@ export default function BookingPage() {
 
         <div className="space-y-2">
           <Label>
-            المواعيد الفاضية
+            {t("booking.available")}
             {duration > 0 && (
-              <span className="mr-2 text-xs font-normal text-muted-foreground">
-                مدة الكشف {duration} دقيقة
+              <span className="ms-2 text-xs font-normal text-muted-foreground">
+                {t("booking.duration", { minutes: duration })}
               </span>
             )}
           </Label>
@@ -126,13 +128,13 @@ export default function BookingPage() {
       <section className="space-y-4 rounded-lg border bg-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="text-sm text-muted-foreground">
-            الكشفية:{" "}
+            {t("booking.fee")}{" "}
             <span className="font-semibold text-foreground">
               {fee ? formatIQD(fee) : "—"}
             </span>{" "}
-            · المريض يدفعها عند الحسابات
+            · {t("booking.payAtAccounts")}
           </div>
-          <Button type="submit">تأكيد الحجز</Button>
+          <Button type="submit">{t("booking.confirm")}</Button>
         </div>
       </section>
     </form>

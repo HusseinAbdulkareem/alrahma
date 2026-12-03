@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -12,24 +13,25 @@ import { formatDateTime } from "@/lib/utils";
 import { accessBasis } from "@/pages/admin/audit/schema";
 
 export default function FileAccessTable({ rows }) {
+  const { t } = useTranslation("admin");
   return (
     <div className="rounded-lg border bg-card">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="text-right w-12">#</TableHead>
-            <TableHead className="text-right">المريض</TableHead>
-            <TableHead className="text-right">فتحه</TableHead>
-            <TableHead className="text-right">الوقت</TableHead>
-            <TableHead className="text-right">سبب الصلاحية</TableHead>
+            <TableHead className="text-start w-12">#</TableHead>
+            <TableHead className="text-start">{t("audit.files.patient")}</TableHead>
+            <TableHead className="text-start">{t("audit.files.openedBy")}</TableHead>
+            <TableHead className="text-start">{t("audit.files.time")}</TableHead>
+            <TableHead className="text-start">{t("audit.files.basis")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {rows.length === 0 && (
             <EmptyState
               colSpan={5}
-              title="لا توجد نتائج"
-              description="ما أكو أحد فتح ملف بهذا الاسم."
+              title={t("audit.files.emptyTitle")}
+              description={t("audit.files.emptyDesc")}
             />
           )}
           {rows.map((row, index) => (

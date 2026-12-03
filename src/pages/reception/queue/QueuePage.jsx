@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { CheckCircle2, Hourglass, CalendarClock, Stethoscope, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,6 +16,7 @@ import WalkInModal from "@/features/reception/queue/WalkInModal";
 import { useQueue } from "./useQueue";
 
 export default function QueuePage() {
+  const { t } = useTranslation("reception");
   const {
     ALL,
     doctors,
@@ -37,16 +39,16 @@ export default function QueuePage() {
   return (
     <div className="space-y-4">
       <PageHeader
-        title="الطابور"
-        subtitle="مراجعو اليوم حسب الدور"
+        title={t("queue.title")}
+        subtitle={t("queue.subtitle")}
         action={
           <div className="flex flex-wrap gap-2">
             <Select value={doctorFilter} onValueChange={setDoctorFilter}>
-              <SelectTrigger className="w-48" dir="rtl" aria-label="الطبيب">
+              <SelectTrigger className="w-48" aria-label={t("queue.doctor")}>
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent dir="rtl">
-                <SelectItem value={ALL}>كل الأطباء</SelectItem>
+              <SelectContent>
+                <SelectItem value={ALL}>{t("queue.allDoctors")}</SelectItem>
                 {doctors.map((d) => (
                   <SelectItem key={d.id} value={String(d.id)}>
                     {d.name}
@@ -55,18 +57,18 @@ export default function QueuePage() {
               </SelectContent>
             </Select>
             <Button onClick={openWalkIn}>
-              <UserPlus className="h-4 w-4 ml-2" />
-              مراجع بدون موعد
+              <UserPlus className="h-4 w-4 me-2" />
+              {t("queue.walkIn")}
             </Button>
           </div>
         }
       />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard icon={CalendarClock} label="محجوز لم يصل" value={counts.booked} />
-        <StatCard icon={Hourglass} label="بالانتظار" value={counts.waiting} />
-        <StatCard icon={Stethoscope} label="عند الطبيب" value={counts.inConsult} />
-        <StatCard icon={CheckCircle2} label="انتهى" value={counts.done} />
+        <StatCard icon={CalendarClock} label={t("queue.stats.booked")} value={counts.booked} />
+        <StatCard icon={Hourglass} label={t("queue.stats.waiting")} value={counts.waiting} />
+        <StatCard icon={Stethoscope} label={t("queue.stats.inConsult")} value={counts.inConsult} />
+        <StatCard icon={CheckCircle2} label={t("queue.stats.done")} value={counts.done} />
       </div>
 
       <QueueTable
@@ -85,9 +87,9 @@ export default function QueuePage() {
 
       <ConfirmDialog
         open={!!noShowTarget}
-        title="تسجيل غياب"
-        description={`تسجيل ${noShowTarget?.patient ?? ""} غائب؟ الغياب يُحسب عليه.`}
-        confirmLabel="تسجيل الغياب"
+        title={t("queue.noShow.title")}
+        description={t("queue.noShow.description", { patient: noShowTarget?.patient ?? "" })}
+        confirmLabel={t("queue.noShow.confirm")}
         onConfirm={markNoShow}
         onCancel={cancelNoShow}
       />

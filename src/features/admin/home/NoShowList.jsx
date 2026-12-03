@@ -1,9 +1,11 @@
+import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 
 export default function NoShowList({ patients }) {
+  const { t } = useTranslation("admin");
   return (
     <div className="rounded-lg border bg-card">
-      <div className="border-b px-4 py-3 font-semibold">الأكثر غيابًا</div>
+      <div className="border-b px-4 py-3 font-semibold">{t("home.noShow.title")}</div>
       <ul className="divide-y">
         {patients.map((patient) => (
           <li
@@ -17,7 +19,7 @@ export default function NoShowList({ patients }) {
               </div>
             </div>
             <Badge className="bg-destructive/10 text-destructive">
-              غاب {patient.missed} مرات
+              {t("home.noShow.missed", { count: patient.missed })}
             </Badge>
           </li>
         ))}

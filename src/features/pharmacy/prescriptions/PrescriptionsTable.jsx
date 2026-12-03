@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Eye, Pill } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,27 +15,28 @@ import { formatDateTime } from "@/lib/utils";
 import { statuses } from "@/pages/pharmacy/prescriptions/schema";
 
 export default function PrescriptionsTable({ rows, onOpen }) {
+  const { t } = useTranslation("pharmacy");
   return (
     <div className="rounded-lg border bg-card">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="text-right w-12">#</TableHead>
-            <TableHead className="text-right">رقم الوصفة</TableHead>
-            <TableHead className="text-right">المريض</TableHead>
-            <TableHead className="text-right">الطبيب</TableHead>
-            <TableHead className="text-right">تاريخ الوصفة</TableHead>
-            <TableHead className="text-right">الأدوية</TableHead>
-            <TableHead className="text-right">الحالة</TableHead>
-            <TableHead className="text-right">إجراءات</TableHead>
+            <TableHead className="text-start w-12">#</TableHead>
+            <TableHead className="text-start">{t("prescriptions.table.number")}</TableHead>
+            <TableHead className="text-start">{t("prescriptions.table.patient")}</TableHead>
+            <TableHead className="text-start">{t("prescriptions.table.doctor")}</TableHead>
+            <TableHead className="text-start">{t("prescriptions.table.date")}</TableHead>
+            <TableHead className="text-start">{t("prescriptions.table.medicines")}</TableHead>
+            <TableHead className="text-start">{t("prescriptions.table.status")}</TableHead>
+            <TableHead className="text-start">{t("prescriptions.table.actions")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {rows.length === 0 && (
             <EmptyState
               colSpan={8}
-              title="لا توجد وصفات"
-              description="غيّر البحث أو الفلتر لعرض وصفات ثانية."
+              title={t("prescriptions.table.emptyTitle")}
+              description={t("prescriptions.table.emptyDesc")}
             />
           )}
           {rows.map((row, index) => {
@@ -47,7 +49,7 @@ export default function PrescriptionsTable({ rows, onOpen }) {
                 <TableCell>
                   <div className="whitespace-nowrap font-semibold">{row.patient}</div>
                   <div className="text-xs text-muted-foreground">
-                    {row.gender} · {row.age} سنة
+                    {t(`prescriptions.gender.${row.gender}`)} · {t("prescriptions.table.age", { age: row.age })}
                   </div>
                 </TableCell>
                 <TableCell className="text-sm">{row.doctor}</TableCell>
@@ -60,7 +62,7 @@ export default function PrescriptionsTable({ rows, onOpen }) {
                   </div>
                   {rest.length > 0 && (
                     <div className="text-xs text-muted-foreground">
-                      و {rest.length} أدوية ثانية
+                      {t("prescriptions.table.more", { count: rest.length })}
                     </div>
                   )}
                 </TableCell>
@@ -72,13 +74,13 @@ export default function PrescriptionsTable({ rows, onOpen }) {
                 <TableCell>
                   {row.status === "ready" ? (
                     <Button size="sm" onClick={() => onOpen(row)}>
-                      <Pill className="h-4 w-4 ml-1" />
-                      صرف
+                      <Pill className="h-4 w-4 me-1" />
+                      {t("prescriptions.table.dispense")}
                     </Button>
                   ) : (
                     <Button size="sm" variant="outline" onClick={() => onOpen(row)}>
-                      <Eye className="h-4 w-4 ml-1" />
-                      عرض
+                      <Eye className="h-4 w-4 me-1" />
+                      {t("prescriptions.table.view")}
                     </Button>
                   )}
                 </TableCell>

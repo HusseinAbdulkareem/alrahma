@@ -1,24 +1,25 @@
+import i18n from "@/i18n";
 import { z } from "zod";
-import { toErrors } from "@/lib/validation";
+import { msg, toErrors } from "@/lib/validation";
 
 export const TODAY = "2026-12-02";
 export const visitTypes = [
-  { value: "new", label: "كشف جديد" },
-  { value: "followUp", label: "مراجعة" },
+  { value: "new", get label() { return i18n.t("reception:booking.visitTypes.new"); } },
+  { value: "followUp", get label() { return i18n.t("reception:booking.visitTypes.followUp"); } },
 ];
 
 export const bookingSchema = z.object({
-  patientId: z.string().min(1, "اختر المريض"),
-  doctorId: z.string().min(1, "اختر الطبيب"),
+  patientId: z.string().min(1, msg("reception:validation.patient")),
+  doctorId: z.string().min(1, msg("reception:validation.doctor")),
   date: z
     .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, "اختر التاريخ")
-    .refine((d) => d >= TODAY, "ما يصير الحجز بتاريخ سابق"),
+    .regex(/^\d{4}-\d{2}-\d{2}$/, msg("reception:booking.validation.date"))
+    .refine((d) => d >= TODAY, msg("reception:booking.validation.past")),
   visitType: z.enum(
     visitTypes.map((v) => v.value),
-    { error: "اختر نوع الزيارة" },
+    { error: () => i18n.t("reception:booking.validation.visitType") },
   ),
-  time: z.string().regex(/^\d{2}:\d{2}$/, "اختر موعدًا من المواعيد الفاضية"),
+  time: z.string().regex(/^\d{2}:\d{2}$/, msg("reception:booking.validation.time")),
 });
 
 export function validateBooking(form) {

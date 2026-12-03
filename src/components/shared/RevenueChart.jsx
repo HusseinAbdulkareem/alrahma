@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { formatIQD } from "@/lib/utils";
 
@@ -9,15 +10,16 @@ export default function RevenueChart({
   periods,
   onPeriodChange,
 }) {
+  const { t } = useTranslation();
   const max = Math.max(...series.map((d) => d.expected));
 
   return (
     <div className="rounded-lg border bg-card p-4">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div className="font-semibold">الإيراد: المتوقع مقابل المدفوع</div>
+          <div className="font-semibold">{t("revenue.title")}</div>
           <div className="text-sm text-muted-foreground">
-            المدفوع {formatIQD(collected)} من أصل {formatIQD(expected)}
+            {t("revenue.summary", { collected: formatIQD(collected), expected: formatIQD(expected) })}
           </div>
         </div>
         <div className="flex gap-1">
@@ -28,7 +30,7 @@ export default function RevenueChart({
               variant={p.value === period ? "secondary" : "ghost"}
               onClick={() => onPeriodChange(p.value)}
             >
-              {p.label}
+              {t(`revenue.periods.${p.value}`)}
             </Button>
           ))}
         </div>
@@ -39,7 +41,7 @@ export default function RevenueChart({
           <div
             key={item.label}
             className="flex h-full min-w-0 flex-1 items-end gap-px"
-            title={`${item.label}: مدفوع ${formatIQD(item.collected)} من ${formatIQD(item.expected)}`}
+            title={t("revenue.tooltip", { label: item.label, collected: formatIQD(item.collected), expected: formatIQD(item.expected) })}
           >
             <div
               className="w-full rounded-t bg-primary/25"
@@ -60,11 +62,11 @@ export default function RevenueChart({
       <div className="mt-3 flex gap-4 text-xs text-muted-foreground">
         <span className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-sm bg-primary/25" />
-          المتوقع
+          {t("revenue.expected")}
         </span>
         <span className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-sm bg-primary" />
-          المدفوع فعلًا
+          {t("revenue.collected")}
         </span>
       </div>
     </div>

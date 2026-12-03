@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import {
   Table,
   TableBody,
@@ -10,26 +11,27 @@ import EmptyState from "@/components/ui-states/EmptyState";
 import { formatIQD } from "@/lib/utils";
 
 export default function TodayDoctorsTable({ rows }) {
+  const { t } = useTranslation("admin");
   return (
     <div className="rounded-lg border bg-card">
-      <div className="border-b px-4 py-3 font-semibold">اليوم حسب الطبيب</div>
+      <div className="border-b px-4 py-3 font-semibold">{t("home.byDoctor.title")}</div>
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="text-right w-12">#</TableHead>
-            <TableHead className="text-right">الطبيب</TableHead>
-            <TableHead className="text-right">المرضى</TableHead>
-            <TableHead className="text-right">المحجوز</TableHead>
-            <TableHead className="text-right">بالانتظار</TableHead>
-            <TableHead className="text-right">المدفوع</TableHead>
+            <TableHead className="text-start w-12">#</TableHead>
+            <TableHead className="text-start">{t("home.byDoctor.doctor")}</TableHead>
+            <TableHead className="text-start">{t("home.byDoctor.patients")}</TableHead>
+            <TableHead className="text-start">{t("home.byDoctor.booked")}</TableHead>
+            <TableHead className="text-start">{t("home.byDoctor.waiting")}</TableHead>
+            <TableHead className="text-start">{t("home.byDoctor.paid")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {rows.length === 0 && (
             <EmptyState
               colSpan={6}
-              title="لا توجد بيانات"
-              description="ما أكو مرضى اليوم."
+              title={t("home.byDoctor.emptyTitle")}
+              description={t("home.byDoctor.emptyDesc")}
             />
           )}
           {rows.map((row, index) => (
@@ -44,7 +46,7 @@ export default function TodayDoctorsTable({ rows }) {
               <TableCell className="text-sm">
                 <div className="font-semibold">{formatIQD(row.collected)}</div>
                 <div className="text-xs text-muted-foreground">
-                  من {formatIQD(row.expected)}
+                  {t("home.byDoctor.of", { amount: formatIQD(row.expected) })}
                 </div>
               </TableCell>
             </TableRow>

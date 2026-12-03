@@ -1,3 +1,4 @@
+import i18n from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
 import { days } from "./schema";
@@ -47,10 +48,10 @@ export function useSchedules() {
       setSchedules((prev) =>
         prev.map((s) => (s.id === editTarget.id ? { ...s, ...data } : s)),
       );
-      toast.success("تم تعديل الدوام");
+      toast.success(i18n.t("admin:schedules.toast.updated"));
     } else {
       setSchedules((prev) => [...prev, { id: Date.now(), doctorId: doctor.id, ...data }]);
-      toast.success("تمت إضافة الدوام");
+      toast.success(i18n.t("admin:schedules.toast.added"));
     }
     setFormOpen(false);
   };
@@ -61,7 +62,7 @@ export function useSchedules() {
   const deleteSchedule = () => {
     setSchedules((prev) => prev.filter((s) => s.id !== deleteTarget.id));
     setDeleteTarget(null);
-    toast.success("تم حذف الدوام");
+    toast.success(i18n.t("admin:schedules.toast.deleted"));
   };
 
   return {

@@ -1,0 +1,91 @@
+{
+  "payments": {
+    "status": {
+      "unpaid": "Unpaid",
+      "partial": "Partially paid",
+      "paid": "Paid",
+      "label": "Status"
+    },
+    "validation": {
+      "amountRequired": "Enter the amount",
+      "integer": "The amount must be a whole number",
+      "positive": "The amount must be greater than zero",
+      "reason": "Enter the reason",
+      "max": "The amount cannot exceed {{amount}}"
+    },
+    "title": "Payments",
+    "subtitle": "Receive fees, refund and print receipts",
+    "search": "Search by patient name",
+    "searchLabel": "Search by patient name",
+    "allStatuses": "All statuses",
+    "stats": {
+      "total": "Total invoices",
+      "paid": "Actually paid",
+      "remaining": "Remaining"
+    },
+    "toast": {
+      "payment": "Payment recorded",
+      "refund": "Refund recorded"
+    },
+    "table": {
+      "patient": "Patient",
+      "items": "Items",
+      "total": "Total",
+      "paid": "Paid",
+      "remaining": "Remaining",
+      "status": "Status",
+      "actions": "Actions",
+      "emptyTitle": "No invoices",
+      "emptyDesc": "Change the search or filter to see other invoices.",
+      "receive": "Receive payment",
+      "refund": "Refund",
+      "printLast": "Print last receipt"
+    },
+    "modal": {
+      "receiveTitle": "Receive payment",
+      "receiveSubmit": "Record payment",
+      "refundTitle": "Refund an amount",
+      "refundSubmit": "Record refund",
+      "amount": "Amount (IQD)",
+      "reason": "Refund reason",
+      "reasonExample": "e.g. appointment cancelled",
+      "cancel": "Cancel",
+      "receiveHint": "Invoice remaining: {{amount}}",
+      "refundHint": "Paid by the patient so far: {{amount}}"
+    }
+  },
+  "receipt": {
+    "title": "Payment receipt",
+    "description": "Print the receipt and hand it to the patient, or close the window if not needed.",
+    "clinic": "Al-Rahma Medical Complex",
+    "patient": "Patient",
+    "doctor": "Doctor",
+    "total": "Total",
+    "received": "Amount received",
+    "payments": "Payments",
+    "paidToDate": "Paid on invoice",
+    "remaining": "Remaining",
+    "print": "Print",
+    "close": "Close",
+    "number": "No. {{number}}",
+    "refund": "refund"
+  },
+  "reports": {
+    "title": "Reports",
+    "subtitle": "Daily and monthly revenue vs. actually collected",
+    "stats": {
+      "expected": "Expected revenue",
+      "collected": "Actually collected",
+      "uncollected": "Uncollected"
+    },
+    "table": {
+      "expected": "Expected",
+      "collected": "Actually collected",
+      "uncollected": "Uncollected",
+      "emptyTitle": "No data",
+      "emptyDesc": "There is no revenue in this period.",
+      "month": "Month",
+      "day": "Day"
+    }
+  }
+}

@@ -20,9 +20,13 @@ import {
 } from "@/components/ui/breadcrumb";
 import { useLocation } from "react-router-dom";
 import useHandleRoutes from "@/app/router";
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 
 export default function AppShell({ children }) {
   const { theme, setTheme } = useTheme();
+  const { t, i18n } = useTranslation();
+  const dir = i18n.dir();
 
   const location = useLocation();
   const routes = useHandleRoutes();
@@ -40,7 +44,7 @@ export default function AppShell({ children }) {
   return (
     <SidebarProvider dir="ltr">
       <SidebarInset>
-        <header dir="rtl" className="sticky top-0 z-50 flex h-16 shrink-0 items-center gap-2 border-b px-4 bg-background">
+        <header dir={dir} className="sticky top-0 z-50 flex h-16 shrink-0 items-center gap-2 border-b px-4 bg-background">
           {/* Theme toggle  */}
           <div className="flex items-center gap-1 rounded-lg bg-muted p-1">
             <button
@@ -49,6 +53,7 @@ export default function AppShell({ children }) {
                   ? "bg-background shadow-sm"
                   : "hover:bg-background"
               }`}
+              aria-label={t("theme.light")}
               onClick={() => setTheme("light")}
             >
               <Sun className="h-4 w-4" />
@@ -59,11 +64,13 @@ export default function AppShell({ children }) {
                   ? "bg-background shadow-sm"
                   : "hover:bg-background"
               }`}
+              aria-label={t("theme.dark")}
               onClick={() => setTheme("dark")}
             >
               <Moon className="h-4 w-4" />
             </button>
           </div>
+          <LanguageSwitcher />
           <SidebarTrigger className="-me-1" />
           <Separator
             orientation="vertical"
@@ -73,9 +80,9 @@ export default function AppShell({ children }) {
             <BreadcrumbList>
               <BreadcrumbItem className="hidden md:block">
                 {location.pathname === "/" ? (
-                  <BreadcrumbPage>الرئيسية</BreadcrumbPage>
+                  <BreadcrumbPage>{t("nav.home")}</BreadcrumbPage>
                 ) : (
-                  <BreadcrumbLink href="/">الرئيسية</BreadcrumbLink>
+                  <BreadcrumbLink href="/">{t("nav.home")}</BreadcrumbLink>
                 )}
               </BreadcrumbItem>
               {breadcrumbs.map((crumb, idx) => (
@@ -97,7 +104,7 @@ export default function AppShell({ children }) {
         </header>
         <div className="flex-1 overflow-auto">{children}</div>
       </SidebarInset>
-      <AppSidebar side="right" dir="rtl" />
+      <AppSidebar side={dir === "rtl" ? "right" : "left"} dir={dir} />
     </SidebarProvider>
   );
 }

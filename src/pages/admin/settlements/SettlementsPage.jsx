@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Building2, HandCoins, Hourglass, Wallet } from "lucide-react";
 import {
   Select,
@@ -14,6 +15,7 @@ import { formatIQD } from "@/lib/utils";
 import { useSettlements } from "./useSettlements";
 
 export default function SettlementsPage() {
+  const { t } = useTranslation("admin");
   const {
     month,
     setMonth,
@@ -29,14 +31,14 @@ export default function SettlementsPage() {
   return (
     <div className="space-y-4">
       <PageHeader
-        title="مستحقات الأطباء"
-        subtitle="حساب شهري: كشفيات الطبيب مطروحًا منها حصة المجمع"
+        title={t("settlements.title")}
+        subtitle={t("settlements.subtitle")}
         action={
           <Select value={month} onValueChange={setMonth}>
-            <SelectTrigger className="w-48" dir="rtl" aria-label="الشهر">
+            <SelectTrigger className="w-48" aria-label={t("settlements.month")}>
               <SelectValue />
             </SelectTrigger>
-            <SelectContent dir="rtl">
+            <SelectContent>
               {months.map((m) => (
                 <SelectItem key={m.value} value={m.value}>
                   {m.label}
@@ -50,22 +52,22 @@ export default function SettlementsPage() {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           icon={Wallet}
-          label="إجمالي الكشفيات"
+          label={t("settlements.stats.total")}
           value={formatIQD(totals.collected)}
         />
         <StatCard
           icon={Building2}
-          label="حصة المجمع"
+          label={t("settlements.stats.clinic")}
           value={formatIQD(totals.clinicShare)}
         />
         <StatCard
           icon={HandCoins}
-          label="مستحقات الأطباء"
+          label={t("settlements.title")}
           value={formatIQD(totals.doctorDue)}
         />
         <StatCard
           icon={Hourglass}
-          label="لم يُصرف بعد"
+          label={t("settlements.stats.unpaid")}
           value={formatIQD(totals.unpaid)}
         />
       </div>
@@ -74,9 +76,9 @@ export default function SettlementsPage() {
 
       <ConfirmDialog
         open={!!payTarget}
-        title="تسجيل صرف المستحق"
-        description={`تأكيد صرف ${payTarget ? formatIQD(payTarget.doctorDue) : ""} إلى ${payTarget?.doctor ?? ""}؟`}
-        confirmLabel="تأكيد الصرف"
+        title={t("settlements.confirm.title")}
+        description={t("settlements.confirm.description", { amount: payTarget ? formatIQD(payTarget.doctorDue) : "", doctor: payTarget?.doctor ?? "" })}
+        confirmLabel={t("settlements.confirm.action")}
         variant="default"
         onConfirm={markPaid}
         onCancel={cancelPay}

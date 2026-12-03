@@ -1,4 +1,5 @@
 import { AlertCircle } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { formatTime } from "@/lib/utils";
 
@@ -10,13 +11,14 @@ export default function SlotPicker({
   onChange,
   error,
 }) {
+  const { t } = useTranslation();
   if (!hasDoctor) {
-    return <p className="text-sm text-muted-foreground">اختر الطبيب والتاريخ لعرض المواعيد.</p>;
+    return <p className="text-sm text-muted-foreground">{t("slots.pick")}</p>;
   }
   if (!hasShift) {
     return (
       <p className="text-sm text-muted-foreground">
-        الطبيب ما عنده دوام بهذا اليوم، جرّب تاريخ ثاني.
+        {t("slots.noShift")}
       </p>
     );
   }

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Banknote, FileText, Hourglass } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import {
@@ -17,6 +18,7 @@ import { invoiceStatuses } from "./schema";
 import { usePayments } from "./usePayments";
 
 export default function PaymentsPage() {
+  const { t } = useTranslation("accountant");
   const {
     ALL,
     search,
@@ -38,23 +40,23 @@ export default function PaymentsPage() {
   return (
     <div className="space-y-4">
       <PageHeader
-        title="المدفوعات"
-        subtitle="استلام الكشفيات والاسترجاع وطباعة الوصولات"
+        title={t("payments.title")}
+        subtitle={t("payments.subtitle")}
         action={
           <div className="flex flex-wrap gap-2">
             <Input
               className="w-56"
-              placeholder="ابحث باسم المريض"
-              aria-label="بحث باسم المريض"
+              placeholder={t("payments.search")}
+              aria-label={t("payments.searchLabel")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-44" dir="rtl" aria-label="الحالة">
+              <SelectTrigger className="w-44" aria-label={t("payments.status.label")}>
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent dir="rtl">
-                <SelectItem value={ALL}>كل الحالات</SelectItem>
+              <SelectContent>
+                <SelectItem value={ALL}>{t("payments.allStatuses")}</SelectItem>
                 {Object.entries(invoiceStatuses).map(([value, s]) => (
                   <SelectItem key={value} value={value}>
                     {s.label}
@@ -67,9 +69,9 @@ export default function PaymentsPage() {
       />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <StatCard icon={FileText} label="إجمالي الفواتير" value={formatIQD(stats.total)} />
-        <StatCard icon={Banknote} label="المدفوع فعلًا" value={formatIQD(stats.paid)} />
-        <StatCard icon={Hourglass} label="المتبقي" value={formatIQD(stats.remaining)} />
+        <StatCard icon={FileText} label={t("payments.stats.total")} value={formatIQD(stats.total)} />
+        <StatCard icon={Banknote} label={t("payments.stats.paid")} value={formatIQD(stats.paid)} />
+        <StatCard icon={Hourglass} label={t("payments.stats.remaining")} value={formatIQD(stats.remaining)} />
       </div>
 
       <InvoicesTable

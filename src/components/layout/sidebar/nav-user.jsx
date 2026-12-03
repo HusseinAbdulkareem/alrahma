@@ -15,11 +15,13 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { useTranslation } from "react-i18next";
 import { Context } from "@/hooks/Context";
 import { USER_TYPES } from "@/app/userTypes";
 
 export function NavUser() {
   const { isMobile } = useSidebar();
+  const { t, i18n } = useTranslation();
   const { setUserToken, removeToken, userType, setUserType } =
     useContext(Context);
 
@@ -42,36 +44,36 @@ export function NavUser() {
                   <User className="size-4" />
                 </AvatarFallback>
               </Avatar>
-              <div className="grid flex-1 text-right text-sm leading-tight">
-                <span className="truncate font-semibold">اسم الموظف</span>
-                <span className="truncate text-xs opacity-70">{USER_TYPES[userType]}</span>
+              <div className="grid flex-1 text-start text-sm leading-tight">
+                <span className="truncate font-semibold">{t("user.name")}</span>
+                <span className="truncate text-xs opacity-70">{t(`roles.${userType}`)}</span>
               </div>
-              <ChevronsUpDown className="mr-auto size-4" />
+              <ChevronsUpDown className="ms-auto size-4" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent
             className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
-            side={isMobile ? "bottom" : "left"}
+            side={isMobile ? "bottom" : i18n.dir() === "rtl" ? "left" : "right"}
             align="end"
             sideOffset={4}
           >
             {/* تجريبي: تبديل الدور لحد ما يجهز تسجيل الدخول الحقيقي */}
             <DropdownMenuLabel className="text-xs text-muted-foreground">
-              عرض كـ (تجريبي)
+              {t("user.viewAs")}
             </DropdownMenuLabel>
-            {Object.entries(USER_TYPES).map(([type, label]) => (
+            {Object.keys(USER_TYPES).map((type) => (
               <DropdownMenuItem
                 key={type}
                 disabled={type === userType}
                 onClick={() => setUserType(type)}
               >
-                {label}
+                {t(`roles.${type}`)}
               </DropdownMenuItem>
             ))}
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleLogout}>
               <LogOut />
-              تسجيل الخروج
+              {t("user.logout")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

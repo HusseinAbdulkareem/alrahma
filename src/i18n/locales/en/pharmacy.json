@@ -1,0 +1,62 @@
+{
+  "prescriptions": {
+    "validation": {
+      "max": "Maximum quantity in the prescription is {{qty}}",
+      "qty": "Enter the quantity",
+      "integer": "The quantity must be a whole number",
+      "negative": "The quantity cannot be negative",
+      "atLeastOne": "You must dispense at least one medicine"
+    },
+    "status": {
+      "ready": "Ready to dispense",
+      "dispensed": "Dispensed",
+      "expired": "Expired"
+    },
+    "title": "Prescriptions",
+    "subtitle": "Receive prescriptions and record the dispensed medicines",
+    "search": "Search by patient name or prescription number",
+    "searchLabel": "Search",
+    "statusLabel": "Status",
+    "allStatuses": "All statuses",
+    "stats": {
+      "ready": "Ready to dispense",
+      "dispensed": "Dispensed",
+      "expired": "Expired"
+    },
+    "toast": {
+      "dispensed": "Prescription dispensed"
+    },
+    "table": {
+      "number": "Prescription no.",
+      "patient": "Patient",
+      "doctor": "Doctor",
+      "date": "Prescription date",
+      "medicines": "Medicines",
+      "status": "Status",
+      "actions": "Actions",
+      "emptyTitle": "No prescriptions",
+      "emptyDesc": "Change the search or filter to see other prescriptions.",
+      "dispense": "Dispense",
+      "view": "View",
+      "age": "{{age}} years",
+      "more": "and {{count}} more medicines"
+    },
+    "gender": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "modal": {
+      "confirm": "Confirm dispensing",
+      "cancel": "Cancel",
+      "close": "Close",
+      "expiredNote": "This prescription has expired and cannot be dispensed.",
+      "requested": "Requested {{qty}}, dispensed:",
+      "qtyLabel": "Quantity dispensed of {{name}}",
+      "dispensedOf": "Dispensed {{done}} of {{qty}}",
+      "requiredQty": "Requested quantity {{qty}}",
+      "dispensedNote": "Dispensed on {{date}} by {{by}}. A prescription can be dispensed only once.",
+      "title": "Prescription no. {{id}} · {{status}}",
+      "hint": ". Enter the quantity actually dispensed of each medicine. A prescription can be dispensed only once."
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,6 +34,7 @@ const emptyForm = {
 };
 
 function ServiceForm({ service, onClose, onSubmit }) {
+  const { t } = useTranslation("admin");
   const [form, setForm] = useState(
     service ? { ...service, price: String(service.price) } : emptyForm,
   );
@@ -52,7 +54,7 @@ function ServiceForm({ service, onClose, onSubmit }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <FormField label="اسم الخدمة" htmlFor="name" error={errors.name}>
+      <FormField label={t("services.form.name")} htmlFor="name" error={errors.name}>
         <Input
           id="name"
           value={form.name}
@@ -60,15 +62,15 @@ function ServiceForm({ service, onClose, onSubmit }) {
         />
       </FormField>
 
-      <FormField label="التصنيف" htmlFor="category" error={errors.category}>
+      <FormField label={t("services.form.category")} htmlFor="category" error={errors.category}>
         <Select
           value={form.category}
           onValueChange={(value) => setField("category", value)}
         >
-          <SelectTrigger id="category" dir="rtl">
-            <SelectValue placeholder="اختر التصنيف" />
+          <SelectTrigger id="category">
+            <SelectValue placeholder={t("services.form.pickCategory")} />
           </SelectTrigger>
-          <SelectContent dir="rtl">
+          <SelectContent>
             {categories.map((c) => (
               <SelectItem key={c.value} value={c.value}>
                 {c.label}
@@ -79,7 +81,7 @@ function ServiceForm({ service, onClose, onSubmit }) {
       </FormField>
 
       <div className="grid grid-cols-2 gap-3">
-        <FormField label="السعر" htmlFor="price" error={errors.price}>
+        <FormField label={t("services.form.price")} htmlFor="price" error={errors.price}>
           <NumberInput
             id="price"
             decimal
@@ -87,15 +89,15 @@ function ServiceForm({ service, onClose, onSubmit }) {
             onValueChange={(value) => setField("price", value)}
           />
         </FormField>
-        <FormField label="العملة" htmlFor="currency" error={errors.currency}>
+        <FormField label={t("services.form.currency")} htmlFor="currency" error={errors.currency}>
           <Select
             value={form.currency}
             onValueChange={(value) => setField("currency", value)}
           >
-            <SelectTrigger id="currency" dir="rtl">
+            <SelectTrigger id="currency">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent dir="rtl">
+            <SelectContent>
               {currencies.map((c) => (
                 <SelectItem key={c.value} value={c.value}>
                   {c.label}
@@ -113,13 +115,13 @@ function ServiceForm({ service, onClose, onSubmit }) {
           checked={form.isActive}
           onChange={(e) => setField("isActive", e.target.checked)}
         />
-        الخدمة فعّالة
+        {t("services.form.active")}
       </Label>
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">حفظ</Button>
+        <Button type="submit">{t("services.form.save")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
-          إلغاء
+          {t("services.form.cancel")}
         </Button>
       </DialogFooter>
     </form>
@@ -127,11 +129,12 @@ function ServiceForm({ service, onClose, onSubmit }) {
 }
 
 export default function ServiceFormModal({ open, service, onClose, onSubmit }) {
+  const { t } = useTranslation("admin");
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <DialogContent className="max-w-lg">
-        <DialogHeader className="text-right sm:text-right">
-          <DialogTitle>{service ? "تعديل خدمة" : "إضافة خدمة"}</DialogTitle>
+        <DialogHeader className="text-start sm:text-start">
+          <DialogTitle>{service ? t("services.form.editTitle") : t("services.form.addTitle")}</DialogTitle>
         </DialogHeader>
         <ServiceForm service={service} onClose={onClose} onSubmit={onSubmit} />
       </DialogContent>

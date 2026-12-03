@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,6 +20,7 @@ import FormField from "@/components/shared/FormField";
 import { days, validateSchedule } from "@/pages/admin/schedules/schema";
 
 function ScheduleForm({ schedule, others, onClose, onSubmit }) {
+  const { t } = useTranslation("admin");
   const [form, setForm] = useState(
     schedule ?? { day: "", from: "", to: "" },
   );
@@ -38,12 +40,12 @@ function ScheduleForm({ schedule, others, onClose, onSubmit }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <FormField label="اليوم" htmlFor="day" error={errors.day}>
+      <FormField label={t("schedules.form.day")} htmlFor="day" error={errors.day}>
         <Select value={form.day} onValueChange={(v) => setField("day", v)}>
-          <SelectTrigger id="day" dir="rtl">
-            <SelectValue placeholder="اختر اليوم" />
+          <SelectTrigger id="day">
+            <SelectValue placeholder={t("schedules.form.pickDay")} />
           </SelectTrigger>
-          <SelectContent dir="rtl">
+          <SelectContent>
             {days.map((d) => (
               <SelectItem key={d.value} value={d.value}>
                 {d.label}
@@ -54,22 +56,22 @@ function ScheduleForm({ schedule, others, onClose, onSubmit }) {
       </FormField>
 
       <div className="grid grid-cols-2 gap-3">
-        <FormField label="من" htmlFor="from" error={errors.from}>
+        <FormField label={t("schedules.form.from")} htmlFor="from" error={errors.from}>
           <Input
             id="from"
             type="time"
             dir="ltr"
-            className="text-right"
+            className="text-start"
             value={form.from}
             onChange={(e) => setField("from", e.target.value)}
           />
         </FormField>
-        <FormField label="إلى" htmlFor="to" error={errors.to}>
+        <FormField label={t("schedules.form.to")} htmlFor="to" error={errors.to}>
           <Input
             id="to"
             type="time"
             dir="ltr"
-            className="text-right"
+            className="text-start"
             value={form.to}
             onChange={(e) => setField("to", e.target.value)}
           />
@@ -77,9 +79,9 @@ function ScheduleForm({ schedule, others, onClose, onSubmit }) {
       </div>
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">حفظ</Button>
+        <Button type="submit">{t("schedules.form.save")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
-          إلغاء
+          {t("schedules.form.cancel")}
         </Button>
       </DialogFooter>
     </form>
@@ -93,11 +95,12 @@ export default function ScheduleFormModal({
   onClose,
   onSubmit,
 }) {
+  const { t } = useTranslation("admin");
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <DialogContent className="max-w-md">
-        <DialogHeader className="text-right sm:text-right">
-          <DialogTitle>{schedule ? "تعديل دوام" : "إضافة دوام"}</DialogTitle>
+        <DialogHeader className="text-start sm:text-start">
+          <DialogTitle>{schedule ? t("schedules.form.editTitle") : t("schedules.form.addTitle")}</DialogTitle>
         </DialogHeader>
         <ScheduleForm
           schedule={schedule}

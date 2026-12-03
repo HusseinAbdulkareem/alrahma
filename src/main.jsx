@@ -1,11 +1,13 @@
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import { Toaster } from "sonner";
+import DirectionBridge from "@/components/layout/DirectionBridge";
+import AppToaster from "@/components/layout/AppToaster";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "@/components/layout/theme-provider.jsx";
 import { ContextProvider } from "@/hooks/Context";
 import "@fontsource-variable/cairo";
 import "./styles/globals.css";
+import "./i18n";
 import App from "./app/App.jsx";
 
 const queryClient = new QueryClient();
@@ -15,8 +17,10 @@ createRoot(document.getElementById("root")).render(
     <ContextProvider>
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
-          <App />
-          <Toaster position="top-center" richColors dir="rtl" />
+          <DirectionBridge>
+            <App />
+          </DirectionBridge>
+          <AppToaster />
         </BrowserRouter>
       </QueryClientProvider>
     </ContextProvider>

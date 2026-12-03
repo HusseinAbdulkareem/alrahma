@@ -1,8 +1,10 @@
+import i18n from "@/i18n";
+
 // بيانات الإيراد (دمي داتا، تنحذف لما يجهز الباك إند) مشتركة بين رئيسية المدير وتقارير المحاسب
 export const REVENUE_PERIODS = [
-  { value: "7", label: "آخر 7 أيام", days: 7 },
-  { value: "30", label: "آخر 30 يوم", days: 30 },
-  { value: "months", label: "شهريًا" },
+  { value: "7", days: 7 },
+  { value: "30", days: 30 },
+  { value: "months" },
 ];
 
 const TODAY = new Date("2026-12-02T12:00:00");
@@ -25,19 +27,26 @@ const pastDays = Array.from({ length: 30 }, (_, i) => {
 
 // آخر 6 شهور (الأحدث = الشهر الحالي لحد اليوم)
 const pastMonths = [
-  { label: "تموز", expected: 29800000, collected: 28100000 },
-  { label: "آب", expected: 31200000, collected: 29900000 },
-  { label: "أيلول", expected: 30500000, collected: 29400000 },
-  { label: "تشرين الأول", expected: 32400000, collected: 31000000 },
-  { label: "تشرين الثاني", expected: 33100000, collected: 31700000 },
-  { label: "كانون الأول", expected: 2400000, collected: 2200000 },
+  { month: 6, expected: 29800000, collected: 28100000 },
+  { month: 7, expected: 31200000, collected: 29900000 },
+  { month: 8, expected: 30500000, collected: 29400000 },
+  { month: 9, expected: 32400000, collected: 31000000 },
+  { month: 10, expected: 33100000, collected: 31700000 },
+  { month: 11, expected: 2400000, collected: 2200000 },
 ];
 
 const sum = (rows, key) => rows.reduce((total, row) => total + row[key], 0);
 
 // today: إجمالي اليوم الحالي { expected, collected } ينحط مكان آخر يوم بالسلسلة
 export function buildRevenueSeries(periodValue, today) {
-  if (periodValue === "months") return pastMonths;
+  if (periodValue === "months") {
+    // اسم الشهر حسب اللغة الحالية (عراقي بالعربي: تموز، آب، ...)
+    const locale = i18n.language === "ar" ? "ar-IQ-u-nu-latn" : "en-US";
+    return pastMonths.map(({ month, ...rest }) => ({
+      ...rest,
+      label: new Date(2026, month, 1).toLocaleDateString(locale, { month: "long" }),
+    }));
+  }
   const period = REVENUE_PERIODS.find((p) => p.value === periodValue);
   return pastDays
     .filter((d) => d.offset < period.days)

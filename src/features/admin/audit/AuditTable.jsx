@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -14,24 +15,25 @@ import { actions } from "@/pages/admin/audit/schema";
 const findAction = (value) => actions.find((a) => a.value === value);
 
 export default function AuditTable({ rows }) {
+  const { t } = useTranslation("admin");
   return (
     <div className="rounded-lg border bg-card">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="text-right w-12">#</TableHead>
-            <TableHead className="text-right">الوقت</TableHead>
-            <TableHead className="text-right">المستخدم</TableHead>
-            <TableHead className="text-right">العملية</TableHead>
-            <TableHead className="text-right">التفاصيل</TableHead>
+            <TableHead className="text-start w-12">#</TableHead>
+            <TableHead className="text-start">{t("audit.table.time")}</TableHead>
+            <TableHead className="text-start">{t("audit.table.user")}</TableHead>
+            <TableHead className="text-start">{t("audit.table.action")}</TableHead>
+            <TableHead className="text-start">{t("audit.table.details")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {rows.length === 0 && (
             <EmptyState
               colSpan={5}
-              title="لا توجد عمليات"
-              description="غيّر الفلتر لعرض عمليات ثانية."
+              title={t("audit.table.emptyTitle")}
+              description={t("audit.table.emptyDesc")}
             />
           )}
           {rows.map((row, index) => {

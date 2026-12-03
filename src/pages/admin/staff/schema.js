@@ -1,28 +1,29 @@
+import i18n from "@/i18n";
 import { z } from "zod";
-import { toErrors } from "@/lib/validation";
+import { msg, toErrors } from "@/lib/validation";
 
 export const roles = [
-  { value: "reception", label: "الاستقبال", hint: "الحجز وقائمة الانتظار" },
-  { value: "doctor", label: "طبيب", hint: "الفحص والملف الطبي والوصفات" },
-  { value: "lab", label: "المختبر", hint: "طلبات التحاليل ونتائجها" },
-  { value: "pharmacy", label: "الصيدلية", hint: "صرف الوصفات" },
-  { value: "accountant", label: "المحاسبة", hint: "الدفعات والتقارير المالية" },
+  { value: "reception", get label() { return i18n.t("admin:staff.roles.reception"); }, get hint() { return i18n.t("admin:staff.roles.receptionHint"); } },
+  { value: "doctor", get label() { return i18n.t("admin:staff.roles.doctor"); }, get hint() { return i18n.t("admin:staff.roles.doctorHint"); } },
+  { value: "lab", get label() { return i18n.t("admin:staff.roles.lab"); }, get hint() { return i18n.t("admin:staff.roles.labHint"); } },
+  { value: "pharmacy", get label() { return i18n.t("admin:staff.roles.pharmacy"); }, get hint() { return i18n.t("admin:staff.roles.pharmacyHint"); } },
+  { value: "accountant", get label() { return i18n.t("admin:staff.roles.accountant"); }, get hint() { return i18n.t("admin:staff.roles.accountantHint"); } },
 ];
 
 const base = {
-  name: z.string().trim().min(3, "الاسم مطلوب (3 أحرف على الأقل)"),
+  name: z.string().trim().min(3, msg("admin:staff.validation.name")),
   phone: z
     .string()
     .trim()
-    .regex(/^07\d{9}$/, "رقم الموبايل غير صحيح، مثال: 07701234567"),
+    .regex(/^07\d{9}$/, msg("admin:validation.phone")),
   role: z.enum(
     roles.map((r) => r.value),
-    { error: "اختر الدور" },
+    { error: () => i18n.t("admin:staff.validation.role") },
   ),
   isActive: z.boolean(),
 };
 
-const passwordRule = z.string().min(8, "كلمة المرور 8 أحرف على الأقل");
+const passwordRule = z.string().min(8, msg("admin:staff.validation.password"));
 
 // إضافة: كلمة المرور مطلوبة | تعديل: اتركها فارغة إذا ما تريد تغييرها
 const createSchema = z.object({ ...base, password: passwordRule });

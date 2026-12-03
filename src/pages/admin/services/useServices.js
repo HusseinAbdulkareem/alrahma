@@ -1,3 +1,4 @@
+import i18n from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -32,10 +33,10 @@ export function useServices() {
       setServices((prev) =>
         prev.map((s) => (s.id === editTarget.id ? { ...s, ...data } : s)),
       );
-      toast.success("تم تعديل الخدمة");
+      toast.success(i18n.t("admin:services.toast.updated"));
     } else {
       setServices((prev) => [{ id: Date.now(), ...data }, ...prev]);
-      toast.success("تمت إضافة الخدمة");
+      toast.success(i18n.t("admin:services.toast.added"));
     }
     setFormOpen(false);
   };
@@ -46,7 +47,7 @@ export function useServices() {
   const deleteService = () => {
     setServices((prev) => prev.filter((s) => s.id !== deleteTarget.id));
     setDeleteTarget(null);
-    toast.success("تم حذف الخدمة");
+    toast.success(i18n.t("admin:services.toast.deleted"));
   };
 
   return {

@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { useAxios } from "@/lib/axios";
 import { Context } from "@/hooks/Context";
-import { loginSchema } from "./schema";
+import i18n from "@/i18n";
+import { getLoginSchema } from "./schema";
 
 export function useLogin() {
   const [username, setUsername] = useState("");
@@ -17,7 +18,7 @@ export function useLogin() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const parsed = loginSchema.safeParse({ username, password });
+    const parsed = getLoginSchema().safeParse({ username, password });
     if (!parsed.success) {
       toast(parsed.error.issues[0].message);
       return;
@@ -29,7 +30,7 @@ export function useLogin() {
       const response = await axios.post("auth/login", parsed.data);
 
       if (!response.data?.success) {
-        toast(response.data?.message || "حدث خطأ أثناء تسجيل الدخول");
+        toast(response.data?.message || i18n.t("auth:errors.loginFailed"));
         return;
       }
 
@@ -37,16 +38,16 @@ export function useLogin() {
       const user = response.data?.data?.user || response.data?.user;
 
       if (!token) {
-        toast("حدث خطأ في البيانات المستلمة");
+        toast(i18n.t("auth:errors.badData"));
         return;
       }
 
       setToken(token);
       setUserToken(user);
-      toast("تم تسجيل الدخول بنجاح", { duration: 700 });
+      toast(i18n.t("auth:success"), { duration: 700 });
       navigate("/");
     } catch (error) {
-      toast(error?.response?.data?.message || "حدث خطأ أثناء تسجيل الدخول");
+      toast(error?.response?.data?.message || i18n.t("auth:errors.loginFailed"));
     } finally {
       setIsLoading(false);
     }

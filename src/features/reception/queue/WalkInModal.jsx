@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,6 +23,7 @@ import { validateWalkIn } from "@/pages/reception/queue/schema";
 const emptyForm = { patientId: "", doctorId: "" };
 
 function WalkInForm({ patients, doctors, onClose, onSubmit }) {
+  const { t } = useTranslation("reception");
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
 
@@ -39,15 +41,15 @@ function WalkInForm({ patients, doctors, onClose, onSubmit }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <FormField label="المريض" htmlFor="patientId" error={errors.patientId}>
+      <FormField label={t("queue.walkInForm.patient")} htmlFor="patientId" error={errors.patientId}>
         <Select
           value={form.patientId}
           onValueChange={(v) => setField("patientId", v)}
         >
-          <SelectTrigger id="patientId" dir="rtl">
-            <SelectValue placeholder="اختر المريض" />
+          <SelectTrigger id="patientId">
+            <SelectValue placeholder={t("queue.walkInForm.pickPatient")} />
           </SelectTrigger>
-          <SelectContent dir="rtl">
+          <SelectContent>
             {patients.map((p) => (
               <SelectItem key={p.id} value={String(p.id)}>
                 {p.name} — {p.phone}
@@ -57,15 +59,15 @@ function WalkInForm({ patients, doctors, onClose, onSubmit }) {
         </Select>
       </FormField>
 
-      <FormField label="الطبيب" htmlFor="doctorId" error={errors.doctorId}>
+      <FormField label={t("queue.walkInForm.doctor")} htmlFor="doctorId" error={errors.doctorId}>
         <Select
           value={form.doctorId}
           onValueChange={(v) => setField("doctorId", v)}
         >
-          <SelectTrigger id="doctorId" dir="rtl">
-            <SelectValue placeholder="اختر الطبيب" />
+          <SelectTrigger id="doctorId">
+            <SelectValue placeholder={t("queue.walkInForm.pickDoctor")} />
           </SelectTrigger>
-          <SelectContent dir="rtl">
+          <SelectContent>
             {doctors.map((d) => (
               <SelectItem key={d.id} value={String(d.id)}>
                 {d.name}
@@ -76,9 +78,9 @@ function WalkInForm({ patients, doctors, onClose, onSubmit }) {
       </FormField>
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">إضافة للطابور</Button>
+        <Button type="submit">{t("queue.walkInForm.add")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
-          إلغاء
+          {t("queue.walkInForm.cancel")}
         </Button>
       </DialogFooter>
     </form>
@@ -92,14 +94,14 @@ export default function WalkInModal({
   onClose,
   onSubmit,
 }) {
+  const { t } = useTranslation("reception");
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <DialogContent className="max-w-md">
-        <DialogHeader className="text-right sm:text-right">
-          <DialogTitle>مراجع بدون موعد</DialogTitle>
+        <DialogHeader className="text-start sm:text-start">
+          <DialogTitle>{t("queue.walkInForm.title")}</DialogTitle>
           <DialogDescription>
-            يدخل الطابور بعد أصحاب المواعيد. المريض الجديد سجّله أول من صفحة
-            المرضى.
+            {t("queue.walkInForm.description")}
           </DialogDescription>
         </DialogHeader>
         <WalkInForm

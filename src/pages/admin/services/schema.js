@@ -1,36 +1,37 @@
+import i18n from "@/i18n";
 import { z } from "zod";
-import { toErrors } from "@/lib/validation";
+import { msg, toErrors } from "@/lib/validation";
 
 export const categories = [
-  { value: "analysis", label: "تحليل" },
-  { value: "xray", label: "أشعة" },
-  { value: "procedure", label: "إجراء" },
+  { value: "analysis", get label() { return i18n.t("admin:services.categories.analysis"); } },
+  { value: "xray", get label() { return i18n.t("admin:services.categories.xray"); } },
+  { value: "procedure", get label() { return i18n.t("admin:services.categories.procedure"); } },
 ];
 
 export const currencies = [
-  { value: "IQD", label: "دينار عراقي" },
-  { value: "USD", label: "دولار" },
+  { value: "IQD", get label() { return i18n.t("admin:services.currencies.IQD"); } },
+  { value: "USD", get label() { return i18n.t("admin:services.currencies.USD"); } },
 ];
 
 export const serviceSchema = z.object({
-  name: z.string().trim().min(2, "اسم الخدمة مطلوب"),
+  name: z.string().trim().min(2, msg("admin:services.validation.name")),
   category: z.enum(
     categories.map((c) => c.value),
-    { error: "اختر التصنيف" },
+    { error: () => i18n.t("admin:services.validation.category") },
   ),
   price: z
     .string()
     .trim()
-    .min(1, "السعر مطلوب")
+    .min(1, msg("admin:services.validation.priceRequired"))
     .transform(Number)
     .pipe(
       z
-        .number({ error: "السعر يجب أن يكون رقمًا" })
-        .positive("السعر يجب أن يكون أكبر من صفر"),
+        .number({ error: () => i18n.t("admin:services.validation.priceNumber") })
+        .positive(msg("admin:services.validation.pricePositive")),
     ),
   currency: z.enum(
     currencies.map((c) => c.value),
-    { error: "اختر العملة" },
+    { error: () => i18n.t("admin:services.validation.currency") },
   ),
   isActive: z.boolean(),
 });

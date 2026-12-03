@@ -1,0 +1,92 @@
+{
+  "requests": {
+    "status": {
+      "pending": "Awaiting result",
+      "draft": "Awaiting confirmation",
+      "confirmed": "Confirmed"
+    },
+    "validation": {
+      "value": "Enter the value",
+      "negative": "The value cannot be negative",
+      "file": "Choose a PDF or an image",
+      "reason": "Enter the reason for the edit",
+      "patient": "Choose the patient",
+      "test": "Choose the test",
+      "doctor": "Choose a doctor or an external request"
+    },
+    "title": "Lab requests",
+    "subtitle": "Receive requests, enter results and confirm them",
+    "new": "New request",
+    "search": "Search by patient name",
+    "searchLabel": "Search by patient name",
+    "statusLabel": "Status",
+    "allStatuses": "All statuses",
+    "stats": {
+      "pending": "Awaiting result",
+      "draft": "Awaiting confirmation",
+      "confirmed": "Confirmed"
+    },
+    "confirm": {
+      "title": "Confirm result",
+      "action": "Confirm",
+      "description": "After confirmation, the {{test}} result becomes visible to the doctor and to the patient {{patient}}. Continue?"
+    },
+    "toast": {
+      "updated": "Result updated",
+      "saved": "Result saved, awaiting confirmation",
+      "added": "Request added",
+      "confirmed": "Result confirmed and the doctor and patient notified"
+    },
+    "external": "External (outside the complex)",
+    "newForm": {
+      "patient": "Patient",
+      "pickPatient": "Choose the patient",
+      "test": "Test",
+      "pickTest": "Choose the test",
+      "doctor": "Requesting doctor",
+      "add": "Add request",
+      "cancel": "Cancel",
+      "title": "New test request",
+      "description": "For a patient who comes with a request from outside the complex. A new patient is registered by reception first, and the test price is paid at the accountant."
+    },
+    "table": {
+      "enter": "Enter result",
+      "confirm": "Confirm result",
+      "edit": "Edit",
+      "patient": "Patient",
+      "test": "Test",
+      "doctor": "Requesting doctor",
+      "requestedAt": "Requested at",
+      "result": "Result",
+      "status": "Status",
+      "actions": "Actions",
+      "emptyTitle": "No requests",
+      "emptyDesc": "Change the search or filter to see other requests.",
+      "abnormal": "Out of range",
+      "edited": "Edited",
+      "age": "{{age}} years",
+      "normal": "Normal {{min}} - {{max}} {{unit}}"
+    },
+    "gender": {
+      "male": "Male",
+      "female": "Female"
+    },
+    "resultForm": {
+      "file": "Result file (PDF or image)",
+      "reason": "Reason for edit",
+      "reasonExample": "e.g. device reading error",
+      "history": "Previous edits",
+      "saveEdit": "Save edit",
+      "save": "Save result",
+      "cancel": "Cancel",
+      "editTitle": "Edit result",
+      "enterTitle": "Enter result",
+      "fileTooBig": "The file is larger than {{mb}}MB",
+      "value": "Value ({{unit}})",
+      "chosenFile": "Selected file: {{name}}",
+      "was": "Was",
+      "editNote": ". The edit is logged with the old value and your name.",
+      "enterNote": ". The patient and doctor only see it after confirmation."
+    }
+  }
+}

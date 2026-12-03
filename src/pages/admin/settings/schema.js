@@ -1,27 +1,30 @@
 import { z } from "zod";
-import { toErrors } from "@/lib/validation";
+import i18n from "@/i18n";
+import { msg, toErrors } from "@/lib/validation";
 
-const whole = (label, min, max) =>
-  z
+const whole = (labelKey, min, max) => {
+  const params = () => ({ label: i18n.t(`admin:settings.fields.${labelKey}`), min, max });
+  return z
     .string()
     .trim()
-    .min(1, `${label} مطلوب`)
+    .min(1, msg("admin:validation.required", params))
     .transform(Number)
     .pipe(
       z
-        .number({ error: `${label} يجب أن يكون رقمًا` })
-        .int(`${label} يجب أن يكون رقمًا صحيحًا`)
-        .min(min, `${label} لا يقل عن ${min}`)
-        .max(max, `${label} لا يزيد عن ${max}`),
+        .number({ error: () => i18n.t("admin:validation.number", params()) })
+        .int(msg("admin:settings.validation.integer", params))
+        .min(min, msg("admin:validation.min", params))
+        .max(max, msg("admin:settings.validation.max", params)),
     );
+};
 
 export const policiesSchema = z.object({
-  bookingAheadDays: whole("مدة الحجز المسبق", 1, 90),
-  cancelWindowHours: whole("مهلة الإلغاء", 0, 72),
-  noShowLimit: whole("عدد الغيابات", 1, 10),
-  noShowBlockDays: whole("مدة التقييد", 1, 365),
-  depositAmount: whole("مبلغ المقدم", 0, 1000000),
-  prescriptionValidityDays: whole("صلاحية الوصفة", 1, 365),
+  bookingAheadDays: whole("bookingAheadDays", 1, 90),
+  cancelWindowHours: whole("cancelWindowHours", 0, 72),
+  noShowLimit: whole("noShowLimit", 1, 10),
+  noShowBlockDays: whole("noShowBlockDays", 1, 365),
+  depositAmount: whole("depositAmount", 0, 1000000),
+  prescriptionValidityDays: whole("prescriptionValidityDays", 1, 365),
 });
 
 export function validatePolicies(form) {

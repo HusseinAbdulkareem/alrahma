@@ -1,3 +1,5 @@
+import i18n from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,22 +18,23 @@ import { validatePayment } from "@/pages/accountant/payments/schema";
 
 const modes = {
   receive: {
-    title: "استلام دفعة",
-    submit: "تسجيل الدفعة",
+    get title() { return i18n.t("accountant:payments.modal.receiveTitle"); },
+    get submit() { return i18n.t("accountant:payments.modal.receiveSubmit"); },
     max: (invoice) => invoice.remaining,
-    hint: (invoice) => `المتبقي على الفاتورة ${formatIQD(invoice.remaining)}`,
+    hint: (invoice) => i18n.t("accountant:payments.modal.receiveHint", { amount: formatIQD(invoice.remaining) }),
     requireNote: false,
   },
   refund: {
-    title: "استرجاع مبلغ",
-    submit: "تسجيل الاسترجاع",
+    get title() { return i18n.t("accountant:payments.modal.refundTitle"); },
+    get submit() { return i18n.t("accountant:payments.modal.refundSubmit"); },
     max: (invoice) => invoice.paid,
-    hint: (invoice) => `المدفوع للمريض لحد الآن ${formatIQD(invoice.paid)}`,
+    hint: (invoice) => i18n.t("accountant:payments.modal.refundHint", { amount: formatIQD(invoice.paid) }),
     requireNote: true,
   },
 };
 
 function PaymentForm({ target, onClose, onSubmit }) {
+  const { t } = useTranslation("accountant");
   const config = modes[target.mode];
   const max = config.max(target.invoice);
   const [form, setForm] = useState({ amount: String(max), note: "" });
@@ -54,7 +57,7 @@ function PaymentForm({ target, onClose, onSubmit }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <FormField label="المبلغ (د.ع)" htmlFor="amount" error={errors.amount}>
+      <FormField label={t("payments.modal.amount")} htmlFor="amount" error={errors.amount}>
         <NumberInput
           id="amount"
           value={form.amount}
@@ -63,10 +66,10 @@ function PaymentForm({ target, onClose, onSubmit }) {
       </FormField>
 
       {config.requireNote && (
-        <FormField label="سبب الاسترجاع" htmlFor="note" error={errors.note}>
+        <FormField label={t("payments.modal.reason")} htmlFor="note" error={errors.note}>
           <Input
             id="note"
-            placeholder="مثال: إلغاء الموعد"
+            placeholder={t("payments.modal.reasonExample")}
             value={form.note}
             onChange={(e) => setField("note", e.target.value)}
           />
@@ -76,7 +79,7 @@ function PaymentForm({ target, onClose, onSubmit }) {
       <DialogFooter className="gap-2 sm:space-x-0">
         <Button type="submit">{config.submit}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
-          إلغاء
+          {t("payments.modal.cancel")}
         </Button>
       </DialogFooter>
     </form>
@@ -89,7 +92,7 @@ export default function PaymentModal({ target, onClose, onSubmit }) {
   return (
     <Dialog open={!!target} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <DialogContent className="max-w-md">
-        <DialogHeader className="text-right sm:text-right">
+        <DialogHeader className="text-start sm:text-start">
           <DialogTitle>{config.title}</DialogTitle>
           <DialogDescription>
             {target ? `${target.invoice.patient} · ${config.hint(target.invoice)}` : ""}

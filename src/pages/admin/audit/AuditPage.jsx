@@ -1,3 +1,5 @@
+import i18n from "@/i18n";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -14,11 +16,12 @@ import { actions } from "./schema";
 import { useAudit } from "./useAudit";
 
 const tabs = [
-  { value: "operations", label: "العمليات" },
-  { value: "files", label: "فتح ملفات المرضى" },
+  { value: "operations", get label() { return i18n.t("admin:audit.tabs.operations"); } },
+  { value: "files", get label() { return i18n.t("admin:audit.tabs.files"); } },
 ];
 
 export default function AuditPage() {
+  const { t } = useTranslation("admin");
   const {
     tab,
     setTab,
@@ -39,17 +42,17 @@ export default function AuditPage() {
   return (
     <div className="space-y-4">
       <PageHeader
-        title="سجل العمليات"
-        subtitle={`عدد السجلات: ${isOperations ? rows.length : fileRows.length}`}
+        title={t("audit.title")}
+        subtitle={t("audit.count", { count: isOperations ? rows.length : fileRows.length })}
         action={
           isOperations ? (
             <div className="flex gap-2">
               <Select value={userFilter} onValueChange={setUserFilter}>
-                <SelectTrigger className="w-44" dir="rtl" aria-label="المستخدم">
+                <SelectTrigger className="w-44" aria-label={t("audit.filters.user")}>
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent dir="rtl">
-                  <SelectItem value={ALL}>كل المستخدمين</SelectItem>
+                <SelectContent>
+                  <SelectItem value={ALL}>{t("audit.filters.allUsers")}</SelectItem>
                   {users.map((user) => (
                     <SelectItem key={user} value={user}>
                       {user}
@@ -58,11 +61,11 @@ export default function AuditPage() {
                 </SelectContent>
               </Select>
               <Select value={actionFilter} onValueChange={setActionFilter}>
-                <SelectTrigger className="w-44" dir="rtl" aria-label="العملية">
+                <SelectTrigger className="w-44" aria-label={t("audit.filters.action")}>
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent dir="rtl">
-                  <SelectItem value={ALL}>كل العمليات</SelectItem>
+                <SelectContent>
+                  <SelectItem value={ALL}>{t("audit.filters.allActions")}</SelectItem>
                   {actions.map((a) => (
                     <SelectItem key={a.value} value={a.value}>
                       {a.label}
@@ -74,8 +77,8 @@ export default function AuditPage() {
           ) : (
             <Input
               className="w-56"
-              placeholder="ابحث باسم المريض"
-              aria-label="بحث باسم المريض"
+              placeholder={t("audit.filters.search")}
+              aria-label={t("audit.filters.searchLabel")}
               value={patientSearch}
               onChange={(e) => setPatientSearch(e.target.value)}
             />

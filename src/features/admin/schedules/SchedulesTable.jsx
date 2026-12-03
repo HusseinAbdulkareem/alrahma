@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,23 +16,24 @@ import { days } from "@/pages/admin/schedules/schema";
 const dayLabel = (value) => days.find((d) => d.value === value)?.label;
 
 export default function SchedulesTable({ schedules, onEdit, onDelete }) {
+  const { t } = useTranslation("admin");
   return (
     <div className="rounded-lg border bg-card">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="text-right w-12">#</TableHead>
-            <TableHead className="text-right">اليوم</TableHead>
-            <TableHead className="text-right">الوقت</TableHead>
-            <TableHead className="text-right w-24">إجراءات</TableHead>
+            <TableHead className="text-start w-12">#</TableHead>
+            <TableHead className="text-start">{t("schedules.table.day")}</TableHead>
+            <TableHead className="text-start">{t("schedules.table.time")}</TableHead>
+            <TableHead className="text-start w-24">{t("schedules.table.actions")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {schedules.length === 0 && (
             <EmptyState
               colSpan={4}
-              title="لا يوجد دوام"
-              description="أضف أيام ومواعيد دوام هذا الطبيب."
+              title={t("schedules.table.emptyTitle")}
+              description={t("schedules.table.emptyDesc")}
             />
           )}
           {schedules.map((schedule, index) => (
@@ -48,7 +50,7 @@ export default function SchedulesTable({ schedules, onEdit, onDelete }) {
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label="تعديل"
+                    aria-label={t("schedules.table.edit")}
                     onClick={() => onEdit(schedule)}
                   >
                     <Pencil className="h-4 w-4" />
@@ -56,7 +58,7 @@ export default function SchedulesTable({ schedules, onEdit, onDelete }) {
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label="حذف"
+                    aria-label={t("schedules.table.delete")}
                     className="text-destructive hover:text-destructive"
                     onClick={() => onDelete(schedule)}
                   >

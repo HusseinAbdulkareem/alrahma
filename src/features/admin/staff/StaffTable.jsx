@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Pencil, Power, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,24 +16,25 @@ import { roles } from "@/pages/admin/staff/schema";
 const findRole = (value) => roles.find((r) => r.value === value);
 
 export default function StaffTable({ staff, onEdit, onToggleActive, onDelete }) {
+  const { t } = useTranslation("admin");
   return (
     <div className="rounded-lg border bg-card">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="text-right w-12">#</TableHead>
-            <TableHead className="text-right">الموظف</TableHead>
-            <TableHead className="text-right">الدور</TableHead>
-            <TableHead className="text-right">الحالة</TableHead>
-            <TableHead className="text-right w-32">إجراءات</TableHead>
+            <TableHead className="text-start w-12">#</TableHead>
+            <TableHead className="text-start">{t("staff.table.member")}</TableHead>
+            <TableHead className="text-start">{t("staff.table.role")}</TableHead>
+            <TableHead className="text-start">{t("staff.table.status")}</TableHead>
+            <TableHead className="text-start w-32">{t("staff.table.actions")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {staff.length === 0 && (
             <EmptyState
               colSpan={5}
-              title="لا يوجد موظفون"
-              description="أضف أول حساب موظف."
+              title={t("staff.table.emptyTitle")}
+              description={t("staff.table.emptyDesc")}
             />
           )}
           {staff.map((member, index) => (
@@ -52,10 +54,10 @@ export default function StaffTable({ staff, onEdit, onToggleActive, onDelete }) 
               </TableCell>
               <TableCell>
                 {member.isActive ? (
-                  <Badge className="bg-success/15 text-success">فعّال</Badge>
+                  <Badge className="bg-success/15 text-success">{t("staff.status.active")}</Badge>
                 ) : (
                   <Badge className="bg-muted text-muted-foreground">
-                    معطّل
+                    {t("staff.status.disabled")}
                   </Badge>
                 )}
               </TableCell>
@@ -64,7 +66,7 @@ export default function StaffTable({ staff, onEdit, onToggleActive, onDelete }) 
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label={member.isActive ? "تعطيل" : "تفعيل"}
+                    aria-label={member.isActive ? t("staff.table.disable") : t("staff.table.enable")}
                     onClick={() => onToggleActive(member)}
                   >
                     <Power className="h-4 w-4" />
@@ -72,7 +74,7 @@ export default function StaffTable({ staff, onEdit, onToggleActive, onDelete }) 
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label="تعديل"
+                    aria-label={t("staff.table.edit")}
                     onClick={() => onEdit(member)}
                   >
                     <Pencil className="h-4 w-4" />
@@ -80,7 +82,7 @@ export default function StaffTable({ staff, onEdit, onToggleActive, onDelete }) 
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label="حذف"
+                    aria-label={t("staff.table.delete")}
                     className="text-destructive hover:text-destructive"
                     onClick={() => onDelete(member)}
                   >

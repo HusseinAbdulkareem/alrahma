@@ -17,6 +17,7 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Context } from "@/hooks/Context";
 
 // المدير
@@ -63,93 +64,94 @@ const PrescriptionsPage = lazy(
 
 const useHandleRoutes = () => {
   const { userType } = useContext(Context);
+  const { t } = useTranslation();
 
   if (userType === "admin") {
     return [
-      { path: "/", component: HomePage, icon: Home, name: "الرئيسية" },
+      { path: "/", component: HomePage, icon: Home, name: t("nav.home") },
       {
         path: "/doctors",
         component: DoctorsPage,
         icon: Stethoscope,
-        name: "الأطباء",
+        name: t("nav.doctors"),
       },
       {
         path: "/schedules",
         component: SchedulesPage,
         icon: CalendarClock,
-        name: "جداول الدوام",
+        name: t("nav.schedules"),
       },
       {
         path: "/services",
         component: ServicesPage,
         icon: Tags,
-        name: "الخدمات والأسعار",
+        name: t("nav.services"),
       },
       {
         path: "/settlements",
         component: SettlementsPage,
         icon: HandCoins,
-        name: "مستحقات الأطباء",
+        name: t("nav.settlements"),
       },
       {
         path: "/staff",
         component: StaffPage,
         icon: UserCog,
-        name: "الموظفون والصلاحيات",
+        name: t("nav.staff"),
       },
       {
         path: "/audit",
         component: AuditPage,
         icon: ScrollText,
-        name: "سجل العمليات",
+        name: t("nav.audit"),
       },
       {
         path: "/settings",
         component: SettingsPage,
         icon: Settings,
-        name: "السياسات والإعدادات",
+        name: t("nav.settings"),
       },
     ];
   }
 
   if (userType === "reception") {
     return [
-      { path: "/", component: QueuePage, icon: ListOrdered, name: "الطابور" },
+      { path: "/", component: QueuePage, icon: ListOrdered, name: t("nav.queue") },
       {
         path: "/booking",
         component: BookingPage,
         icon: CalendarPlus,
-        name: "حجز موعد",
+        name: t("nav.booking"),
       },
       {
         path: "/appointments",
         component: AppointmentsPage,
         icon: CalendarDays,
-        name: "المواعيد",
+        name: t("nav.appointments"),
       },
       {
         path: "/patients",
         component: PatientsPage,
         icon: Users,
-        name: "المرضى",
+        name: t("nav.patients"),
       },
     ];
   }
 
   if (userType === "accountant") {
     return [
-      { path: "/", component: PaymentsPage, icon: Wallet, name: "المدفوعات" },
+      { path: "/", component: PaymentsPage, icon: Wallet, name: t("nav.payments") },
       {
         path: "/settlements",
         component: SettlementsPage,
         icon: HandCoins,
-        name: "مستحقات الأطباء",
+        name: t("nav.settlements"),
       },
       {
         path: "/reports",
         component: ReportsPage,
         icon: BarChart3,
-        name: "التقارير",
+        name: t("nav.reports"),
       },
     ];
   }
@@ -160,14 +162,14 @@ const useHandleRoutes = () => {
         path: "/",
         component: LabRequestsPage,
         icon: FlaskConical,
-        name: "طلبات التحاليل",
+        name: t("nav.labRequests"),
       },
     ];
   }
 
   if (userType === "pharmacy") {
     return [
-      { path: "/", component: PrescriptionsPage, icon: Pill, name: "الوصفات" },
+      { path: "/", component: PrescriptionsPage, icon: Pill, name: t("nav.prescriptions") },
     ];
   }
 

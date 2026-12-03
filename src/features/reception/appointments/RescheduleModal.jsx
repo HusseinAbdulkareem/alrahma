@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,6 +17,7 @@ import { TODAY } from "@/pages/reception/booking/schema";
 import { validateReschedule } from "@/pages/reception/appointments/schema";
 
 function RescheduleForm({ appointment, getSlots, onClose, onSubmit }) {
+  const { t } = useTranslation("reception");
   const [form, setForm] = useState({ date: appointment.date, time: "" });
   const [errors, setErrors] = useState({});
 
@@ -43,12 +45,12 @@ function RescheduleForm({ appointment, getSlots, onClose, onSubmit }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <FormField label="التاريخ الجديد" htmlFor="date" error={errors.date}>
+      <FormField label={t("appointments.reschedule.newDate")} htmlFor="date" error={errors.date}>
         <Input
           id="date"
           type="date"
           dir="ltr"
-          className="text-right"
+          className="text-start"
           min={TODAY}
           value={form.date}
           onChange={(e) => setField("date", e.target.value)}
@@ -56,7 +58,7 @@ function RescheduleForm({ appointment, getSlots, onClose, onSubmit }) {
       </FormField>
 
       <div className="space-y-2">
-        <Label>المواعيد الفاضية</Label>
+        <Label>{t("booking.available")}</Label>
         <SlotPicker
           slots={slots}
           hasShift={hasShift}
@@ -68,9 +70,9 @@ function RescheduleForm({ appointment, getSlots, onClose, onSubmit }) {
       </div>
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">حفظ الموعد الجديد</Button>
+        <Button type="submit">{t("appointments.reschedule.save")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
-          إلغاء
+          {t("appointments.reschedule.cancel")}
         </Button>
       </DialogFooter>
     </form>
@@ -83,13 +85,14 @@ export default function RescheduleModal({
   onClose,
   onSubmit,
 }) {
+  const { t } = useTranslation("reception");
   return (
     <Dialog open={!!appointment} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <DialogContent className="max-w-xl">
-        <DialogHeader className="text-right sm:text-right">
-          <DialogTitle>تغيير موعد {appointment?.patient}</DialogTitle>
+        <DialogHeader className="text-start sm:text-start">
+          <DialogTitle>{t("appointments.reschedule.title", { patient: appointment?.patient })}</DialogTitle>
           <DialogDescription>
-            مع {appointment?.doctor.name}. المريض يوصله إشعار بالموعد الجديد.
+            {t("appointments.reschedule.description", { doctor: appointment?.doctor.name })}
           </DialogDescription>
         </DialogHeader>
         {appointment && (

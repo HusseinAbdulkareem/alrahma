@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { CheckCircle2, ClipboardEdit, Pencil } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,11 +19,12 @@ import {
 } from "@/pages/lab/requests/useLabRequests";
 
 function Actions({ row, onEnter, onConfirm }) {
+  const { t } = useTranslation("lab");
   if (row.status === "pending") {
     return (
       <Button size="sm" onClick={() => onEnter(row)}>
-        <ClipboardEdit className="h-4 w-4 ml-1" />
-        إدخال النتيجة
+        <ClipboardEdit className="h-4 w-4 me-1" />
+        {t("requests.table.enter")}
       </Button>
     );
   }
@@ -30,40 +32,41 @@ function Actions({ row, onEnter, onConfirm }) {
     <div className="flex gap-1">
       {row.status === "draft" && (
         <Button size="sm" onClick={() => onConfirm(row)}>
-          <CheckCircle2 className="h-4 w-4 ml-1" />
-          تأكيد النتيجة
+          <CheckCircle2 className="h-4 w-4 me-1" />
+          {t("requests.table.confirm")}
         </Button>
       )}
       <Button size="sm" variant="outline" onClick={() => onEnter(row)}>
-        <Pencil className="h-4 w-4 ml-1" />
-        تعديل
+        <Pencil className="h-4 w-4 me-1" />
+        {t("requests.table.edit")}
       </Button>
     </div>
   );
 }
 
 export default function RequestsTable({ rows, onEnter, onConfirm }) {
+  const { t } = useTranslation("lab");
   return (
     <div className="rounded-lg border bg-card">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="text-right w-12">#</TableHead>
-            <TableHead className="text-right">المريض</TableHead>
-            <TableHead className="text-right">التحليل</TableHead>
-            <TableHead className="text-right">الطبيب الطالب</TableHead>
-            <TableHead className="text-right">وقت الطلب</TableHead>
-            <TableHead className="text-right">النتيجة</TableHead>
-            <TableHead className="text-right">الحالة</TableHead>
-            <TableHead className="text-right">إجراءات</TableHead>
+            <TableHead className="text-start w-12">#</TableHead>
+            <TableHead className="text-start">{t("requests.table.patient")}</TableHead>
+            <TableHead className="text-start">{t("requests.table.test")}</TableHead>
+            <TableHead className="text-start">{t("requests.table.doctor")}</TableHead>
+            <TableHead className="text-start">{t("requests.table.requestedAt")}</TableHead>
+            <TableHead className="text-start">{t("requests.table.result")}</TableHead>
+            <TableHead className="text-start">{t("requests.table.status")}</TableHead>
+            <TableHead className="text-start">{t("requests.table.actions")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {rows.length === 0 && (
             <EmptyState
               colSpan={8}
-              title="لا توجد طلبات"
-              description="غيّر البحث أو الفلتر لعرض طلبات ثانية."
+              title={t("requests.table.emptyTitle")}
+              description={t("requests.table.emptyDesc")}
             />
           )}
           {rows.map((row, index) => {
@@ -74,14 +77,14 @@ export default function RequestsTable({ rows, onEnter, onConfirm }) {
                 <TableCell>
                   <div className="whitespace-nowrap font-semibold">{row.patient}</div>
                   <div className="text-xs text-muted-foreground">
-                    {row.gender} · {row.age} سنة
+                    {t(`requests.gender.${row.gender}`)} · {t("requests.table.age", { age: row.age })}
                   </div>
                 </TableCell>
                 <TableCell>
                   <div className="text-sm">{row.test.name}</div>
                   {row.test.kind === "number" && (
                     <div className="text-xs text-muted-foreground">
-                      الطبيعي {row.test.min} - {row.test.max} {row.test.unit}
+                      {t("requests.table.normal", { min: row.test.min, max: row.test.max, unit: row.test.unit })}
                     </div>
                   )}
                 </TableCell>
@@ -97,11 +100,11 @@ export default function RequestsTable({ rows, onEnter, onConfirm }) {
                       </span>
                       {isAbnormal(row) && (
                         <Badge className="bg-destructive/10 text-destructive">
-                          خارج المعدل
+                          {t("requests.table.abnormal")}
                         </Badge>
                       )}
                       {row.history.length > 0 && (
-                        <Badge className="bg-muted text-muted-foreground">معدّلة</Badge>
+                        <Badge className="bg-muted text-muted-foreground">{t("requests.table.edited")}</Badge>
                       )}
                     </div>
                   ) : (

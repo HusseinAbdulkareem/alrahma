@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -24,6 +25,7 @@ import {
 const emptyForm = { patientId: "", testKey: "", doctorId: EXTERNAL_DOCTOR };
 
 function NewRequestForm({ patients, doctors, tests, onClose, onSubmit }) {
+  const { t } = useTranslation("lab");
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
 
@@ -41,12 +43,12 @@ function NewRequestForm({ patients, doctors, tests, onClose, onSubmit }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <FormField label="المريض" htmlFor="patientId" error={errors.patientId}>
+      <FormField label={t("requests.newForm.patient")} htmlFor="patientId" error={errors.patientId}>
         <Select value={form.patientId} onValueChange={(v) => setField("patientId", v)}>
-          <SelectTrigger id="patientId" dir="rtl">
-            <SelectValue placeholder="اختر المريض" />
+          <SelectTrigger id="patientId">
+            <SelectValue placeholder={t("requests.newForm.pickPatient")} />
           </SelectTrigger>
-          <SelectContent dir="rtl">
+          <SelectContent>
             {patients.map((p) => (
               <SelectItem key={p.id} value={String(p.id)}>
                 {p.name}
@@ -56,12 +58,12 @@ function NewRequestForm({ patients, doctors, tests, onClose, onSubmit }) {
         </Select>
       </FormField>
 
-      <FormField label="التحليل" htmlFor="testKey" error={errors.testKey}>
+      <FormField label={t("requests.newForm.test")} htmlFor="testKey" error={errors.testKey}>
         <Select value={form.testKey} onValueChange={(v) => setField("testKey", v)}>
-          <SelectTrigger id="testKey" dir="rtl">
-            <SelectValue placeholder="اختر التحليل" />
+          <SelectTrigger id="testKey">
+            <SelectValue placeholder={t("requests.newForm.pickTest")} />
           </SelectTrigger>
-          <SelectContent dir="rtl">
+          <SelectContent>
             {tests.map((t) => (
               <SelectItem key={t.key} value={t.key}>
                 {t.name}
@@ -71,13 +73,13 @@ function NewRequestForm({ patients, doctors, tests, onClose, onSubmit }) {
         </Select>
       </FormField>
 
-      <FormField label="الطبيب الطالب" htmlFor="doctorId" error={errors.doctorId}>
+      <FormField label={t("requests.newForm.doctor")} htmlFor="doctorId" error={errors.doctorId}>
         <Select value={form.doctorId} onValueChange={(v) => setField("doctorId", v)}>
-          <SelectTrigger id="doctorId" dir="rtl">
+          <SelectTrigger id="doctorId">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent dir="rtl">
-            <SelectItem value={EXTERNAL_DOCTOR}>من خارج المجمع</SelectItem>
+          <SelectContent>
+            <SelectItem value={EXTERNAL_DOCTOR}>{t("requests.external")}</SelectItem>
             {doctors.map((d) => (
               <SelectItem key={d.id} value={String(d.id)}>
                 {d.name}
@@ -88,9 +90,9 @@ function NewRequestForm({ patients, doctors, tests, onClose, onSubmit }) {
       </FormField>
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">إضافة الطلب</Button>
+        <Button type="submit">{t("requests.newForm.add")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
-          إلغاء
+          {t("requests.newForm.cancel")}
         </Button>
       </DialogFooter>
     </form>
@@ -105,14 +107,14 @@ export default function NewRequestModal({
   onClose,
   onSubmit,
 }) {
+  const { t } = useTranslation("lab");
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <DialogContent className="max-w-md">
-        <DialogHeader className="text-right sm:text-right">
-          <DialogTitle>طلب تحليل جديد</DialogTitle>
+        <DialogHeader className="text-start sm:text-start">
+          <DialogTitle>{t("requests.newForm.title")}</DialogTitle>
           <DialogDescription>
-            للمريض اللي جاي بطلب من خارج المجمع. المريض الجديد يسجّله الاستقبال
-            أول، وسعر التحليل يدفعه عند المحاسب.
+            {t("requests.newForm.description")}
           </DialogDescription>
         </DialogHeader>
         {open && (

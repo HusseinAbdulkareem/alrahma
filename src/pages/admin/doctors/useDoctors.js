@@ -1,3 +1,4 @@
+import i18n from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -60,10 +61,10 @@ export function useDoctors() {
       setDoctors((prev) =>
         prev.map((d) => (d.id === editTarget.id ? { ...d, ...data } : d)),
       );
-      toast.success("تم تعديل بيانات الطبيب");
+      toast.success(i18n.t("admin:doctors.toast.updated"));
     } else {
       setDoctors((prev) => [{ id: Date.now(), ...data }, ...prev]);
-      toast.success("تمت إضافة الطبيب");
+      toast.success(i18n.t("admin:doctors.toast.added"));
     }
     setFormOpen(false);
   };
@@ -74,7 +75,7 @@ export function useDoctors() {
   const deleteDoctor = () => {
     setDoctors((prev) => prev.filter((d) => d.id !== deleteTarget.id));
     setDeleteTarget(null);
-    toast.success("تم حذف الطبيب");
+    toast.success(i18n.t("admin:doctors.toast.deleted"));
   };
 
   return {

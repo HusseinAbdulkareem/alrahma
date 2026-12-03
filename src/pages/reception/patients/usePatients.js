@@ -1,3 +1,4 @@
+import i18n from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -37,10 +38,10 @@ export function usePatients() {
       setPatients((prev) =>
         prev.map((p) => (p.id === editTarget.id ? { ...p, ...data } : p)),
       );
-      toast.success("تم تعديل بيانات المريض");
+      toast.success(i18n.t("reception:patients.toast.updated"));
     } else {
       setPatients((prev) => [{ id: Date.now(), ...data }, ...prev]);
-      toast.success("تمت إضافة المريض");
+      toast.success(i18n.t("reception:patients.toast.added"));
     }
     setFormOpen(false);
   };

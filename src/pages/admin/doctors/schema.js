@@ -1,49 +1,53 @@
 import { z } from "zod";
-import { toErrors } from "@/lib/validation";
+import i18n from "@/i18n";
+import { msg, toErrors } from "@/lib/validation";
 
-const amount = (label, min) =>
+// labelKey: مفتاح اسم الحقل بملف الترجمة، يندمج برسائل الخطأ
+const lbl = (labelKey) => () => ({ label: i18n.t(`admin:${labelKey}`) });
+
+const amount = (labelKey, min) =>
   z
     .string()
     .trim()
-    .min(1, `${label} مطلوب`)
+    .min(1, msg("admin:validation.required", lbl(labelKey)))
     .transform(Number)
     .pipe(
       z
-        .number({ error: `${label} يجب أن يكون رقمًا` })
-        .min(min, `${label} لا يقل عن ${min}`),
+        .number({ error: () => i18n.t("admin:validation.number", lbl(labelKey)()) })
+        .min(min, msg("admin:validation.min", () => ({ ...lbl(labelKey)(), min }))),
     );
 
-const minutes = (label) =>
+const minutes = (labelKey) =>
   z
     .string()
     .trim()
-    .min(1, `${label} مطلوبة`)
+    .min(1, msg("admin:validation.requiredF", lbl(labelKey)))
     .transform(Number)
     .pipe(
       z
-        .number({ error: `${label} يجب أن تكون رقمًا` })
-        .int(`${label} يجب أن تكون رقمًا صحيحًا`)
-        .min(5, `${label} لا تقل عن 5 دقائق`)
-        .max(120, `${label} لا تزيد عن 120 دقيقة`),
+        .number({ error: () => i18n.t("admin:validation.numberF", lbl(labelKey)()) })
+        .int(msg("admin:validation.integerF", lbl(labelKey)))
+        .min(5, msg("admin:validation.minMinutes", lbl(labelKey)))
+        .max(120, msg("admin:validation.maxMinutes", lbl(labelKey))),
     );
 
 export const doctorSchema = z
   .object({
-    name: z.string().trim().min(3, "اسم الطبيب مطلوب (3 أحرف على الأقل)"),
-    specialty: z.string().trim().min(2, "الاختصاص مطلوب"),
+    name: z.string().trim().min(3, msg("admin:doctors.validation.name")),
+    specialty: z.string().trim().min(2, msg("admin:doctors.validation.specialty")),
     phone: z
       .string()
       .trim()
-      .regex(/^07\d{9}$/, "رقم الموبايل غير صحيح، مثال: 07701234567"),
-    newVisitMinutes: minutes("مدة الكشف الجديد"),
-    followUpMinutes: minutes("مدة المراجعة"),
-    consultationFee: amount("سعر الكشفية", 1),
-    clinicShare: amount("حصة المجمع", 0),
+      .regex(/^07\d{9}$/, msg("admin:validation.phone")),
+    newVisitMinutes: minutes("doctors.fields.newVisitMinutes"),
+    followUpMinutes: minutes("doctors.fields.followUpMinutes"),
+    consultationFee: amount("doctors.fields.consultationFee", 1),
+    clinicShare: amount("doctors.fields.clinicShare", 0),
     isActive: z.boolean(),
   })
   .refine((d) => d.clinicShare <= d.consultationFee, {
     path: ["clinicShare"],
-    message: "حصة المجمع لا تزيد عن سعر الكشفية",
+    error: () => i18n.t("admin:doctors.validation.share"),
   });
 
 export function validateDoctor(form) {

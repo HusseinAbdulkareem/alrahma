@@ -1,3 +1,4 @@
+import i18n from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
 import { initialPatients } from "@/pages/reception/patients/usePatients";
@@ -69,7 +70,7 @@ export function useQueue() {
   // ── تسجيل وصول ────────────────────────────────
   const checkIn = (ticket) => {
     update(ticket.id, { status: "waiting", arrivedAt: nowTime() });
-    toast.success(`تم تسجيل وصول ${ticket.patient}`);
+    toast.success(i18n.t("reception:queue.toast.arrived", { patient: ticket.patient }));
   };
 
   // ── غياب ──────────────────────────────────────
@@ -78,7 +79,7 @@ export function useQueue() {
   const markNoShow = () => {
     update(noShowTarget.id, { status: "noShow" });
     setNoShowTarget(null);
-    toast.success("تم تسجيل الغياب");
+    toast.success(i18n.t("reception:queue.toast.noShow"));
   };
 
   // ── مراجع بدون موعد ───────────────────────────
@@ -99,7 +100,7 @@ export function useQueue() {
       },
     ]);
     setWalkInOpen(false);
-    toast.success("تمت إضافة المراجع للطابور");
+    toast.success(i18n.t("reception:queue.toast.walkIn"));
   };
 
   return {

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { CheckCircle2, ClipboardList, Hourglass, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,6 +19,7 @@ import { statuses } from "./schema";
 import { useLabRequests } from "./useLabRequests";
 
 export default function LabRequestsPage() {
+  const { t } = useTranslation("lab");
   const {
     ALL,
     search,
@@ -46,27 +48,27 @@ export default function LabRequestsPage() {
   return (
     <div className="space-y-4">
       <PageHeader
-        title="طلبات التحاليل"
-        subtitle="استلام الطلبات وإدخال النتائج وتأكيدها"
+        title={t("requests.title")}
+        subtitle={t("requests.subtitle")}
         action={
           <div className="flex flex-wrap gap-2">
             <Button onClick={openNew}>
-              <Plus className="h-4 w-4 ml-2" />
-              طلب جديد
+              <Plus className="h-4 w-4 me-2" />
+              {t("requests.new")}
             </Button>
             <Input
               className="w-56"
-              placeholder="ابحث باسم المريض"
-              aria-label="بحث باسم المريض"
+              placeholder={t("requests.search")}
+              aria-label={t("requests.searchLabel")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-44" dir="rtl" aria-label="الحالة">
+              <SelectTrigger className="w-44" aria-label={t("requests.statusLabel")}>
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent dir="rtl">
-                <SelectItem value={ALL}>كل الحالات</SelectItem>
+              <SelectContent>
+                <SelectItem value={ALL}>{t("requests.allStatuses")}</SelectItem>
                 {Object.entries(statuses).map(([value, s]) => (
                   <SelectItem key={value} value={value}>
                     {s.label}
@@ -79,9 +81,9 @@ export default function LabRequestsPage() {
       />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <StatCard icon={ClipboardList} label="بانتظار النتيجة" value={stats.pending} />
-        <StatCard icon={Hourglass} label="بانتظار التأكيد" value={stats.draft} />
-        <StatCard icon={CheckCircle2} label="مؤكدة" value={stats.confirmed} />
+        <StatCard icon={ClipboardList} label={t("requests.stats.pending")} value={stats.pending} />
+        <StatCard icon={Hourglass} label={t("requests.stats.draft")} value={stats.draft} />
+        <StatCard icon={CheckCircle2} label={t("requests.stats.confirmed")} value={stats.confirmed} />
       </div>
 
       <RequestsTable rows={rows} onEnter={openResult} onConfirm={confirmResult} />
@@ -99,9 +101,9 @@ export default function LabRequestsPage() {
 
       <ConfirmDialog
         open={!!confirmTarget}
-        title="تأكيد النتيجة"
-        description={`بعد التأكيد تظهر نتيجة ${confirmTarget?.test.name ?? ""} للطبيب وللمريض ${confirmTarget?.patient ?? ""}. تريد تكمل؟`}
-        confirmLabel="تأكيد"
+        title={t("requests.confirm.title")}
+        description={t("requests.confirm.description", { test: confirmTarget?.test.name ?? "", patient: confirmTarget?.patient ?? "" })}
+        confirmLabel={t("requests.confirm.action")}
         variant="default"
         onConfirm={markConfirmed}
         onCancel={cancelConfirm}

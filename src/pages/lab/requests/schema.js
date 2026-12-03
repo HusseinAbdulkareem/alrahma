@@ -1,10 +1,11 @@
+import i18n from "@/i18n";
 import { z } from "zod";
-import { toErrors } from "@/lib/validation";
+import { msg, toErrors } from "@/lib/validation";
 
 export const statuses = {
-  pending: { label: "بانتظار النتيجة", className: "bg-muted text-muted-foreground" },
-  draft: { label: "بانتظار التأكيد", className: "bg-warning/15 text-warning" },
-  confirmed: { label: "مؤكدة", className: "bg-success/15 text-success" },
+  pending: { get label() { return i18n.t("lab:requests.status.pending"); }, className: "bg-muted text-muted-foreground" },
+  draft: { get label() { return i18n.t("lab:requests.status.draft"); }, className: "bg-warning/15 text-warning" },
+  confirmed: { get label() { return i18n.t("lab:requests.status.confirmed"); }, className: "bg-success/15 text-success" },
 };
 
 export const MAX_FILE_MB = 10;
@@ -18,15 +19,15 @@ export function validateResult(form, { kind, isEdit }) {
       kind === "number"
         ? z
             .string()
-            .min(1, "اكتب القيمة")
-            .pipe(z.coerce.number().min(0, "القيمة ما تكون بالسالب"))
+            .min(1, msg("lab:requests.validation.value"))
+            .pipe(z.coerce.number().min(0, msg("lab:requests.validation.negative")))
         : z.string(),
     fileName:
       kind === "file"
-        ? z.string().regex(/\.(pdf|jpe?g|png)$/i, "اختر ملف PDF أو صورة")
+        ? z.string().regex(/\.(pdf|jpe?g|png)$/i, msg("lab:requests.validation.file"))
         : z.string(),
     reason: isEdit
-      ? z.string().trim().min(3, "اكتب سبب التعديل")
+      ? z.string().trim().min(3, msg("lab:requests.validation.reason"))
       : z.string(),
   });
   const result = schema.safeParse(form);
@@ -38,9 +39,9 @@ export function validateResult(form, { kind, isEdit }) {
 export const EXTERNAL_DOCTOR = "external";
 
 export const newRequestSchema = z.object({
-  patientId: z.string().min(1, "اختر المريض"),
-  testKey: z.string().min(1, "اختر التحليل"),
-  doctorId: z.string().min(1, "اختر الطبيب أو طلب من خارج المجمع"),
+  patientId: z.string().min(1, msg("lab:requests.validation.patient")),
+  testKey: z.string().min(1, msg("lab:requests.validation.test")),
+  doctorId: z.string().min(1, msg("lab:requests.validation.doctor")),
 });
 
 export function validateNewRequest(form) {

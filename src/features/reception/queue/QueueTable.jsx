@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { LogIn, UserX } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,12 +15,13 @@ import { formatTime } from "@/lib/utils";
 import { statuses } from "@/pages/reception/queue/schema";
 
 function Actions({ row, onCheckIn, onNoShow }) {
+  const { t } = useTranslation("reception");
   if (row.status === "booked") {
     return (
       <div className="flex gap-1">
         <Button size="sm" onClick={() => onCheckIn(row)}>
-          <LogIn className="h-4 w-4 ml-1" />
-          تسجيل وصول
+          <LogIn className="h-4 w-4 me-1" />
+          {t("queue.table.arrive")}
         </Button>
         <Button
           size="sm"
@@ -27,8 +29,8 @@ function Actions({ row, onCheckIn, onNoShow }) {
           className="text-destructive hover:text-destructive"
           onClick={() => onNoShow(row)}
         >
-          <UserX className="h-4 w-4 ml-1" />
-          غائب
+          <UserX className="h-4 w-4 me-1" />
+          {t("queue.table.noShow")}
         </Button>
       </div>
     );
@@ -37,13 +39,14 @@ function Actions({ row, onCheckIn, onNoShow }) {
 }
 
 function Payment({ row }) {
+  const { t } = useTranslation("reception");
   if (row.status === "noShow") {
     return <span className="text-muted-foreground">—</span>;
   }
   return row.paid ? (
-    <Badge className="bg-success/15 text-success">مدفوع</Badge>
+    <Badge className="bg-success/15 text-success">{t("queue.table.paid")}</Badge>
   ) : (
-    <Badge className="bg-muted text-muted-foreground">بانتظار الدفع</Badge>
+    <Badge className="bg-muted text-muted-foreground">{t("queue.table.unpaid")}</Badge>
   );
 }
 
@@ -52,27 +55,28 @@ export default function QueueTable({
   onCheckIn,
   onNoShow,
 }) {
+  const { t } = useTranslation("reception");
   return (
     <div className="rounded-lg border bg-card">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="text-right w-12">#</TableHead>
-            <TableHead className="text-right w-16">الدور</TableHead>
-            <TableHead className="text-right">المريض</TableHead>
-            <TableHead className="text-right">الطبيب</TableHead>
-            <TableHead className="text-right">الموعد</TableHead>
-            <TableHead className="text-right">الحالة</TableHead>
-            <TableHead className="text-right">الدفع</TableHead>
-            <TableHead className="text-right">إجراء</TableHead>
+            <TableHead className="text-start w-12">#</TableHead>
+            <TableHead className="text-start w-16">{t("queue.table.turn")}</TableHead>
+            <TableHead className="text-start">{t("queue.table.patient")}</TableHead>
+            <TableHead className="text-start">{t("queue.table.doctor")}</TableHead>
+            <TableHead className="text-start">{t("queue.table.appointment")}</TableHead>
+            <TableHead className="text-start">{t("queue.table.status")}</TableHead>
+            <TableHead className="text-start">{t("queue.table.payment")}</TableHead>
+            <TableHead className="text-start">{t("queue.table.action")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {rows.length === 0 && (
             <EmptyState
               colSpan={8}
-              title="لا يوجد مراجعين"
-              description="ما أكو مواعيد أو مراجعين بالطابور."
+              title={t("queue.table.emptyTitle")}
+              description={t("queue.table.emptyDesc")}
             />
           )}
           {rows.map((row, index) => {
@@ -90,7 +94,7 @@ export default function QueueTable({
                 </TableCell>
                 <TableCell className="text-sm">{row.doctor.name}</TableCell>
                 <TableCell className="whitespace-nowrap text-sm">
-                  {row.time ? formatTime(row.time) : "بدون موعد"}
+                  {row.time ? formatTime(row.time) : t("queue.table.noAppointment")}
                 </TableCell>
                 <TableCell>
                   <Badge className={`whitespace-nowrap ${status.className}`}>

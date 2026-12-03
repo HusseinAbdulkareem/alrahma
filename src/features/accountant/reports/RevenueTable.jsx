@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import {
   Table,
   TableBody,
@@ -10,24 +11,25 @@ import EmptyState from "@/components/ui-states/EmptyState";
 import { formatIQD } from "@/lib/utils";
 
 export default function RevenueTable({ rows, isMonthly }) {
+  const { t } = useTranslation("accountant");
   return (
     <div className="rounded-lg border bg-card">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="text-right w-12">#</TableHead>
-            <TableHead className="text-right">{isMonthly ? "الشهر" : "اليوم"}</TableHead>
-            <TableHead className="text-right">المتوقع</TableHead>
-            <TableHead className="text-right">المدفوع فعلًا</TableHead>
-            <TableHead className="text-right">غير المحصّل</TableHead>
+            <TableHead className="text-start w-12">#</TableHead>
+            <TableHead className="text-start">{isMonthly ? t("reports.table.month") : t("reports.table.day")}</TableHead>
+            <TableHead className="text-start">{t("reports.table.expected")}</TableHead>
+            <TableHead className="text-start">{t("reports.table.collected")}</TableHead>
+            <TableHead className="text-start">{t("reports.table.uncollected")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {rows.length === 0 && (
             <EmptyState
               colSpan={5}
-              title="لا توجد بيانات"
-              description="ما أكو إيرادات بهذي الفترة."
+              title={t("reports.table.emptyTitle")}
+              description={t("reports.table.emptyDesc")}
             />
           )}
           {rows.map((row, index) => (

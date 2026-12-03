@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { CheckCircle2, Clock, Pill } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import {
@@ -15,6 +16,7 @@ import { statuses } from "./schema";
 import { usePrescriptions } from "./usePrescriptions";
 
 export default function PrescriptionsPage() {
+  const { t } = useTranslation("pharmacy");
   const {
     ALL,
     search,
@@ -32,23 +34,23 @@ export default function PrescriptionsPage() {
   return (
     <div className="space-y-4">
       <PageHeader
-        title="الوصفات"
-        subtitle="استلام الوصفات وتسجيل الأدوية المصروفة"
+        title={t("prescriptions.title")}
+        subtitle={t("prescriptions.subtitle")}
         action={
           <div className="flex flex-wrap gap-2">
             <Input
               className="w-56"
-              placeholder="ابحث باسم المريض أو رقم الوصفة"
-              aria-label="بحث"
+              placeholder={t("prescriptions.search")}
+              aria-label={t("prescriptions.searchLabel")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-44" dir="rtl" aria-label="الحالة">
+              <SelectTrigger className="w-44" aria-label={t("prescriptions.statusLabel")}>
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent dir="rtl">
-                <SelectItem value={ALL}>كل الحالات</SelectItem>
+              <SelectContent>
+                <SelectItem value={ALL}>{t("prescriptions.allStatuses")}</SelectItem>
                 {Object.entries(statuses).map(([value, s]) => (
                   <SelectItem key={value} value={value}>
                     {s.label}
@@ -61,9 +63,9 @@ export default function PrescriptionsPage() {
       />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <StatCard icon={Pill} label="بانتظار الصرف" value={stats.ready} />
-        <StatCard icon={CheckCircle2} label="مصروفة" value={stats.dispensed} />
-        <StatCard icon={Clock} label="منتهية الصلاحية" value={stats.expired} />
+        <StatCard icon={Pill} label={t("prescriptions.stats.ready")} value={stats.ready} />
+        <StatCard icon={CheckCircle2} label={t("prescriptions.stats.dispensed")} value={stats.dispensed} />
+        <StatCard icon={Clock} label={t("prescriptions.stats.expired")} value={stats.expired} />
       </div>
 
       <PrescriptionsTable rows={rows} onOpen={openPrescription} />

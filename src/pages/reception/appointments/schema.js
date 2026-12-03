@@ -1,43 +1,44 @@
+import i18n from "@/i18n";
 import { z } from "zod";
-import { toErrors } from "@/lib/validation";
+import { msg, toErrors } from "@/lib/validation";
 import { TODAY, visitTypes } from "@/pages/reception/booking/schema";
 
 export { visitTypes };
 
 export const statuses = {
-  booked: { label: "محجوز", className: "bg-muted text-muted-foreground" },
+  booked: { get label() { return i18n.t("reception:appointments.status.booked"); }, className: "bg-muted text-muted-foreground" },
   needsRebook: {
-    label: "بحاجة إعادة حجز",
+    get label() { return i18n.t("reception:appointments.status.needsRebook"); },
     className: "bg-warning/15 text-warning",
   },
-  cancelled: { label: "ملغي", className: "bg-destructive/10 text-destructive" },
+  cancelled: { get label() { return i18n.t("reception:appointments.status.cancelled"); }, className: "bg-destructive/10 text-destructive" },
 };
 
 // ── تغيير موعد ───────────────────────────────────
 export const rescheduleSchema = z.object({
   date: z
     .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, "اختر التاريخ")
-    .refine((d) => d >= TODAY, "ما يصير الحجز بتاريخ سابق"),
-  time: z.string().regex(/^\d{2}:\d{2}$/, "اختر موعدًا من المواعيد الفاضية"),
+    .regex(/^\d{4}-\d{2}-\d{2}$/, msg("reception:booking.validation.date"))
+    .refine((d) => d >= TODAY, msg("reception:booking.validation.past")),
+  time: z.string().regex(/^\d{2}:\d{2}$/, msg("reception:booking.validation.time")),
 });
 
 // ── إشعار المرضى بغياب أو تأخر الطبيب ─────────────
 export const absenceKinds = [
-  { value: "delay", label: "الطبيب متأخر" },
-  { value: "absent", label: "الطبيب غائب (ما يداوم)" },
+  { value: "delay", get label() { return i18n.t("reception:appointments.absence.delay"); } },
+  { value: "absent", get label() { return i18n.t("reception:appointments.absence.absent"); } },
 ];
 
 export const absenceSchema = z
   .object({
-    doctorId: z.string().min(1, "اختر الطبيب"),
-    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "اختر التاريخ"),
+    doctorId: z.string().min(1, msg("reception:validation.doctor")),
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, msg("reception:booking.validation.date")),
     kind: z.enum(absenceKinds.map((k) => k.value)),
     minutes: z.string(),
   })
   .refine((v) => v.kind !== "delay" || Number(v.minutes) > 0, {
     path: ["minutes"],
-    message: "اكتب مدة التأخير بالدقائق",
+    error: () => i18n.t("reception:appointments.validation.delayMinutes"),
   });
 
 export function validateReschedule(form) {
@@ -55,7 +56,7 @@ export function validateAbsence(form, affectedCount) {
   if (affectedCount === 0) {
     return {
       data: null,
-      errors: { date: "ما أكو مواعيد محجوزة لهذا الطبيب بهذا اليوم" },
+      errors: { date: i18n.t("reception:appointments.validation.noBookings") },
     };
   }
   return { data: result.data, errors: {} };

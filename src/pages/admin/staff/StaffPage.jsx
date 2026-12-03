@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHeader from "@/components/shared/PageHeader";
@@ -7,6 +8,7 @@ import StaffFormModal from "@/features/admin/staff/StaffFormModal";
 import { useStaff } from "./useStaff";
 
 export default function StaffPage() {
+  const { t } = useTranslation("admin");
   const {
     staff,
     formOpen,
@@ -25,12 +27,12 @@ export default function StaffPage() {
   return (
     <div className="space-y-4">
       <PageHeader
-        title="الموظفون والصلاحيات"
-        subtitle={`إجمالي: ${staff.length}`}
+        title={t("staff.title")}
+        subtitle={t("staff.total", { count: staff.length })}
         action={
           <Button onClick={openAdd}>
-            <UserPlus className="h-4 w-4 ml-2" />
-            إضافة موظف
+            <UserPlus className="h-4 w-4 me-2" />
+            {t("staff.add")}
           </Button>
         }
       />
@@ -51,9 +53,9 @@ export default function StaffPage() {
 
       <ConfirmDialog
         open={!!deleteTarget}
-        title="حذف الحساب"
-        description={`هل تريد حذف حساب ${deleteTarget?.name ?? ""}؟ لا يمكن التراجع عن هذا الإجراء.`}
-        confirmLabel="حذف"
+        title={t("staff.delete.title")}
+        description={t("staff.delete.description", { name: deleteTarget?.name ?? "" })}
+        confirmLabel={t("staff.delete.confirm")}
         onConfirm={deleteStaff}
         onCancel={cancelDelete}
       />

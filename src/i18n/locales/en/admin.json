@@ -1,0 +1,412 @@
+{
+  "home": {
+    "title": "Al-Rahma Medical Complex",
+    "subtitle": "Today's summary",
+    "stats": {
+      "patients": "Patients today",
+      "booked": "Booked appointments",
+      "waiting": "In the queue now",
+      "collected": "Actually collected",
+      "outOf": "Out of {{amount}}"
+    },
+    "byDoctor": {
+      "title": "Today by doctor",
+      "doctor": "Doctor",
+      "patients": "Patients",
+      "booked": "Booked",
+      "waiting": "Waiting",
+      "paid": "Paid",
+      "emptyTitle": "No data",
+      "emptyDesc": "No patients today.",
+      "of": "of {{amount}}"
+    },
+    "noShow": {
+      "title": "Most no-shows",
+      "missed": "Missed {{count}} times"
+    }
+  },
+  "validation": {
+    "required": "{{label}} is required",
+    "requiredF": "{{label}} is required",
+    "number": "{{label}} must be a number",
+    "numberF": "{{label}} must be a number",
+    "integerF": "{{label}} must be a whole number",
+    "min": "{{label}} must be at least {{min}}",
+    "minMinutes": "{{label}} must be at least 5 minutes",
+    "maxMinutes": "{{label}} must be at most 120 minutes",
+    "phone": "Invalid phone number, e.g. 07701234567"
+  },
+  "doctors": {
+    "validation": {
+      "name": "Doctor name is required (at least 3 characters)",
+      "specialty": "Specialty is required",
+      "share": "Clinic share cannot exceed the consultation fee"
+    },
+    "fields": {
+      "newVisitMinutes": "New visit duration",
+      "followUpMinutes": "Follow-up duration",
+      "consultationFee": "Consultation fee",
+      "clinicShare": "Clinic share"
+    },
+    "title": "Doctors",
+    "add": "Add doctor",
+    "delete": {
+      "title": "Delete doctor",
+      "confirm": "Delete",
+      "description": "Do you want to delete {{name}}? This action cannot be undone."
+    },
+    "total": "Total: {{count}}",
+    "toast": {
+      "updated": "Doctor details updated",
+      "added": "Doctor added",
+      "deleted": "Doctor deleted"
+    },
+    "table": {
+      "doctor": "Doctor",
+      "fee": "Fee",
+      "status": "Status",
+      "actions": "Actions",
+      "emptyTitle": "No doctors",
+      "emptyDesc": "Add the complex's first doctor.",
+      "edit": "Edit",
+      "delete": "Delete",
+      "feeLine": "Fee: {{amount}}",
+      "shareLine": "Clinic share: {{amount}}",
+      "durationLine": "Duration: new {{newMin}} min · follow-up {{followMin}} min"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "form": {
+      "name": "Doctor name",
+      "specialty": "Specialty",
+      "phone": "Phone number",
+      "newVisit": "New visit duration (minutes)",
+      "followUp": "Follow-up duration (minutes)",
+      "fee": "Consultation fee (IQD)",
+      "share": "Clinic share of it (IQD)",
+      "active": "Doctor is active (available for booking)",
+      "save": "Save",
+      "cancel": "Cancel",
+      "editTitle": "Edit doctor",
+      "addTitle": "Add doctor",
+      "hint": "The clinic share is the amount the complex takes from each consultation; the rest goes to the doctor."
+    }
+  },
+  "schedules": {
+    "validation": {
+      "timeRequired": "{{label}} is required",
+      "day": "Choose the day",
+      "order": "End time must be after start time",
+      "overlap": "Overlaps with another shift on the same day"
+    },
+    "fields": {
+      "from": "Start time",
+      "to": "End time"
+    },
+    "title": "Work schedules",
+    "subtitle": "Set each doctor's working days and hours",
+    "doctor": "Doctor",
+    "week": "Weekly shifts",
+    "add": "Add shift",
+    "delete": {
+      "title": "Delete shift",
+      "description": "Do you want to delete this shift? Appointments booked in it need follow-up.",
+      "confirm": "Delete"
+    },
+    "toast": {
+      "updated": "Shift updated",
+      "added": "Shift added",
+      "deleted": "Shift deleted"
+    },
+    "form": {
+      "day": "Day",
+      "pickDay": "Choose the day",
+      "from": "From",
+      "to": "To",
+      "save": "Save",
+      "cancel": "Cancel",
+      "editTitle": "Edit shift",
+      "addTitle": "Add shift"
+    },
+    "table": {
+      "day": "Day",
+      "time": "Time",
+      "actions": "Actions",
+      "emptyTitle": "No shifts",
+      "emptyDesc": "Add this doctor's working days and hours.",
+      "edit": "Edit",
+      "delete": "Delete"
+    }
+  },
+  "days": {
+    "sat": "Saturday",
+    "sun": "Sunday",
+    "mon": "Monday",
+    "tue": "Tuesday",
+    "wed": "Wednesday",
+    "thu": "Thursday",
+    "fri": "Friday"
+  },
+  "services": {
+    "categories": {
+      "analysis": "Lab test",
+      "xray": "X-ray",
+      "procedure": "Procedure"
+    },
+    "currencies": {
+      "IQD": "Iraqi dinar",
+      "USD": "US dollar"
+    },
+    "validation": {
+      "name": "Service name is required",
+      "category": "Choose a category",
+      "priceRequired": "Price is required",
+      "priceNumber": "Price must be a number",
+      "pricePositive": "Price must be greater than zero",
+      "currency": "Choose a currency"
+    },
+    "title": "Services & prices",
+    "add": "Add service",
+    "delete": {
+      "title": "Delete service",
+      "confirm": "Delete",
+      "description": "Do you want to delete {{name}}? Past invoices are not affected."
+    },
+    "total": "Total: {{count}}",
+    "toast": {
+      "updated": "Service updated",
+      "added": "Service added",
+      "deleted": "Service deleted"
+    },
+    "form": {
+      "name": "Service name",
+      "category": "Category",
+      "pickCategory": "Choose a category",
+      "price": "Price",
+      "currency": "Currency",
+      "active": "Service is active",
+      "save": "Save",
+      "cancel": "Cancel",
+      "editTitle": "Edit service",
+      "addTitle": "Add service"
+    },
+    "table": {
+      "service": "Service",
+      "category": "Category",
+      "price": "Price",
+      "status": "Status",
+      "actions": "Actions",
+      "emptyTitle": "No services",
+      "emptyDesc": "Add the first service with its price.",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    }
+  },
+  "settlements": {
+    "title": "Doctor payouts",
+    "subtitle": "Monthly calculation: the doctor's consultation fees minus the complex's share",
+    "month": "Month",
+    "stats": {
+      "total": "Total consultation fees",
+      "clinic": "Clinic share",
+      "unpaid": "Not paid yet"
+    },
+    "confirm": {
+      "title": "Record payout",
+      "action": "Confirm payout",
+      "description": "Confirm payout of {{amount}} to {{doctor}}?"
+    },
+    "toast": {
+      "paid": "Payout recorded"
+    },
+    "table": {
+      "doctor": "Doctor",
+      "visits": "Visits",
+      "total": "Total fees",
+      "clinic": "Clinic share",
+      "due": "Doctor's due",
+      "status": "Status",
+      "action": "Action",
+      "emptyTitle": "No data",
+      "emptyDesc": "No visits this month.",
+      "paid": "Paid out",
+      "pending": "Awaiting payout",
+      "record": "Record payout",
+      "paidOn": "Paid on {{date}}"
+    }
+  },
+  "staff": {
+    "roles": {
+      "reception": "Reception",
+      "receptionHint": "Booking and the waiting queue",
+      "doctor": "Doctor",
+      "doctorHint": "Examination, medical file and prescriptions",
+      "lab": "Laboratory",
+      "labHint": "Test requests and their results",
+      "pharmacy": "Pharmacy",
+      "pharmacyHint": "Dispensing prescriptions",
+      "accountant": "Accounting",
+      "accountantHint": "Payments and financial reports"
+    },
+    "validation": {
+      "name": "Name is required (at least 3 characters)",
+      "role": "Choose a role",
+      "password": "Password must be at least 8 characters"
+    },
+    "title": "Staff & permissions",
+    "add": "Add staff member",
+    "delete": {
+      "title": "Delete account",
+      "confirm": "Delete",
+      "description": "Do you want to delete {{name}}'s account? This action cannot be undone."
+    },
+    "total": "Total: {{count}}",
+    "toast": {
+      "updated": "Staff account updated",
+      "added": "Staff member added",
+      "disabled": "Account disabled",
+      "enabled": "Account enabled",
+      "deleted": "Account deleted"
+    },
+    "form": {
+      "name": "Staff name",
+      "phone": "Phone number",
+      "role": "Role",
+      "pickRole": "Choose a role",
+      "newPassword": "New password (optional)",
+      "password": "Password",
+      "keepPassword": "Leave empty to keep it unchanged",
+      "active": "Account is active (can log in)",
+      "save": "Save",
+      "cancel": "Cancel",
+      "editTitle": "Edit staff member",
+      "addTitle": "Add staff member",
+      "hint": "Account permissions depend on the role you choose."
+    },
+    "table": {
+      "member": "Staff member",
+      "role": "Role",
+      "status": "Status",
+      "actions": "Actions",
+      "emptyTitle": "No staff",
+      "emptyDesc": "Add the first staff account.",
+      "disable": "Disable",
+      "enable": "Enable",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "status": {
+      "active": "Active",
+      "disabled": "Disabled"
+    }
+  },
+  "audit": {
+    "actions": {
+      "login": "Login",
+      "create": "Create",
+      "update": "Update",
+      "delete": "Delete",
+      "payment": "Payment / payout"
+    },
+    "basis": {
+      "appointment": "Today's appointment",
+      "previous": "Previous visit",
+      "manager": "Manager permission"
+    },
+    "tabs": {
+      "operations": "Operations",
+      "files": "Patient file access"
+    },
+    "title": "Activity log",
+    "filters": {
+      "user": "User",
+      "action": "Action",
+      "allUsers": "All users",
+      "allActions": "All actions",
+      "search": "Search by patient name",
+      "searchLabel": "Search by patient name"
+    },
+    "count": "Records: {{count}}",
+    "table": {
+      "time": "Time",
+      "user": "User",
+      "action": "Action",
+      "details": "Details",
+      "emptyTitle": "No operations",
+      "emptyDesc": "Change the filter to see other operations."
+    },
+    "files": {
+      "patient": "Patient",
+      "openedBy": "Opened by",
+      "time": "Time",
+      "basis": "Access reason",
+      "emptyTitle": "No results",
+      "emptyDesc": "Nobody opened a file with this name."
+    }
+  },
+  "settings": {
+    "title": "Policies & settings",
+    "subtitle": "Booking, cancellation, no-show, payment and prescription rules",
+    "undo": "Undo",
+    "save": "Save changes",
+    "booking": {
+      "title": "Booking",
+      "description": "How many days ahead a patient can book.",
+      "label": "Maximum advance booking period",
+      "hint": "A patient cannot book beyond this period."
+    },
+    "cancel": {
+      "title": "Cancellation",
+      "description": "When a patient can cancel their appointment.",
+      "label": "Last time to cancel before the appointment",
+      "hint": "After this deadline cancelling is not allowed and counts as a no-show."
+    },
+    "noShow": {
+      "title": "No-shows",
+      "description": "Restrict booking for patients who repeatedly miss appointments.",
+      "limitLabel": "Missed appointments before restriction",
+      "limitHint": "When this number is reached the patient's booking is restricted.",
+      "blockLabel": "Restriction period",
+      "blockHint": "The period during which the patient cannot book."
+    },
+    "deposit": {
+      "title": "Advance payment",
+      "description": "An amount the patient pays when booking online; the rest is paid at the complex.",
+      "label": "Advance amount",
+      "hint": "Enter 0 if you don't want an advance. It is returned to the patient if they cancel in time."
+    },
+    "prescriptions": {
+      "title": "Prescriptions",
+      "description": "How long a prescription remains valid for dispensing.",
+      "label": "Prescription validity",
+      "hint": "After this period the pharmacy cannot dispense the prescription."
+    },
+    "units": {
+      "day": "days",
+      "hour": "hours",
+      "times": "times",
+      "iqd": "IQD"
+    },
+    "toast": {
+      "saved": "Policies saved"
+    },
+    "validation": {
+      "integer": "{{label}} must be a whole number",
+      "max": "{{label}} must be at most {{max}}"
+    },
+    "fields": {
+      "bookingAheadDays": "Advance booking period",
+      "cancelWindowHours": "Cancellation deadline",
+      "noShowLimit": "Number of no-shows",
+      "noShowBlockDays": "Restriction period",
+      "depositAmount": "Advance amount",
+      "prescriptionValidityDays": "Prescription validity"
+    }
+  }
+}

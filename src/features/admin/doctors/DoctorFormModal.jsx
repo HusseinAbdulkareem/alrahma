@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -26,6 +27,7 @@ const emptyForm = {
 };
 
 function DoctorForm({ doctor, onClose, onSubmit }) {
+  const { t } = useTranslation("admin");
   const [form, setForm] = useState(
     doctor
       ? {
@@ -53,7 +55,7 @@ function DoctorForm({ doctor, onClose, onSubmit }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <FormField label="اسم الطبيب" htmlFor="name" error={errors.name}>
+      <FormField label={t("doctors.form.name")} htmlFor="name" error={errors.name}>
         <Input
           id="name"
           value={form.name}
@@ -62,18 +64,18 @@ function DoctorForm({ doctor, onClose, onSubmit }) {
       </FormField>
 
       <div className="grid grid-cols-2 gap-3">
-        <FormField label="الاختصاص" htmlFor="specialty" error={errors.specialty}>
+        <FormField label={t("doctors.form.specialty")} htmlFor="specialty" error={errors.specialty}>
           <Input
             id="specialty"
             value={form.specialty}
             onChange={(e) => setField("specialty", e.target.value)}
           />
         </FormField>
-        <FormField label="رقم الموبايل" htmlFor="phone" error={errors.phone}>
+        <FormField label={t("doctors.form.phone")} htmlFor="phone" error={errors.phone}>
           <Input
             id="phone"
             dir="ltr"
-            className="text-right"
+            className="text-start"
             placeholder="07701234567"
             value={form.phone}
             onChange={(e) => setField("phone", e.target.value)}
@@ -83,7 +85,7 @@ function DoctorForm({ doctor, onClose, onSubmit }) {
 
       <div className="grid grid-cols-2 gap-3">
         <FormField
-          label="مدة الكشف الجديد (دقيقة)"
+          label={t("doctors.form.newVisit")}
           htmlFor="newVisitMinutes"
           error={errors.newVisitMinutes}
         >
@@ -94,7 +96,7 @@ function DoctorForm({ doctor, onClose, onSubmit }) {
           />
         </FormField>
         <FormField
-          label="مدة المراجعة (دقيقة)"
+          label={t("doctors.form.followUp")}
           htmlFor="followUpMinutes"
           error={errors.followUpMinutes}
         >
@@ -105,7 +107,7 @@ function DoctorForm({ doctor, onClose, onSubmit }) {
           />
         </FormField>
         <FormField
-          label="سعر الكشفية (د.ع)"
+          label={t("doctors.form.fee")}
           htmlFor="consultationFee"
           error={errors.consultationFee}
         >
@@ -116,7 +118,7 @@ function DoctorForm({ doctor, onClose, onSubmit }) {
           />
         </FormField>
         <FormField
-          label="حصة المجمع منها (د.ع)"
+          label={t("doctors.form.share")}
           htmlFor="clinicShare"
           error={errors.clinicShare}
         >
@@ -135,13 +137,13 @@ function DoctorForm({ doctor, onClose, onSubmit }) {
           checked={form.isActive}
           onChange={(e) => setField("isActive", e.target.checked)}
         />
-        الطبيب فعّال (يظهر للحجز)
+        {t("doctors.form.active")}
       </Label>
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">حفظ</Button>
+        <Button type="submit">{t("doctors.form.save")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
-          إلغاء
+          {t("doctors.form.cancel")}
         </Button>
       </DialogFooter>
     </form>
@@ -149,13 +151,14 @@ function DoctorForm({ doctor, onClose, onSubmit }) {
 }
 
 export default function DoctorFormModal({ open, doctor, onClose, onSubmit }) {
+  const { t } = useTranslation("admin");
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <DialogContent className="max-w-xl">
-        <DialogHeader className="text-right sm:text-right">
-          <DialogTitle>{doctor ? "تعديل طبيب" : "إضافة طبيب"}</DialogTitle>
+        <DialogHeader className="text-start sm:text-start">
+          <DialogTitle>{doctor ? t("doctors.form.editTitle") : t("doctors.form.addTitle")}</DialogTitle>
           <DialogDescription>
-            حصة المجمع هي المبلغ اللي ياخذه المجمع من كل كشفية، والباقي للطبيب.
+            {t("doctors.form.hint")}
           </DialogDescription>
         </DialogHeader>
         <DoctorForm

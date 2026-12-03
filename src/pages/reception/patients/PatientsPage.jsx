@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,6 +8,7 @@ import PatientFormModal from "@/features/reception/patients/PatientFormModal";
 import { usePatients } from "./usePatients";
 
 export default function PatientsPage() {
+  const { t } = useTranslation("reception");
   const {
     patients,
     total,
@@ -24,20 +26,20 @@ export default function PatientsPage() {
   return (
     <div className="space-y-4">
       <PageHeader
-        title="المرضى"
-        subtitle={`إجمالي المسجلين: ${total}`}
+        title={t("patients.title")}
+        subtitle={t("patients.total", { count: total })}
         action={
           <Button onClick={openAdd}>
-            <UserPlus className="h-4 w-4 ml-2" />
-            تسجيل مريض
+            <UserPlus className="h-4 w-4 me-2" />
+            {t("patients.add")}
           </Button>
         }
       />
 
       <Input
         className="max-w-sm"
-        placeholder="ابحث بالاسم أو رقم الموبايل"
-        aria-label="بحث"
+        placeholder={t("patients.search")}
+        aria-label={t("patients.searchLabel")}
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />

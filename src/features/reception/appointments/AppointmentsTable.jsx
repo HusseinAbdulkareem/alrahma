@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { CalendarClock, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -16,26 +17,27 @@ import { statuses, visitTypes } from "@/pages/reception/appointments/schema";
 const visitLabel = (value) => visitTypes.find((v) => v.value === value)?.label;
 
 export default function AppointmentsTable({ rows, onReschedule, onCancel }) {
+  const { t } = useTranslation("reception");
   return (
     <div className="rounded-lg border bg-card">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="text-right w-12">#</TableHead>
-            <TableHead className="text-right">المريض</TableHead>
-            <TableHead className="text-right">الطبيب</TableHead>
-            <TableHead className="text-right">الموعد</TableHead>
-            <TableHead className="text-right">المدفوع</TableHead>
-            <TableHead className="text-right">الحالة</TableHead>
-            <TableHead className="text-right">إجراءات</TableHead>
+            <TableHead className="text-start w-12">#</TableHead>
+            <TableHead className="text-start">{t("appointments.table.patient")}</TableHead>
+            <TableHead className="text-start">{t("appointments.table.doctor")}</TableHead>
+            <TableHead className="text-start">{t("appointments.table.appointment")}</TableHead>
+            <TableHead className="text-start">{t("appointments.table.paid")}</TableHead>
+            <TableHead className="text-start">{t("appointments.table.status")}</TableHead>
+            <TableHead className="text-start">{t("appointments.table.actions")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {rows.length === 0 && (
             <EmptyState
               colSpan={7}
-              title="لا توجد مواعيد"
-              description="غيّر الفلتر لعرض مواعيد ثانية."
+              title={t("appointments.table.emptyTitle")}
+              description={t("appointments.table.emptyDesc")}
             />
           )}
           {rows.map((row, index) => {
@@ -63,7 +65,7 @@ export default function AppointmentsTable({ rows, onReschedule, onCancel }) {
                   </div>
                 </TableCell>
                 <TableCell className="whitespace-nowrap text-sm">
-                  {row.paid ? formatIQD(row.paid) : "لم يدفع"}
+                  {row.paid ? formatIQD(row.paid) : t("appointments.table.notPaid")}
                 </TableCell>
                 <TableCell>
                   <Badge className={`whitespace-nowrap ${status.className}`}>
@@ -80,8 +82,8 @@ export default function AppointmentsTable({ rows, onReschedule, onCancel }) {
                         variant="outline"
                         onClick={() => onReschedule(row)}
                       >
-                        <CalendarClock className="h-4 w-4 ml-1" />
-                        {row.status === "needsRebook" ? "إعادة حجز" : "تغيير الموعد"}
+                        <CalendarClock className="h-4 w-4 me-1" />
+                        {row.status === "needsRebook" ? t("appointments.table.rebook") : t("appointments.table.reschedule")}
                       </Button>
                       <Button
                         size="sm"
@@ -89,8 +91,8 @@ export default function AppointmentsTable({ rows, onReschedule, onCancel }) {
                         className="text-destructive hover:text-destructive"
                         onClick={() => onCancel(row)}
                       >
-                        <X className="h-4 w-4 ml-1" />
-                        إلغاء
+                        <X className="h-4 w-4 me-1" />
+                        {t("appointments.table.cancel")}
                       </Button>
                     </div>
                   )}

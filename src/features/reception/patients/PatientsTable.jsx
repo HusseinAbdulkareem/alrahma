@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,24 +20,25 @@ const formatBirthDate = (iso) => {
 };
 
 export default function PatientsTable({ patients, onEdit }) {
+  const { t } = useTranslation("reception");
   return (
     <div className="rounded-lg border bg-card">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="text-right w-12">#</TableHead>
-            <TableHead className="text-right">المريض</TableHead>
-            <TableHead className="text-right">الجنس</TableHead>
-            <TableHead className="text-right">تاريخ الميلاد</TableHead>
-            <TableHead className="text-right w-24">إجراءات</TableHead>
+            <TableHead className="text-start w-12">#</TableHead>
+            <TableHead className="text-start">{t("patients.table.patient")}</TableHead>
+            <TableHead className="text-start">{t("patients.table.gender")}</TableHead>
+            <TableHead className="text-start">{t("patients.table.birth")}</TableHead>
+            <TableHead className="text-start w-24">{t("patients.table.actions")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {patients.length === 0 && (
             <EmptyState
               colSpan={5}
-              title="لا يوجد مرضى"
-              description="جرّب اسم أو رقم ثاني، أو سجّل مريض جديد."
+              title={t("patients.table.emptyTitle")}
+              description={t("patients.table.emptyDesc")}
             />
           )}
           {patients.map((patient, index) => (
@@ -56,7 +58,7 @@ export default function PatientsTable({ patients, onEdit }) {
                 <Button
                   variant="ghost"
                   size="icon"
-                  aria-label="تعديل"
+                  aria-label={t("patients.table.edit")}
                   onClick={() => onEdit(patient)}
                 >
                   <Pencil className="h-4 w-4" />

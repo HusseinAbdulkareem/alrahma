@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { CalendarCheck, Users, Wallet, Hourglass } from "lucide-react";
 import PageHeader from "@/components/shared/PageHeader";
 import StatCard from "@/components/shared/StatCard";
@@ -8,6 +9,7 @@ import { formatIQD } from "@/lib/utils";
 import { useHome } from "./useHome";
 
 export default function HomePage() {
+  const { t } = useTranslation("admin");
   const {
     stats,
     revenuePeriod,
@@ -23,27 +25,27 @@ export default function HomePage() {
   return (
     <div className="space-y-4">
       <PageHeader
-        title="مجمع الرحمة الطبي"
-        subtitle="ملخص اليوم"
+        title={t("home.title")}
+        subtitle={t("home.subtitle")}
       />
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard icon={Users} label="مرضى اليوم" value={stats.patients} />
+        <StatCard icon={Users} label={t("home.stats.patients")} value={stats.patients} />
         <StatCard
           icon={CalendarCheck}
-          label="مواعيد محجوزة"
+          label={t("home.stats.booked")}
           value={stats.booked}
         />
         <StatCard
           icon={Hourglass}
-          label="بالطابور الآن"
+          label={t("home.stats.waiting")}
           value={stats.waiting}
         />
         <StatCard
           icon={Wallet}
-          label="المدفوع فعلًا"
+          label={t("home.stats.collected")}
           value={formatIQD(stats.collected)}
-          hint={`من أصل ${formatIQD(stats.expected)}`}
+          hint={t("home.stats.outOf", { amount: formatIQD(stats.expected) })}
         />
       </div>
 

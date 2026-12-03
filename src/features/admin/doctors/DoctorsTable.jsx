@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Pencil, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,24 +14,25 @@ import EmptyState from "@/components/ui-states/EmptyState";
 import { formatIQD } from "@/lib/utils";
 
 export default function DoctorsTable({ doctors, onEdit, onDelete }) {
+  const { t } = useTranslation("admin");
   return (
     <div className="rounded-lg border bg-card">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead className="text-right w-12">#</TableHead>
-            <TableHead className="text-right">الطبيب</TableHead>
-            <TableHead className="text-right">الكشفية</TableHead>
-            <TableHead className="text-right">الحالة</TableHead>
-            <TableHead className="text-right w-24">إجراءات</TableHead>
+            <TableHead className="text-start w-12">#</TableHead>
+            <TableHead className="text-start">{t("doctors.table.doctor")}</TableHead>
+            <TableHead className="text-start">{t("doctors.table.fee")}</TableHead>
+            <TableHead className="text-start">{t("doctors.table.status")}</TableHead>
+            <TableHead className="text-start w-24">{t("doctors.table.actions")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {doctors.length === 0 && (
             <EmptyState
               colSpan={5}
-              title="لا يوجد أطباء"
-              description="أضف أول طبيب للمجمع."
+              title={t("doctors.table.emptyTitle")}
+              description={t("doctors.table.emptyDesc")}
             />
           )}
           {doctors.map((doctor, index) => (
@@ -43,20 +45,20 @@ export default function DoctorsTable({ doctors, onEdit, onDelete }) {
                 </div>
               </TableCell>
               <TableCell className="text-sm">
-                <div>الكشفية: {formatIQD(doctor.consultationFee)}</div>
+                <div>{t("doctors.table.feeLine", { amount: formatIQD(doctor.consultationFee) })}</div>
                 <div className="text-muted-foreground">
-                  حصة المجمع: {formatIQD(doctor.clinicShare)}
+                  {t("doctors.table.shareLine", { amount: formatIQD(doctor.clinicShare) })}
                 </div>
                 <div className="text-muted-foreground">
-                  المدة: جديد {doctor.newVisitMinutes} د · مراجعة {doctor.followUpMinutes} د
+                  {t("doctors.table.durationLine", { newMin: doctor.newVisitMinutes, followMin: doctor.followUpMinutes })}
                 </div>
               </TableCell>
               <TableCell>
                 {doctor.isActive ? (
-                  <Badge className="bg-success/15 text-success">فعّال</Badge>
+                  <Badge className="bg-success/15 text-success">{t("doctors.status.active")}</Badge>
                 ) : (
                   <Badge className="bg-muted text-muted-foreground">
-                    غير فعّال
+                    {t("doctors.status.inactive")}
                   </Badge>
                 )}
               </TableCell>
@@ -65,7 +67,7 @@ export default function DoctorsTable({ doctors, onEdit, onDelete }) {
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label="تعديل"
+                    aria-label={t("doctors.table.edit")}
                     onClick={() => onEdit(doctor)}
                   >
                     <Pencil className="h-4 w-4" />
@@ -73,7 +75,7 @@ export default function DoctorsTable({ doctors, onEdit, onDelete }) {
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label="حذف"
+                    aria-label={t("doctors.table.delete")}
                     className="text-destructive hover:text-destructive"
                     onClick={() => onDelete(doctor)}
                   >

@@ -1,0 +1,81 @@
+{
+  "appName": "Al-Rahma Medical Complex",
+  "dashboard": "Dashboard",
+  "home": "Home",
+  "language": "Language",
+  "theme": {
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "user": {
+    "name": "Staff name",
+    "viewAs": "View as (demo)",
+    "logout": "Log out"
+  },
+  "roles": {
+    "admin": "Manager",
+    "reception": "Receptionist",
+    "accountant": "Accountant",
+    "lab": "Laboratory",
+    "pharmacy": "Pharmacy"
+  },
+  "nav": {
+    "home": "Home",
+    "doctors": "Doctors",
+    "schedules": "Work schedules",
+    "services": "Services & prices",
+    "settlements": "Doctor payouts",
+    "staff": "Staff & permissions",
+    "audit": "Activity log",
+    "settings": "Policies & settings",
+    "queue": "Queue",
+    "booking": "Book appointment",
+    "appointments": "Appointments",
+    "patients": "Patients",
+    "payments": "Payments",
+    "reports": "Reports",
+    "labRequests": "Lab requests",
+    "prescriptions": "Prescriptions"
+  },
+  "actions": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "save": "Save",
+    "retry": "Try again",
+    "backHome": "Back to home"
+  },
+  "empty": {
+    "title": "No results",
+    "description": "No items were found."
+  },
+  "loading": "Please wait a moment",
+  "error": {
+    "title": "Sorry, something went wrong!",
+    "message": "We couldn't load the requested data. Please try again.",
+    "causes": "Possible causes:",
+    "network": "Internet connection problem",
+    "server": "Server error",
+    "session": "Session expired"
+  },
+  "slots": {
+    "pick": "Choose a doctor and date to see available times.",
+    "noShift": "The doctor has no shift on this day, try another date."
+  },
+  "units": {
+    "iqd": "IQD",
+    "am": "AM",
+    "pm": "PM"
+  },
+  "revenue": {
+    "title": "Revenue: expected vs. collected",
+    "summary": "Collected {{collected}} of {{expected}}",
+    "tooltip": "{{label}}: collected {{collected}} of {{expected}}",
+    "expected": "Expected",
+    "collected": "Actually collected",
+    "periods": {
+      "7": "Last 7 days",
+      "30": "Last 30 days",
+      "months": "Monthly"
+    }
+  }
+}

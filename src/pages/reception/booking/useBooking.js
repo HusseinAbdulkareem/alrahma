@@ -1,3 +1,4 @@
+import i18n from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
 import {
@@ -67,7 +68,7 @@ export function useBooking() {
     }
     const chosen = slots.find((s) => s.time === data.time);
     if (!chosen || chosen.taken) {
-      setErrors({ time: "هذا الموعد انحجز قبل لحظات، اختر موعد ثاني" });
+      setErrors({ time: i18n.t("reception:booking.toast.taken") });
       return;
     }
     setTaken((prev) => [
@@ -76,7 +77,7 @@ export function useBooking() {
     ]);
     setForm((prev) => ({ ...emptyForm, doctorId: prev.doctorId, date: prev.date }));
     setErrors({});
-    toast.success("تم حجز الموعد");
+    toast.success(i18n.t("reception:booking.toast.booked"));
   };
 
   return {

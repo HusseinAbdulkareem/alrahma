@@ -1,25 +1,26 @@
+import i18n from "@/i18n";
 import { z } from "zod";
-import { toErrors } from "@/lib/validation";
+import { msg, toErrors } from "@/lib/validation";
 
 export const genders = [
-  { value: "male", label: "ذكر" },
-  { value: "female", label: "أنثى" },
+  { value: "male", get label() { return i18n.t("reception:patients.gender.male"); } },
+  { value: "female", get label() { return i18n.t("reception:patients.gender.female"); } },
 ];
 
 export const patientSchema = z.object({
-  name: z.string().trim().min(3, "اسم المريض مطلوب (3 أحرف على الأقل)"),
+  name: z.string().trim().min(3, msg("reception:patients.validation.name")),
   phone: z
     .string()
     .trim()
-    .regex(/^07\d{9}$/, "رقم الموبايل غير صحيح، مثال: 07701234567"),
+    .regex(/^07\d{9}$/, msg("reception:patients.validation.phone")),
   gender: z.enum(
     genders.map((g) => g.value),
-    { error: "اختر الجنس" },
+    { error: () => i18n.t("reception:patients.validation.gender") },
   ),
   birthDate: z
     .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, "تاريخ الميلاد مطلوب")
-    .refine((d) => d <= "2026-12-02", "تاريخ الميلاد لا يكون بالمستقبل"),
+    .regex(/^\d{4}-\d{2}-\d{2}$/, msg("reception:patients.validation.birth"))
+    .refine((d) => d <= "2026-12-02", msg("reception:patients.validation.birthFuture")),
 });
 
 export function validatePatient(form, others) {
@@ -33,7 +34,7 @@ export function validatePatient(form, others) {
         p.birthDate === result.data.birthDate,
     );
     if (duplicate) {
-      errors.name = "هذا المريض مسجل مسبقًا بنفس الاسم وتاريخ الميلاد";
+      errors.name = i18n.t("reception:patients.validation.duplicate");
       return { data: null, errors };
     }
     return { data: result.data, errors };

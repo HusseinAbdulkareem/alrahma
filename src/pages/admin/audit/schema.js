@@ -1,15 +1,16 @@
+import i18n from "@/i18n";
 // لا يوجد فورم بهذي الصفحة، فقط أنواع العمليات للفلترة والعرض
 export const actions = [
-  { value: "login", label: "تسجيل دخول", className: "bg-muted text-muted-foreground" },
-  { value: "create", label: "إضافة", className: "bg-success/15 text-success" },
-  { value: "update", label: "تعديل", className: "bg-primary/10 text-primary" },
-  { value: "delete", label: "حذف", className: "bg-destructive/10 text-destructive" },
-  { value: "payment", label: "دفعة / صرف", className: "bg-warning/15 text-warning" },
+  { value: "login", get label() { return i18n.t("admin:audit.actions.login"); }, className: "bg-muted text-muted-foreground" },
+  { value: "create", get label() { return i18n.t("admin:audit.actions.create"); }, className: "bg-success/15 text-success" },
+  { value: "update", get label() { return i18n.t("admin:audit.actions.update"); }, className: "bg-primary/10 text-primary" },
+  { value: "delete", get label() { return i18n.t("admin:audit.actions.delete"); }, className: "bg-destructive/10 text-destructive" },
+  { value: "payment", get label() { return i18n.t("admin:audit.actions.payment"); }, className: "bg-warning/15 text-warning" },
 ];
 
 // سبب السماح للمستخدم بفتح الملف
 export const accessBasis = {
-  appointment: "موعد اليوم",
-  previous: "كشف سابق",
-  manager: "صلاحية المدير",
+  get appointment() { return i18n.t("admin:audit.basis.appointment"); },
+  get previous() { return i18n.t("admin:audit.basis.previous"); },
+  get manager() { return i18n.t("admin:audit.basis.manager"); },
 };
