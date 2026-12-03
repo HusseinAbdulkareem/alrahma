@@ -22,6 +22,7 @@ export default function DoctorsTable({ doctors, onEdit, onDelete }) {
           <TableRow>
             <TableHead className="text-start w-12">#</TableHead>
             <TableHead className="text-start">{t("doctors.table.doctor")}</TableHead>
+            <TableHead className="text-start">{t("common:phone")}</TableHead>
             <TableHead className="text-start">{t("doctors.table.fee")}</TableHead>
             <TableHead className="text-start">{t("doctors.table.status")}</TableHead>
             <TableHead className="text-start w-24">{t("doctors.table.actions")}</TableHead>
@@ -30,7 +31,7 @@ export default function DoctorsTable({ doctors, onEdit, onDelete }) {
         <TableBody>
           {doctors.length === 0 && (
             <EmptyState
-              colSpan={5}
+              colSpan={6}
               title={t("doctors.table.emptyTitle")}
               description={t("doctors.table.emptyDesc")}
             />
@@ -40,9 +41,10 @@ export default function DoctorsTable({ doctors, onEdit, onDelete }) {
               <TableCell className="text-muted-foreground">{index + 1}</TableCell>
               <TableCell>
                 <div className="font-semibold">{doctor.name}</div>
-                <div className="text-xs text-muted-foreground">
-                  {doctor.specialty} · <span dir="ltr">{doctor.phone}</span>
-                </div>
+                <div className="text-xs text-muted-foreground">{doctor.specialty}</div>
+              </TableCell>
+              <TableCell className="whitespace-nowrap text-sm">
+                <span dir="ltr">{doctor.phone}</span>
               </TableCell>
               <TableCell className="text-sm">
                 <div>{t("doctors.table.feeLine", { amount: formatIQD(doctor.consultationFee) })}</div>

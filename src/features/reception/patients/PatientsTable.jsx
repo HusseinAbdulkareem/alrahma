@@ -28,6 +28,7 @@ export default function PatientsTable({ patients, onEdit }) {
           <TableRow>
             <TableHead className="text-start w-12">#</TableHead>
             <TableHead className="text-start">{t("patients.table.patient")}</TableHead>
+            <TableHead className="text-start">{t("common:phone")}</TableHead>
             <TableHead className="text-start">{t("patients.table.gender")}</TableHead>
             <TableHead className="text-start">{t("patients.table.birth")}</TableHead>
             <TableHead className="text-start w-24">{t("patients.table.actions")}</TableHead>
@@ -36,7 +37,7 @@ export default function PatientsTable({ patients, onEdit }) {
         <TableBody>
           {patients.length === 0 && (
             <EmptyState
-              colSpan={5}
+              colSpan={6}
               title={t("patients.table.emptyTitle")}
               description={t("patients.table.emptyDesc")}
             />
@@ -46,9 +47,9 @@ export default function PatientsTable({ patients, onEdit }) {
               <TableCell className="text-muted-foreground">{index + 1}</TableCell>
               <TableCell>
                 <div className="font-semibold">{patient.name}</div>
-                <div className="text-xs text-muted-foreground" dir="ltr">
-                  {patient.phone}
-                </div>
+              </TableCell>
+              <TableCell className="whitespace-nowrap text-sm">
+                <span dir="ltr">{patient.phone}</span>
               </TableCell>
               <TableCell>{genderLabel(patient.gender)}</TableCell>
               <TableCell className="text-sm">

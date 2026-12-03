@@ -24,6 +24,7 @@ export default function StaffTable({ staff, onEdit, onToggleActive, onDelete }) 
           <TableRow>
             <TableHead className="text-start w-12">#</TableHead>
             <TableHead className="text-start">{t("staff.table.member")}</TableHead>
+            <TableHead className="text-start">{t("common:phone")}</TableHead>
             <TableHead className="text-start">{t("staff.table.role")}</TableHead>
             <TableHead className="text-start">{t("staff.table.status")}</TableHead>
             <TableHead className="text-start w-32">{t("staff.table.actions")}</TableHead>
@@ -32,7 +33,7 @@ export default function StaffTable({ staff, onEdit, onToggleActive, onDelete }) 
         <TableBody>
           {staff.length === 0 && (
             <EmptyState
-              colSpan={5}
+              colSpan={6}
               title={t("staff.table.emptyTitle")}
               description={t("staff.table.emptyDesc")}
             />
@@ -42,9 +43,9 @@ export default function StaffTable({ staff, onEdit, onToggleActive, onDelete }) 
               <TableCell className="text-muted-foreground">{index + 1}</TableCell>
               <TableCell>
                 <div className="font-semibold">{member.name}</div>
-                <div className="text-xs text-muted-foreground" dir="ltr">
-                  {member.phone}
-                </div>
+              </TableCell>
+              <TableCell className="whitespace-nowrap text-sm">
+                <span dir="ltr">{member.phone}</span>
               </TableCell>
               <TableCell>
                 <Badge variant="outline">{findRole(member.role)?.label}</Badge>

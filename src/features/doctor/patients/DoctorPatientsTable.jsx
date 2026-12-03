@@ -21,6 +21,7 @@ export default function DoctorPatientsTable({ rows, onOpen }) {
           <TableRow>
             <TableHead className="text-start w-12">#</TableHead>
             <TableHead className="text-start">{t("patients.table.patient")}</TableHead>
+            <TableHead className="text-start">{t("common:phone")}</TableHead>
             <TableHead className="text-start">{t("patients.table.lastVisit")}</TableHead>
             <TableHead className="text-start">{t("patients.table.visits")}</TableHead>
             <TableHead className="text-start w-40">{t("patients.table.action")}</TableHead>
@@ -29,7 +30,7 @@ export default function DoctorPatientsTable({ rows, onOpen }) {
         <TableBody>
           {rows.length === 0 && (
             <EmptyState
-              colSpan={5}
+              colSpan={6}
               title={t("patients.table.emptyTitle")}
               description={t("patients.table.emptyDesc")}
             />
@@ -40,9 +41,11 @@ export default function DoctorPatientsTable({ rows, onOpen }) {
               <TableCell>
                 <div className="font-semibold">{file.name}</div>
                 <div className="text-xs text-muted-foreground">
-                  {t(`gender.${file.gender}`)} · {t("queue.table.age", { age: file.age })} ·{" "}
-                  <span dir="ltr">{file.phone}</span>
+                  {t(`gender.${file.gender}`)} · {t("queue.table.age", { age: file.age })}
                 </div>
+              </TableCell>
+              <TableCell className="whitespace-nowrap text-sm">
+                <span dir="ltr">{file.phone}</span>
               </TableCell>
               <TableCell className="text-sm">
                 {file.lastVisit ? (

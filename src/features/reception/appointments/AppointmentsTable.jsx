@@ -25,6 +25,7 @@ export default function AppointmentsTable({ rows, onReschedule, onCancel }) {
           <TableRow>
             <TableHead className="text-start w-12">#</TableHead>
             <TableHead className="text-start">{t("appointments.table.patient")}</TableHead>
+            <TableHead className="text-start">{t("common:phone")}</TableHead>
             <TableHead className="text-start">{t("appointments.table.doctor")}</TableHead>
             <TableHead className="text-start">{t("appointments.table.appointment")}</TableHead>
             <TableHead className="text-start">{t("appointments.table.paid")}</TableHead>
@@ -35,7 +36,7 @@ export default function AppointmentsTable({ rows, onReschedule, onCancel }) {
         <TableBody>
           {rows.length === 0 && (
             <EmptyState
-              colSpan={7}
+              colSpan={8}
               title={t("appointments.table.emptyTitle")}
               description={t("appointments.table.emptyDesc")}
             />
@@ -48,9 +49,9 @@ export default function AppointmentsTable({ rows, onReschedule, onCancel }) {
                 <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                 <TableCell>
                   <div className="font-semibold">{row.patient}</div>
-                  <div className="text-xs text-muted-foreground" dir="ltr">
-                    {row.phone}
-                  </div>
+                </TableCell>
+                <TableCell className="whitespace-nowrap text-sm">
+                  <span dir="ltr">{row.phone}</span>
                 </TableCell>
                 <TableCell>
                   <div className="text-sm">{row.doctor.name}</div>

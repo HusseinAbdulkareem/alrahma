@@ -23,6 +23,7 @@ export default function InvoicesTable({ rows, onReceive, onRefund, onPrint }) {
           <TableRow>
             <TableHead className="text-start w-12">#</TableHead>
             <TableHead className="text-start">{t("payments.table.patient")}</TableHead>
+            <TableHead className="text-start">{t("common:phone")}</TableHead>
             <TableHead className="text-start">{t("payments.table.items")}</TableHead>
             <TableHead className="text-start">{t("payments.table.total")}</TableHead>
             <TableHead className="text-start">{t("payments.table.paid")}</TableHead>
@@ -34,7 +35,7 @@ export default function InvoicesTable({ rows, onReceive, onRefund, onPrint }) {
         <TableBody>
           {rows.length === 0 && (
             <EmptyState
-              colSpan={8}
+              colSpan={9}
               title={t("payments.table.emptyTitle")}
               description={t("payments.table.emptyDesc")}
             />
@@ -46,9 +47,9 @@ export default function InvoicesTable({ rows, onReceive, onRefund, onPrint }) {
                 <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                 <TableCell>
                   <div className="font-semibold">{row.patient}</div>
-                  <div className="text-xs text-muted-foreground" dir="ltr">
-                    {row.phone}
-                  </div>
+                </TableCell>
+                <TableCell className="whitespace-nowrap text-sm">
+                  <span dir="ltr">{row.phone}</span>
                 </TableCell>
                 <TableCell>
                   <div className="text-sm">{row.doctor.name}</div>
