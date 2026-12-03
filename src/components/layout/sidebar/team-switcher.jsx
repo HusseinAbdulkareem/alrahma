@@ -1,5 +1,5 @@
-import { Stethoscope } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import logo from "@/assets/logo.png";
 import {
   SidebarMenu,
   SidebarMenuButton,
@@ -12,9 +12,11 @@ export function TeamSwitcher() {
     <SidebarMenu>
       <SidebarMenuItem>
         <SidebarMenuButton size="lg" className="h-14 cursor-default hover:bg-transparent active:bg-transparent">
-          <div className="flex aspect-square size-9 shrink-0 items-center justify-center rounded-xl bg-sidebar-primary shadow-sm text-sidebar-primary-foreground">
-            <Stethoscope className="size-5" />
-          </div>
+          <img
+            src={logo}
+            alt=""
+            className="size-10 shrink-0 rounded-full group-data-[collapsible=icon]:size-8"
+          />
           <div className="grid flex-1 text-start text-sm leading-tight">
             <span className="truncate text-[15px] font-bold">{t("appName")}</span>
             <span className="truncate text-xs text-muted-foreground">{t("dashboard")}</span>

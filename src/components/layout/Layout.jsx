@@ -3,7 +3,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import AppShell from "@/components/layout/AppShell";
 import useHandleRoutes from "@/app/router";
 import { useTranslation } from "react-i18next";
-import PageSkeleton from "@/components/ui-states/PageSkeleton";
+import PageLoader from "@/components/ui-states/PageLoader";
 
 function Layout() {
   const routes = useHandleRoutes();
@@ -12,7 +12,7 @@ function Layout() {
   return (
     <AppShell>
       <div className="p-6" dir={i18n.dir()}>
-        <Suspense fallback={<PageSkeleton />}>
+        <Suspense fallback={<PageLoader />}>
           <Routes>
             {routes.map((route) => (
               <Route

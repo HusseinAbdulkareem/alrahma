@@ -68,6 +68,15 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
       },
+      keyframes: {
+        "loading-bar": {
+          "0%": { transform: "translateX(-100%)" },
+          "100%": { transform: "translateX(350%)" },
+        },
+      },
+      animation: {
+        "loading-bar": "loading-bar 1.4s ease-in-out infinite",
+      },
     },
   },
   plugins: [require("tailwindcss-animate")],
