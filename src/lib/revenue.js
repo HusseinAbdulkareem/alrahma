@@ -1,60 +1,66 @@
 import i18n from "@/i18n";
+import { TODAY, revenueDaily, revenueMonthly } from "@/data";
 
-// بيانات الإيراد (دمي داتا، تنحذف لما يجهز الباك إند) مشتركة بين رئيسية المدير وتقارير المحاسب
+// الإيراد: التاريخ من db.json واليوم الحالي من فواتير اليوم، مشترك بين رئيسية المدير وتقارير المحاسب
 export const REVENUE_PERIODS = [
   { value: "7", days: 7 },
   { value: "30", days: 30 },
   { value: "months" },
 ];
 
-const TODAY = new Date("2026-12-02T12:00:00");
 const FRIDAY = 5; // عطلة المجمع
+const DAY_MS = 864e5;
 
-// آخر 30 يوم (الأقدم أولًا): المتوقع = حجوزات اليوم، المدفوع = اللي انقبض فعلًا
-const pastDays = Array.from({ length: 30 }, (_, i) => {
-  const offset = 29 - i;
-  const date = new Date(TODAY);
-  date.setDate(TODAY.getDate() - offset);
-  const expected = 1100000 + ((offset * 7) % 9) * 45000;
-  return {
-    offset,
-    day: date.getDay(),
-    label: `${String(date.getDate()).padStart(2, "0")}/${String(date.getMonth() + 1).padStart(2, "0")}`,
-    expected,
-    collected: expected - ((offset * 5) % 7) * 20000,
-  };
-}).filter((d) => d.day !== FRIDAY);
+const label = (date) =>
+  `${String(date.getDate()).padStart(2, "0")}/${String(date.getMonth() + 1).padStart(2, "0")}`;
+const noon = (iso) => new Date(`${iso}T12:00:00`);
 
-// آخر 6 شهور (الأحدث = الشهر الحالي لحد اليوم)
-const pastMonths = [
-  { month: 6, expected: 29800000, collected: 28100000 },
-  { month: 7, expected: 31200000, collected: 29900000 },
-  { month: 8, expected: 30500000, collected: 29400000 },
-  { month: 9, expected: 32400000, collected: 31000000 },
-  { month: 10, expected: 33100000, collected: 31700000 },
-  { month: 11, expected: 2400000, collected: 2200000 },
-];
+// الأيام السابقة من db.json (الأقدم أولًا) مع بعدها عن اليوم بالأيام
+const pastDays = revenueDaily
+  .map((d) => ({
+    ...d,
+    offset: Math.round((noon(TODAY) - noon(d.date)) / DAY_MS),
+    label: label(noon(d.date)),
+  }))
+  .filter((d) => noon(d.date).getDay() !== FRIDAY);
 
 const sum = (rows, key) => rows.reduce((total, row) => total + row[key], 0);
 
-// today: إجمالي اليوم الحالي { expected, collected } ينحط مكان آخر يوم بالسلسلة
+// today: إجمالي اليوم الحالي { expected, collected } من فواتير اليوم
 export function buildRevenueSeries(periodValue, today) {
+  const todayPoint = {
+    label: label(noon(TODAY)),
+    expected: today.expected,
+    collected: today.collected,
+  };
+
   if (periodValue === "months") {
     // اسم الشهر حسب اللغة الحالية (عراقي بالعربي: تموز، آب، ...)
     const locale = i18n.language === "ar" ? "ar-IQ-u-nu-latn" : "en-US";
-    return pastMonths.map(({ month, ...rest }) => ({
+    const monthLabel = (month) =>
+      new Date(`${month}-01T12:00:00`).toLocaleDateString(locale, { month: "long" });
+
+    // الشهر الحالي = أيامه السابقة + اليوم
+    const currentMonth = TODAY.slice(0, 7);
+    const monthDays = revenueDaily.filter((d) => d.date.startsWith(currentMonth));
+    const current = {
+      month: currentMonth,
+      expected: sum(monthDays, "expected") + today.expected,
+      collected: sum(monthDays, "collected") + today.collected,
+    };
+    return [...revenueMonthly, current].map(({ month, ...rest }) => ({
       ...rest,
-      label: new Date(2026, month, 1).toLocaleDateString(locale, { month: "long" }),
+      label: monthLabel(month),
     }));
   }
+
   const period = REVENUE_PERIODS.find((p) => p.value === periodValue);
-  return pastDays
-    .filter((d) => d.offset < period.days)
-    .map((d) =>
-      d.offset === 0
-        ? { label: d.label, expected: today.expected, collected: today.collected }
-        : { label: d.label, expected: d.expected, collected: d.collected },
-    );
+  return [
+    ...pastDays
+      .filter((d) => d.offset >= 1 && d.offset < period.days)
+      .map((d) => ({ label: d.label, expected: d.expected, collected: d.collected })),
+    todayPoint,
+  ];
 }
 
 export const sumRevenue = (series, key) => sum(series, key);

@@ -13,7 +13,8 @@ import PageHeader from "@/components/shared/PageHeader";
 import FormField from "@/components/shared/FormField";
 import SlotPicker from "@/components/shared/SlotPicker";
 import { formatIQD } from "@/lib/utils";
-import { TODAY, visitTypes } from "./schema";
+import { TODAY } from "@/data";
+import { visitTypes } from "./schema";
 import { useBooking } from "./useBooking";
 
 export default function BookingPage() {

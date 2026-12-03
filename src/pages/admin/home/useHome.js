@@ -1,24 +1,42 @@
 import { useState } from "react";
+import {
+  doctors,
+  initialTickets,
+  invoiceOfAppointment,
+  paidOf,
+  patients,
+  totalOf,
+} from "@/data";
 import { REVENUE_PERIODS, buildRevenueSeries } from "@/lib/revenue";
 
-// الدمي داتا (تنحذف لما يجهز الباك إند)
-const todayRows = [
-  { id: 1, doctor: "د. أحمد الكربلائي", patients: 14, booked: 18, waiting: 3, expected: 350000, collected: 325000 },
-  { id: 2, doctor: "د. سارة الحسيني", patients: 17, booked: 23, waiting: 3, expected: 340000, collected: 320000 },
-  { id: 3, doctor: "د. علي الموسوي", patients: 9, booked: 12, waiting: 4, expected: 300000, collected: 270000 },
-];
+// اليوم حسب الطبيب: من طابور اليوم وفواتير مواعيده
+const todayRows = () =>
+  doctors.map((doctor) => {
+    const tickets = initialTickets.filter((t) => t.doctorId === doctor.id);
+    const invoices = tickets
+      .map((t) => invoiceOfAppointment(t.appointmentId))
+      .filter(Boolean);
+    return {
+      id: doctor.id,
+      doctor: doctor.name,
+      patients: tickets.filter((t) => ["waiting", "inConsult", "done"].includes(t.status)).length,
+      booked: tickets.length,
+      waiting: tickets.filter((t) => t.status === "waiting").length,
+      expected: invoices.reduce((total, i) => total + totalOf(i), 0),
+      collected: invoices.reduce((total, i) => total + paidOf(i.id), 0),
+    };
+  });
 
-const noShowPatients = [
-  { id: 1, name: "حسين علي", phone: "07701112233", missed: 4 },
-  { id: 2, name: "زينب كاظم", phone: "07802223344", missed: 3 },
-  { id: 3, name: "محمد جاسم", phone: "07903334455", missed: 3 },
-  { id: 4, name: "فاطمة حسن", phone: "07714445566", missed: 2 },
-];
+// الأكثر غيابًا: من عدّاد الغياب بملف المريض
+const noShowPatients = patients
+  .filter((p) => p.noShowCount >= 2)
+  .sort((a, b) => b.noShowCount - a.noShowCount)
+  .map((p) => ({ id: p.id, name: p.name, phone: p.phone, missed: p.noShowCount }));
 
 const sum = (rows, key) => rows.reduce((total, row) => total + row[key], 0);
 
 export function useHome() {
-  const rows = todayRows;
+  const rows = todayRows();
   const [revenuePeriod, setRevenuePeriod] = useState(REVENUE_PERIODS[0].value);
 
   const stats = {

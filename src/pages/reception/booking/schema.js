@@ -1,8 +1,8 @@
 import i18n from "@/i18n";
 import { z } from "zod";
+import { TODAY } from "@/data";
 import { msg, toErrors } from "@/lib/validation";
 
-export const TODAY = "2026-12-02";
 export const visitTypes = [
   { value: "new", get label() { return i18n.t("reception:booking.visitTypes.new"); } },
   { value: "followUp", get label() { return i18n.t("reception:booking.visitTypes.followUp"); } },

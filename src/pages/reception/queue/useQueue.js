@@ -1,24 +1,14 @@
 import i18n from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
-import { initialPatients } from "@/pages/reception/patients/usePatients";
+import {
+  doctors as allDoctors,
+  initialTickets,
+  patients as allPatients,
+} from "@/data";
 
-// الدمي داتا (تنحذف لما يجهز الباك إند)
-export const doctors = [
-  { id: 1, name: "د. أحمد الكربلائي", fee: 25000 },
-  { id: 2, name: "د. سارة الحسيني", fee: 20000 },
-  { id: 3, name: "د. علي الموسوي", fee: 30000 },
-];
-
-export const initialTickets = [
-  { id: 1, patient: "محمد جاسم", doctorId: 1, time: "09:00", status: "inConsult", arrivedAt: "08:50", paid: true },
-  { id: 2, patient: "زينب كاظم", doctorId: 1, time: "09:15", status: "waiting", arrivedAt: "09:05", paid: true },
-  { id: 3, patient: "فاطمة حسن", doctorId: 2, time: "09:30", status: "waiting", arrivedAt: "09:25", paid: false },
-  { id: 4, patient: "حسين علي", doctorId: 1, time: "09:30", status: "booked", arrivedAt: null, paid: false },
-  { id: 5, patient: "علي حسن", doctorId: 3, time: "10:00", status: "booked", arrivedAt: null, paid: false },
-  { id: 6, patient: "سارة محمود", doctorId: 2, time: "08:30", status: "done", arrivedAt: "08:20", paid: true },
-  { id: 7, patient: "كرار حيدر", doctorId: 3, time: "08:45", status: "noShow", arrivedAt: null, paid: false },
-];
+// الطبيب بالطابور: الاسم والكشفية من جدول الأطباء
+const doctors = allDoctors.map((d) => ({ id: d.id, name: d.name, fee: d.consultationFee }));
 
 const ALL = "all";
 const groupOrder = { inConsult: 0, waiting: 1, booked: 2, done: 3, noShow: 4 };
@@ -86,11 +76,13 @@ export function useQueue() {
   const openWalkIn = () => setWalkInOpen(true);
   const closeWalkIn = () => setWalkInOpen(false);
   const saveWalkIn = (data) => {
-    const patient = initialPatients.find((p) => p.id === Number(data.patientId));
+    const patient = allPatients.find((p) => p.id === Number(data.patientId));
     setTickets((prev) => [
       ...prev,
       {
         id: Date.now(),
+        appointmentId: null,
+        patientId: patient.id,
         patient: patient.name,
         doctorId: Number(data.doctorId),
         time: null,
@@ -106,7 +98,7 @@ export function useQueue() {
   return {
     ALL,
     doctors,
-    patients: initialPatients,
+    patients: allPatients,
     doctorFilter,
     setDoctorFilter,
     rows,

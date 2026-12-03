@@ -1,31 +1,24 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import i18n from "@/i18n";
-import { ageFrom } from "@/lib/utils";
-import { TODAY } from "@/pages/reception/booking/schema";
-import { initialPatients } from "@/pages/reception/patients/usePatients";
-import { initialTickets } from "@/pages/reception/queue/useQueue";
-import { tests } from "@/pages/lab/requests/useLabRequests";
+import {
+  TODAY,
+  ageOfPatient,
+  doctorById,
+  initialTickets,
+  patientById,
+  tests,
+  visits as seedVisits,
+} from "@/data";
 
-// الدمي داتا (تنحذف لما يجهز الباك إند): الطبيب الحالي والكشوفات السابقة
+// الطبيب الحالي (لحد ما يرتبط الدخول بالباك إند)
 export const CURRENT_DOCTOR_ID = 1;
-
-export const initialHistory = {
-  "محمد جاسم": [
-    { id: 1, date: "2026-10-15", diagnosis: "ارتفاع سكر الدم", notes: "متابعة بعد شهر مع تحليل سكر" },
-    { id: 2, date: "2026-07-02", diagnosis: "التهاب معدة", notes: "" },
-  ],
-  "زينب كاظم": [{ id: 3, date: "2026-09-20", diagnosis: "التهاب لوزتين", notes: "" }],
-  "حسين علي": [
-    { id: 4, date: "2026-10-15", diagnosis: "ألم أسفل الظهر", notes: "علاج فيزيائي وراحة أسبوعين" },
-  ],
-};
 
 const order = { inConsult: 0, waiting: 1, booked: 2, done: 3 };
 
 export function useDoctorQueue() {
   const [tickets, setTickets] = useState(initialTickets);
-  const [history, setHistory] = useState(initialHistory);
+  const [visits, setVisits] = useState(seedVisits);
   const [consultId, setConsultId] = useState(null);
 
   const mine = tickets.filter(
@@ -35,12 +28,8 @@ export function useDoctorQueue() {
 
   const rows = mine
     .map((t) => {
-      const patient = initialPatients.find((p) => p.name === t.patient);
-      return {
-        ...t,
-        gender: patient?.gender,
-        age: patient ? ageFrom(patient.birthDate, TODAY) : null,
-      };
+      const patient = patientById(t.patientId);
+      return { ...t, gender: patient.gender, age: ageOfPatient(patient) };
     })
     .sort((a, b) =>
       order[a.status] !== order[b.status]
@@ -66,13 +55,19 @@ export function useDoctorQueue() {
 
   const finishConsult = (data) => {
     update(target.id, { status: "done" });
-    setHistory((prev) => ({
+    setVisits((prev) => [
+      {
+        id: Date.now(),
+        patientId: target.patientId,
+        patient: target.patient,
+        doctorId: CURRENT_DOCTOR_ID,
+        doctor: doctorById(CURRENT_DOCTOR_ID).name,
+        date: TODAY,
+        diagnosis: data.diagnosis,
+        notes: data.notes,
+      },
       ...prev,
-      [target.patient]: [
-        { id: Date.now(), date: TODAY, diagnosis: data.diagnosis, notes: data.notes },
-        ...(prev[target.patient] ?? []),
-      ],
-    }));
+    ]);
     setConsultId(null);
     toast.success(i18n.t("doctor:toast.finished", { patient: target.patient }));
     if (data.items.length) toast.info(i18n.t("doctor:toast.toPharmacy", { count: data.items.length }));
@@ -88,7 +83,11 @@ export function useDoctorQueue() {
     target,
     closeConsult,
     finishConsult,
-    history: target ? history[target.patient] ?? [] : [],
+    history: target
+      ? visits
+          .filter((v) => v.patientId === target.patientId)
+          .sort((a, b) => b.date.localeCompare(a.date))
+      : [],
     tests,
   };
 }

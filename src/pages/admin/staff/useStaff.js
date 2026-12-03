@@ -1,17 +1,10 @@
 import i18n from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
-
-// الدمي داتا (تنحذف لما يجهز الباك إند)
-const initialStaff = [
-  { id: 1, name: "زينب حسن", phone: "07711112222", role: "reception", isActive: true },
-  { id: 2, name: "مصطفى كاظم", phone: "07722223333", role: "lab", isActive: true },
-  { id: 3, name: "نور الهدى علي", phone: "07733334444", role: "pharmacy", isActive: true },
-  { id: 4, name: "حيدر جاسم", phone: "07744445555", role: "accountant", isActive: false },
-];
+import { staff as seedStaff } from "@/data";
 
 export function useStaff() {
-  const [staff, setStaff] = useState(initialStaff);
+  const [staff, setStaff] = useState(seedStaff);
   const [formOpen, setFormOpen] = useState(false);
   const [editTarget, setEditTarget] = useState(null); // null = إضافة
   const [deleteTarget, setDeleteTarget] = useState(null);

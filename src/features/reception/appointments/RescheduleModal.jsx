@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import FormField from "@/components/shared/FormField";
 import SlotPicker from "@/components/shared/SlotPicker";
-import { TODAY } from "@/pages/reception/booking/schema";
+import { TODAY } from "@/data";
 import { validateReschedule } from "@/pages/reception/appointments/schema";
 
 function RescheduleForm({ appointment, getSlots, onClose, onSubmit }) {

@@ -1,18 +1,10 @@
 import i18n from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
-
-// الدمي داتا (تنحذف لما يجهز الباك إند)
-const initialServices = [
-  { id: 1, name: "تحليل سكر", category: "analysis", price: 5000, currency: "IQD", isActive: true },
-  { id: 2, name: "تحليل دم شامل (CBC)", category: "analysis", price: 10000, currency: "IQD", isActive: true },
-  { id: 3, name: "أشعة سينية - صدر", category: "xray", price: 15000, currency: "IQD", isActive: true },
-  { id: 4, name: "تصوير بالموجات فوق الصوتية", category: "xray", price: 20, currency: "USD", isActive: true },
-  { id: 5, name: "خياطة جرح صغير", category: "procedure", price: 25000, currency: "IQD", isActive: false },
-];
+import { services as seedServices } from "@/data";
 
 export function useServices() {
-  const [services, setServices] = useState(initialServices);
+  const [services, setServices] = useState(seedServices);
   const [formOpen, setFormOpen] = useState(false);
   const [editTarget, setEditTarget] = useState(null); // null = إضافة
   const [deleteTarget, setDeleteTarget] = useState(null);

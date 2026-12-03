@@ -1,23 +1,14 @@
 import i18n from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
+import { policies } from "@/data";
 import { validatePolicies } from "./schema";
-
-// الدمي داتا (تنحذف لما يجهز الباك إند)
-export const initialPolicies = {
-  bookingAheadDays: 14,
-  cancelWindowHours: 2,
-  noShowLimit: 3,
-  noShowBlockDays: 30,
-  depositAmount: 5000,
-  prescriptionValidityDays: 30,
-};
 
 const toForm = (policies) =>
   Object.fromEntries(Object.entries(policies).map(([k, v]) => [k, String(v)]));
 
 export function useSettings() {
-  const [saved, setSaved] = useState(toForm(initialPolicies));
+  const [saved, setSaved] = useState(toForm(policies));
   const [form, setForm] = useState(saved);
   const [errors, setErrors] = useState({});
 

@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/select";
 import FormField from "@/components/shared/FormField";
 import NumberInput from "@/components/shared/NumberInput";
-import { TODAY } from "@/pages/reception/booking/schema";
+import { TODAY } from "@/data";
 import {
   absenceKinds,
   validateAbsence,

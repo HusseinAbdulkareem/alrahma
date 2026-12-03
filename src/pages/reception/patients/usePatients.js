@@ -1,18 +1,10 @@
 import i18n from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
-
-// الدمي داتا (تنحذف لما يجهز الباك إند)
-export const initialPatients = [
-  { id: 1, name: "حسين علي", phone: "07701112233", gender: "male", birthDate: "1988-03-14" },
-  { id: 2, name: "زينب كاظم", phone: "07802223344", gender: "female", birthDate: "1995-07-02" },
-  { id: 3, name: "محمد جاسم", phone: "07903334455", gender: "male", birthDate: "1972-11-25" },
-  { id: 4, name: "فاطمة حسن", phone: "07714445566", gender: "female", birthDate: "2015-01-30" },
-  { id: 5, name: "علي حسن", phone: "07714445566", gender: "male", birthDate: "2018-09-09" },
-];
+import { patients as seedPatients } from "@/data";
 
 export function usePatients() {
-  const [patients, setPatients] = useState(initialPatients);
+  const [patients, setPatients] = useState(seedPatients);
   const [search, setSearch] = useState("");
   const [formOpen, setFormOpen] = useState(false);
   const [editTarget, setEditTarget] = useState(null); // null = إضافة

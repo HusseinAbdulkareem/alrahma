@@ -96,6 +96,7 @@ function ConsultationForm({ history, tests, onClose, onSubmit }) {
                       {formatDate(visit.date)}
                     </span>
                     <span className="font-semibold">{visit.diagnosis}</span>
+                    <span className="text-xs text-muted-foreground">· {visit.doctor}</span>
                   </div>
                   {visit.notes && (
                     <div className="text-xs text-muted-foreground">{visit.notes}</div>

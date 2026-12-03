@@ -1,7 +1,8 @@
 import i18n from "@/i18n";
 import { z } from "zod";
 import { msg, toErrors } from "@/lib/validation";
-import { TODAY, visitTypes } from "@/pages/reception/booking/schema";
+import { TODAY } from "@/data";
+import { visitTypes } from "@/pages/reception/booking/schema";
 
 export { visitTypes };
 
