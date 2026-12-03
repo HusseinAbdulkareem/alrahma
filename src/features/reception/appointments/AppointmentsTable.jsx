@@ -10,15 +10,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
-import { formatIQD, formatTime } from "@/lib/utils";
+import { formatDate, formatIQD, formatTime } from "@/lib/utils";
 import { statuses, visitTypes } from "@/pages/reception/appointments/schema";
 
 const visitLabel = (value) => visitTypes.find((v) => v.value === value)?.label;
-
-const formatDate = (iso) => {
-  const [year, month, day] = iso.split("-");
-  return `${day}/${month}/${year}`;
-};
 
 export default function AppointmentsTable({ rows, onReschedule, onCancel }) {
   return (

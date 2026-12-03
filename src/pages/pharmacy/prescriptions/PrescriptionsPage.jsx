@@ -35,7 +35,7 @@ export default function PrescriptionsPage() {
         title="الوصفات"
         subtitle="استلام الوصفات وتسجيل الأدوية المصروفة"
         action={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Input
               className="w-56"
               placeholder="ابحث باسم المريض أو رقم الوصفة"

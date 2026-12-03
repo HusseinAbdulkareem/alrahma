@@ -49,7 +49,7 @@ export default function LabRequestsPage() {
         title="طلبات التحاليل"
         subtitle="استلام الطلبات وإدخال النتائج وتأكيدها"
         action={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button onClick={openNew}>
               <Plus className="h-4 w-4 ml-2" />
               طلب جديد

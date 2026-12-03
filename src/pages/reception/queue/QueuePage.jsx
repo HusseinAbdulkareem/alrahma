@@ -40,7 +40,7 @@ export default function QueuePage() {
         title="الطابور"
         subtitle="مراجعو اليوم حسب الدور"
         action={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Select value={doctorFilter} onValueChange={setDoctorFilter}>
               <SelectTrigger className="w-48" dir="rtl" aria-label="الطبيب">
                 <SelectValue />

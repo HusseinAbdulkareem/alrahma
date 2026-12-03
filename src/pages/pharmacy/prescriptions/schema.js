@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { toErrors } from "@/lib/validation";
 
 export const statuses = {
   ready: { label: "بانتظار الصرف", className: "bg-warning/15 text-warning" },
@@ -33,10 +34,5 @@ export function validateDispense(form, items) {
   const result = schema.safeParse(form);
   if (result.success) return { data: result.data, errors: {} };
 
-  const errors = {};
-  for (const issue of result.error.issues) {
-    const field = issue.path[0];
-    if (!errors[field]) errors[field] = issue.message;
-  }
-  return { data: null, errors };
+  return { data: null, errors: toErrors(result.error.issues) };
 }

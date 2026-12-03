@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { toErrors } from "@/lib/validation";
 
 export const roles = [
   { value: "reception", label: "الاستقبال", hint: "الحجز وقائمة الانتظار" },
@@ -34,10 +35,5 @@ export function validateStaff(form, isEdit) {
   const result = (isEdit ? editSchema : createSchema).safeParse(form);
   if (result.success) return { data: result.data, errors: {} };
 
-  const errors = {};
-  for (const issue of result.error.issues) {
-    const field = issue.path[0];
-    if (!errors[field]) errors[field] = issue.message;
-  }
-  return { data: null, errors };
+  return { data: null, errors: toErrors(result.error.issues) };
 }

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { toErrors } from "@/lib/validation";
 import { TODAY, visitTypes } from "@/pages/reception/booking/schema";
 
 export { visitTypes };
@@ -38,15 +39,6 @@ export const absenceSchema = z
     path: ["minutes"],
     message: "اكتب مدة التأخير بالدقائق",
   });
-
-const toErrors = (issues) => {
-  const errors = {};
-  for (const issue of issues) {
-    const field = issue.path[0];
-    if (!errors[field]) errors[field] = issue.message;
-  }
-  return errors;
-};
 
 export function validateReschedule(form) {
   const result = rescheduleSchema.safeParse(form);

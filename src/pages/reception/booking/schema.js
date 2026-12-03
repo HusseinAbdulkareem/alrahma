@@ -1,7 +1,7 @@
 import { z } from "zod";
+import { toErrors } from "@/lib/validation";
 
-export const TODAY = "2026-12-02"; // تجريبي لحد ما يجي تاريخ اليوم الحقيقي
-
+export const TODAY = "2026-12-02";
 export const visitTypes = [
   { value: "new", label: "كشف جديد" },
   { value: "followUp", label: "مراجعة" },
@@ -25,10 +25,5 @@ export function validateBooking(form) {
   const result = bookingSchema.safeParse(form);
   if (result.success) return { data: result.data, errors: {} };
 
-  const errors = {};
-  for (const issue of result.error.issues) {
-    const field = issue.path[0];
-    if (!errors[field]) errors[field] = issue.message;
-  }
-  return { data: null, errors };
+  return { data: null, errors: toErrors(result.error.issues) };
 }

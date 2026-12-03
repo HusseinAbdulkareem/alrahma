@@ -10,12 +10,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
-import { formatIQD } from "@/lib/utils";
-
-const formatDate = (iso) => {
-  const [year, month, day] = iso.split("-");
-  return `${day}/${month}/${year}`;
-};
+import { formatDate, formatIQD } from "@/lib/utils";
 
 export default function SettlementsTable({ rows, onPay }) {
   return (

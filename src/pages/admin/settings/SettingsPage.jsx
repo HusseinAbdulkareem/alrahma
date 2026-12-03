@@ -14,7 +14,7 @@ export default function SettingsPage() {
         title="السياسات والإعدادات"
         subtitle="قواعد الحجز والإلغاء والغياب والدفع والوصفات"
         action={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button type="button" variant="outline" disabled={!isDirty} onClick={reset}>
               تراجع
             </Button>

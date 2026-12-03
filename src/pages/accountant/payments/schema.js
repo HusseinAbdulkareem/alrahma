@@ -1,19 +1,11 @@
 import { z } from "zod";
+import { toErrors } from "@/lib/validation";
 import { formatIQD } from "@/lib/utils";
 
 export const invoiceStatuses = {
   unpaid: { label: "غير مدفوع", className: "bg-muted text-muted-foreground" },
   partial: { label: "مدفوع جزئيًا", className: "bg-warning/15 text-warning" },
   paid: { label: "مدفوع", className: "bg-success/15 text-success" },
-};
-
-const toErrors = (issues) => {
-  const errors = {};
-  for (const issue of issues) {
-    const field = issue.path[0];
-    if (!errors[field]) errors[field] = issue.message;
-  }
-  return errors;
 };
 
 // ── استلام دفعة / استرجاع ─────────────────────────

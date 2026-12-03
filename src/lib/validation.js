@@ -1,0 +1,9 @@
+// يحوّل أخطاء Zod إلى { اسم_الحقل: أول رسالة خطأ }
+export const toErrors = (issues) => {
+  const errors = {};
+  for (const issue of issues) {
+    const field = issue.path[0];
+    if (!errors[field]) errors[field] = issue.message;
+  }
+  return errors;
+};

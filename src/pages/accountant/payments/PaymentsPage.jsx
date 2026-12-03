@@ -41,7 +41,7 @@ export default function PaymentsPage() {
         title="المدفوعات"
         subtitle="استلام الكشفيات والاسترجاع وطباعة الوصولات"
         action={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Input
               className="w-56"
               placeholder="ابحث باسم المريض"

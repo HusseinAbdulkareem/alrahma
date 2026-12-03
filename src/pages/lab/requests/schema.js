@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { toErrors } from "@/lib/validation";
 
 export const statuses = {
   pending: { label: "بانتظار النتيجة", className: "bg-muted text-muted-foreground" },
@@ -8,15 +9,6 @@ export const statuses = {
 
 export const MAX_FILE_MB = 10;
 export const FILE_ACCEPT = ".pdf,.jpg,.jpeg,.png";
-
-const toErrors = (issues) => {
-  const errors = {};
-  for (const issue of issues) {
-    const field = issue.path[0];
-    if (!errors[field]) errors[field] = issue.message;
-  }
-  return errors;
-};
 
 // النتيجة رقم (مثل السكر) أو ملف PDF / صورة (مثل الأشعة)
 // isEdit: تعديل نتيجة مدخلة سابقًا، فالسبب إجباري ويتسجل بالسجل

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { toErrors } from "@/lib/validation";
 
 // الأسبوع العراقي يبدأ من السبت
 export const days = [
@@ -27,15 +28,6 @@ export const scheduleSchema = z
     path: ["to"],
     message: "وقت النهاية لازم يكون بعد البداية",
   });
-
-const toErrors = (issues) => {
-  const errors = {};
-  for (const issue of issues) {
-    const field = issue.path[0];
-    if (!errors[field]) errors[field] = issue.message;
-  }
-  return errors;
-};
 
 // others: دوام نفس الطبيب بدون السجل اللي يتعدل
 export function validateSchedule(form, others) {

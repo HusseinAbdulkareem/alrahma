@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { toErrors } from "@/lib/validation";
 
 export const genders = [
   { value: "male", label: "ذكر" },
@@ -21,8 +22,6 @@ export const patientSchema = z.object({
     .refine((d) => d <= "2026-12-02", "تاريخ الميلاد لا يكون بالمستقبل"),
 });
 
-// ملف واحد لكل شخص: نفس الاسم + نفس تاريخ الميلاد = مسجل مسبقًا
-// (الموبايل ممكن يتكرر لأن أفراد العائلة يشتركون بنفس الرقم)
 export function validatePatient(form, others) {
   const result = patientSchema.safeParse(form);
   const errors = {};
@@ -40,9 +39,5 @@ export function validatePatient(form, others) {
     return { data: result.data, errors };
   }
 
-  for (const issue of result.error.issues) {
-    const field = issue.path[0];
-    if (!errors[field]) errors[field] = issue.message;
-  }
-  return { data: null, errors };
+  return { data: null, errors: toErrors(result.error.issues) };
 }

@@ -26,4 +26,14 @@ export default defineConfig([
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
     },
   },
+  {
+    // ملفات shadcn/ui والـ Context/Theme تصدّر مكوّن مع hook أو ثابت بنفس الملف،
+    // وهذا يأثر بس على الـ hot reload وقت التطوير، فنطفي التحذير لهذي الملفات بس
+    files: [
+      'src/components/ui/**',
+      'src/components/layout/theme-provider.jsx',
+      'src/hooks/Context.jsx',
+    ],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
 ])
