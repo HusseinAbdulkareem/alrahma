@@ -25,6 +25,37 @@
       "emptyDesc": "There are no patients in the queue today."
     }
   },
+  "patients": {
+    "title": "Patient files",
+    "total": "{{count}} patients under your care",
+    "search": "Search by patient name or phone",
+    "searchLabel": "Search patients",
+    "table": {
+      "patient": "Patient",
+      "lastVisit": "Last visit",
+      "visits": "Visits",
+      "action": "File",
+      "openFile": "Open file",
+      "noVisit": "None",
+      "emptyTitle": "No patients",
+      "emptyDesc": "Change the search to show other patients."
+    },
+    "file": {
+      "title": "{{patient}}'s file",
+      "visits": "Previous visits",
+      "noVisits": "No previous visits.",
+      "prescriptions": "Prescriptions",
+      "noPrescriptions": "No prescriptions.",
+      "prescriptionNo": "Prescription #{{id}}",
+      "dispensed": "Dispensed",
+      "notDispensed": "Not dispensed",
+      "qty": "Qty {{qty}}",
+      "labs": "Tests and imaging",
+      "noLabs": "No tests requested.",
+      "result": "Result: {{value}}",
+      "close": "Close"
+    }
+  },
   "consult": {
     "title": "Consultation: {{patient}}",
     "description": "Enter the diagnosis, prescription and requested tests, then finish the consultation.",

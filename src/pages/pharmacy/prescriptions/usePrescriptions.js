@@ -10,7 +10,7 @@ const CURRENT_USER = "نور الهدى علي";
 // مدة صلاحية الوصفة بالأيام من صفحة السياسات
 const EXPIRY_DAYS = initialPolicies.prescriptionValidityDays;
 
-const initialPrescriptions = [
+export const initialPrescriptions = [
   {
     id: 1042, patient: "فاطمة حسن", gender: "female", age: 11, doctor: "د. سارة الحسيني", issuedAt: "2026-12-01T10:05",
     items: [

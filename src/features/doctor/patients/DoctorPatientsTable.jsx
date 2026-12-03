@@ -1,0 +1,67 @@
+import { useTranslation } from "react-i18next";
+import { FolderOpen } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import EmptyState from "@/components/ui-states/EmptyState";
+import { formatDate } from "@/lib/utils";
+
+export default function DoctorPatientsTable({ rows, onOpen }) {
+  const { t } = useTranslation("doctor");
+  return (
+    <div className="rounded-lg border bg-card">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead className="text-start w-12">#</TableHead>
+            <TableHead className="text-start">{t("patients.table.patient")}</TableHead>
+            <TableHead className="text-start">{t("patients.table.lastVisit")}</TableHead>
+            <TableHead className="text-start">{t("patients.table.visits")}</TableHead>
+            <TableHead className="text-start w-40">{t("patients.table.action")}</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.length === 0 && (
+            <EmptyState
+              colSpan={5}
+              title={t("patients.table.emptyTitle")}
+              description={t("patients.table.emptyDesc")}
+            />
+          )}
+          {rows.map((file, index) => (
+            <TableRow key={file.id}>
+              <TableCell className="text-muted-foreground">{index + 1}</TableCell>
+              <TableCell>
+                <div className="font-semibold">{file.name}</div>
+                <div className="text-xs text-muted-foreground">
+                  {t(`gender.${file.gender}`)} · {t("queue.table.age", { age: file.age })} ·{" "}
+                  <span dir="ltr">{file.phone}</span>
+                </div>
+              </TableCell>
+              <TableCell className="text-sm">
+                {file.lastVisit ? (
+                  formatDate(file.lastVisit)
+                ) : (
+                  <span className="text-muted-foreground">{t("patients.table.noVisit")}</span>
+                )}
+              </TableCell>
+              <TableCell className="text-sm">{file.visits.length}</TableCell>
+              <TableCell>
+                <Button size="sm" variant="outline" onClick={() => onOpen(file)}>
+                  <FolderOpen className="h-4 w-4 me-1" />
+                  {t("patients.table.openFile")}
+                </Button>
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  );
+}

@@ -8,14 +8,17 @@ import { initialTickets } from "@/pages/reception/queue/useQueue";
 import { tests } from "@/pages/lab/requests/useLabRequests";
 
 // الدمي داتا (تنحذف لما يجهز الباك إند): الطبيب الحالي والكشوفات السابقة
-const CURRENT_DOCTOR_ID = 1;
+export const CURRENT_DOCTOR_ID = 1;
 
-const initialHistory = {
+export const initialHistory = {
   "محمد جاسم": [
     { id: 1, date: "2026-10-15", diagnosis: "ارتفاع سكر الدم", notes: "متابعة بعد شهر مع تحليل سكر" },
     { id: 2, date: "2026-07-02", diagnosis: "التهاب معدة", notes: "" },
   ],
   "زينب كاظم": [{ id: 3, date: "2026-09-20", diagnosis: "التهاب لوزتين", notes: "" }],
+  "حسين علي": [
+    { id: 4, date: "2026-10-15", diagnosis: "ألم أسفل الظهر", notes: "علاج فيزيائي وراحة أسبوعين" },
+  ],
 };
 
 const order = { inConsult: 0, waiting: 1, booked: 2, done: 3 };

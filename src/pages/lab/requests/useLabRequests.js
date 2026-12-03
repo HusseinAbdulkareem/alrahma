@@ -17,7 +17,7 @@ export const tests = {
   chest: { name: "أشعة سينية - صدر", kind: "file" },
 };
 
-const initialRequests = [
+export const initialRequests = [
   { id: 1, patient: "محمد جاسم", gender: "male", age: 45, test: tests.sugar, doctor: "د. أحمد الكربلائي", requestedAt: "2026-12-02T08:40", status: "pending", result: null, history: [] },
   { id: 2, patient: "زينب كاظم", gender: "female", age: 32, test: tests.cbc, doctor: "د. سارة الحسيني", requestedAt: "2026-12-02T08:55", status: "pending", result: null, history: [] },
   { id: 3, patient: "علي حسن", gender: "male", age: 58, test: tests.sugar, doctor: "د. علي الموسوي", requestedAt: "2026-12-02T09:10", status: "draft", result: { value: "182", fileName: "" }, history: [] },

@@ -25,6 +25,37 @@
       "emptyDesc": "ما أكو مرضى بالطابور اليوم."
     }
   },
+  "patients": {
+    "title": "ملفات المرضى",
+    "total": "{{count}} مريض عندك",
+    "search": "ابحث باسم المريض أو رقم الهاتف",
+    "searchLabel": "بحث بالمرضى",
+    "table": {
+      "patient": "المريض",
+      "lastVisit": "آخر كشف",
+      "visits": "عدد الكشوفات",
+      "action": "الملف",
+      "openFile": "فتح الملف",
+      "noVisit": "لا يوجد",
+      "emptyTitle": "لا يوجد مرضى",
+      "emptyDesc": "غيّر البحث لعرض مرضى ثانيين."
+    },
+    "file": {
+      "title": "ملف {{patient}}",
+      "visits": "الكشوفات السابقة",
+      "noVisits": "ما أكو كشوفات سابقة.",
+      "prescriptions": "الوصفات الطبية",
+      "noPrescriptions": "ما أكو وصفات.",
+      "prescriptionNo": "وصفة رقم {{id}}",
+      "dispensed": "مصروفة",
+      "notDispensed": "غير مصروفة",
+      "qty": "الكمية {{qty}}",
+      "labs": "التحاليل والأشعة",
+      "noLabs": "ما أكو تحاليل مطلوبة.",
+      "result": "النتيجة: {{value}}",
+      "close": "إغلاق"
+    }
+  },
   "consult": {
     "title": "كشف {{patient}}",
     "description": "اكتب التشخيص والوصفة والتحاليل المطلوبة، وبعدها أنهِ الكشف.",

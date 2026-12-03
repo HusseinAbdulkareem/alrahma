@@ -37,7 +37,8 @@
     "reports": "التقارير",
     "labRequests": "طلبات التحاليل",
     "prescriptions": "الوصفات",
-    "doctorQueue": "طابور الكشف"
+    "doctorQueue": "طابور الكشف",
+    "doctorPatients": "ملفات المرضى"
   },
   "actions": {
     "confirm": "تأكيد",

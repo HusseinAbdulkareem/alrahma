@@ -20,26 +20,13 @@ import {
 } from "@/components/ui/select";
 import FormField from "@/components/shared/FormField";
 import NumberInput from "@/components/shared/NumberInput";
+import Section from "@/components/shared/Section";
 import { formatDate } from "@/lib/utils";
 import {
   emptyConsultation,
   emptyItem,
   validateConsultation,
 } from "@/pages/doctor/queue/schema";
-
-// بطاقة قسم: عنوان بأيقونة ومحتوى
-function Section({ icon, title, children }) {
-  const Icon = icon;
-  return (
-    <section className="space-y-3 rounded-lg border bg-card p-4">
-      <h3 className="flex items-center gap-2 text-sm font-semibold">
-        <Icon className="h-4 w-4 text-primary" />
-        {title}
-      </h3>
-      {children}
-    </section>
-  );
-}
 
 function ConsultationForm({ history, tests, onClose, onSubmit }) {
   const { t } = useTranslation("doctor");

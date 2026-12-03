@@ -37,7 +37,8 @@
     "reports": "Reports",
     "labRequests": "Lab requests",
     "prescriptions": "Prescriptions",
-    "doctorQueue": "Consultation queue"
+    "doctorQueue": "Consultation queue",
+    "doctorPatients": "Patient files"
   },
   "actions": {
     "confirm": "Confirm",
