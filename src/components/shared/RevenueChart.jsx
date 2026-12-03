@@ -1,5 +1,13 @@
+import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
 import { useTranslation } from "react-i18next";
 import { Card } from "@/components/ui/card";
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { formatIQD } from "@/lib/utils";
 
@@ -11,8 +19,12 @@ export default function RevenueChart({
   periods,
   onPeriodChange,
 }) {
-  const { t } = useTranslation();
-  const max = Math.max(...series.map((d) => d.expected));
+  const { t, i18n } = useTranslation();
+  const rtl = i18n.dir() === "rtl";
+  const config = {
+    expected: { label: t("revenue.expected"), color: "hsl(var(--primary) / 0.3)" },
+    collected: { label: t("revenue.collected"), color: "hsl(var(--primary))" },
+  };
 
   return (
     <Card className="p-4">
@@ -38,39 +50,36 @@ export default function RevenueChart({
         </ToggleGroup>
       </div>
 
-      <div className="flex h-44 items-end gap-1">
-        {series.map((item) => (
-          <div
-            key={item.label}
-            className="flex h-full min-w-0 flex-1 items-end gap-px"
-            title={t("revenue.tooltip", { label: item.label, collected: formatIQD(item.collected), expected: formatIQD(item.expected) })}
-          >
-            <div
-              className="w-full rounded-t bg-primary/25"
-              style={{ height: `${(item.expected / max) * 100}%` }}
-            />
-            <div
-              className="w-full rounded-t bg-primary"
-              style={{ height: `${(item.collected / max) * 100}%` }}
-            />
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-2 flex justify-between text-xs text-muted-foreground">
-        <span>{series[0].label}</span>
-        <span>{series[series.length - 1].label}</span>
-      </div>
-      <div className="mt-3 flex gap-4 text-xs text-muted-foreground">
-        <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm bg-primary/25" />
-          {t("revenue.expected")}
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm bg-primary" />
-          {t("revenue.collected")}
-        </span>
-      </div>
+      <ChartContainer config={config} className="h-52 w-full" dir="ltr">
+        <BarChart data={series} barGap={2} margin={{ top: 4, right: 0, left: 0, bottom: 0 }}>
+          <CartesianGrid vertical={false} />
+          <XAxis
+            dataKey="label"
+            reversed={rtl}
+            tickLine={false}
+            axisLine={false}
+            tickMargin={8}
+            minTickGap={16}
+          />
+          <ChartTooltip
+            cursor={{ fill: "hsl(var(--muted))", opacity: 0.6 }}
+            content={
+              <ChartTooltipContent
+                indicator="dot"
+                formatter={(value, name) => (
+                  <div className="flex w-full items-center justify-between gap-6">
+                    <span className="text-muted-foreground">{config[name]?.label}</span>
+                    <span className="font-mono font-medium tabular-nums">{formatIQD(value)}</span>
+                  </div>
+                )}
+              />
+            }
+          />
+          <ChartLegend content={<ChartLegendContent />} />
+          <Bar dataKey="expected" fill="var(--color-expected)" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="collected" fill="var(--color-collected)" radius={[4, 4, 0, 0]} />
+        </BarChart>
+      </ChartContainer>
     </Card>
   );
 }

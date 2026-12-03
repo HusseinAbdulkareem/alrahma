@@ -42,32 +42,11 @@ export default function AppShell({ children }) {
   });
 
   return (
-    <SidebarProvider
-      dir="ltr"
-      className={dir === "rtl" ? "" : "flex-row-reverse"}
-    >
+    <SidebarProvider dir={dir}>
+      <AppSidebar side={dir === "rtl" ? "right" : "left"} dir={dir} />
       <SidebarInset>
-        <header
-          dir={dir}
-          className="sticky top-0 z-50 flex h-16 shrink-0 items-center gap-2 border-b px-4 bg-background"
-        >
-          {/* Theme toggle  */}
-          <ToggleGroup
-            type="single"
-            variant="outline"
-            size="sm"
-            value={theme}
-            onValueChange={(value) => value && setTheme(value)}
-          >
-            <ToggleGroupItem value="light" aria-label={t("theme.light")}>
-              <Sun className="h-4 w-4" />
-            </ToggleGroupItem>
-            <ToggleGroupItem value="dark" aria-label={t("theme.dark")}>
-              <Moon className="h-4 w-4" />
-            </ToggleGroupItem>
-          </ToggleGroup>
-          <LanguageSwitcher />
-          <SidebarTrigger className="-me-1" />
+        <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center gap-2 rounded-t-xl border-b bg-background/90 px-4 backdrop-blur">
+          <SidebarTrigger className="-ms-1" />
           <Separator
             orientation="vertical"
             className="me-2 data-[orientation=vertical]:h-4"
@@ -97,10 +76,27 @@ export default function AppShell({ children }) {
               ))}
             </BreadcrumbList>
           </Breadcrumb>
+
+          <div className="ms-auto flex items-center gap-2">
+            <LanguageSwitcher />
+            <ToggleGroup
+              type="single"
+              variant="outline"
+              size="sm"
+              value={theme}
+              onValueChange={(value) => value && setTheme(value)}
+            >
+              <ToggleGroupItem value="light" aria-label={t("theme.light")}>
+                <Sun className="h-4 w-4" />
+              </ToggleGroupItem>
+              <ToggleGroupItem value="dark" aria-label={t("theme.dark")}>
+                <Moon className="h-4 w-4" />
+              </ToggleGroupItem>
+            </ToggleGroup>
+          </div>
         </header>
         <div className="flex-1 overflow-auto">{children}</div>
       </SidebarInset>
-      <AppSidebar side={dir === "rtl" ? "right" : "left"} dir={dir} />
     </SidebarProvider>
   );
 }

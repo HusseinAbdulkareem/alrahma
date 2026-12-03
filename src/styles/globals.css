@@ -32,13 +32,13 @@
     --ring: 221 71% 42%;
     --radius: 0.5rem;
 
-    --sidebar-background: 225 65% 22%;
-    --sidebar-foreground: 0 0% 100%;
+    --sidebar-background: 220 45% 95%;
+    --sidebar-foreground: 225 35% 22%;
     --sidebar-primary: 221 71% 42%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 221 71% 42%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 225 50% 30%;
+    --sidebar-accent: 220 50% 90%;
+    --sidebar-accent-foreground: 225 65% 22%;
+    --sidebar-border: 220 40% 86%;
     --sidebar-ring: 222 100% 68%;
   }
 

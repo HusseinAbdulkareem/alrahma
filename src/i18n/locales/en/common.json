@@ -21,6 +21,7 @@
     "doctor": "Doctor"
   },
   "nav": {
+    "menu": "Menu",
     "home": "Home",
     "doctors": "Doctors",
     "schedules": "Work schedules",
