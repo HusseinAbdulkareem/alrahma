@@ -43,7 +43,8 @@
     "addTest": "Add a test or imaging",
     "removeTest": "Remove test",
     "finish": "Finish consultation",
-    "later": "Close (continue later)"
+    "later": "Close (continue later)",
+    "exam": "Examination & diagnosis"
   },
   "validation": {
     "diagnosis": "Diagnosis is required (at least 3 characters)",
