@@ -4,6 +4,7 @@ import {
   CalendarClock,
   CalendarDays,
   CalendarPlus,
+  FlaskConical,
   HandCoins,
   Home,
   ListOrdered,
@@ -47,6 +48,11 @@ const PaymentsPage = lazy(
 );
 const ReportsPage = lazy(
   () => import("@/pages/accountant/reports/ReportsPage"),
+);
+
+// المختبر
+const LabRequestsPage = lazy(
+  () => import("@/pages/lab/requests/LabRequestsPage"),
 );
 
 const useHandleRoutes = () => {
@@ -138,6 +144,17 @@ const useHandleRoutes = () => {
         component: ReportsPage,
         icon: BarChart3,
         name: "التقارير",
+      },
+    ];
+  }
+
+  if (userType === "lab") {
+    return [
+      {
+        path: "/",
+        component: LabRequestsPage,
+        icon: FlaskConical,
+        name: "طلبات التحاليل",
       },
     ];
   }
