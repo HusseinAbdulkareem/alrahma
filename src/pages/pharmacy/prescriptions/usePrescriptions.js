@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { toast } from "sonner";
+import { initialPolicies } from "@/pages/admin/settings/useSettings";
 import { TODAY } from "@/pages/reception/booking/schema";
 
 // الدمي داتا (تنحذف لما يجهز الباك إند)
 // الصيدلية تشوف الوصفة بس: ما أكو تشخيص ولا ملف طبي
 const CURRENT_USER = "نور الهدى علي";
-// مدة صلاحية الوصفة بالأيام (مؤقتة لحد ما تنحدد من الإعدادات)
-const EXPIRY_DAYS = 30;
+// مدة صلاحية الوصفة بالأيام من صفحة السياسات
+const EXPIRY_DAYS = initialPolicies.prescriptionValidityDays;
 
 const initialPrescriptions = [
   {

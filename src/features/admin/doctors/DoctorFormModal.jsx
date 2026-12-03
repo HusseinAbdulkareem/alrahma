@@ -18,6 +18,8 @@ const emptyForm = {
   name: "",
   specialty: "",
   phone: "",
+  newVisitMinutes: "",
+  followUpMinutes: "",
   consultationFee: "",
   clinicShare: "",
   isActive: true,
@@ -28,6 +30,8 @@ function DoctorForm({ doctor, onClose, onSubmit }) {
     doctor
       ? {
           ...doctor,
+          newVisitMinutes: String(doctor.newVisitMinutes),
+          followUpMinutes: String(doctor.followUpMinutes),
           consultationFee: String(doctor.consultationFee),
           clinicShare: String(doctor.clinicShare),
         }
@@ -78,6 +82,28 @@ function DoctorForm({ doctor, onClose, onSubmit }) {
       </div>
 
       <div className="grid grid-cols-2 gap-3">
+        <FormField
+          label="مدة الكشف الجديد (دقيقة)"
+          htmlFor="newVisitMinutes"
+          error={errors.newVisitMinutes}
+        >
+          <NumberInput
+            id="newVisitMinutes"
+            value={form.newVisitMinutes}
+            onValueChange={(value) => setField("newVisitMinutes", value)}
+          />
+        </FormField>
+        <FormField
+          label="مدة المراجعة (دقيقة)"
+          htmlFor="followUpMinutes"
+          error={errors.followUpMinutes}
+        >
+          <NumberInput
+            id="followUpMinutes"
+            value={form.followUpMinutes}
+            onValueChange={(value) => setField("followUpMinutes", value)}
+          />
+        </FormField>
         <FormField
           label="سعر الكشفية (د.ع)"
           htmlFor="consultationFee"

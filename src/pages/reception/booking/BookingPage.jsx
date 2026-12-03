@@ -26,6 +26,7 @@ export default function BookingPage() {
     slots,
     hasShift,
     fee,
+    duration,
   } = useBooking();
 
   return (
@@ -103,7 +104,14 @@ export default function BookingPage() {
         </div>
 
         <div className="space-y-2">
-          <Label>المواعيد الفاضية</Label>
+          <Label>
+            المواعيد الفاضية
+            {duration > 0 && (
+              <span className="mr-2 text-xs font-normal text-muted-foreground">
+                مدة الكشف {duration} دقيقة
+              </span>
+            )}
+          </Label>
           <SlotPicker
             slots={slots}
             hasShift={hasShift}

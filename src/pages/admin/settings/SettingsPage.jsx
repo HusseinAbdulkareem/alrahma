@@ -12,7 +12,7 @@ export default function SettingsPage() {
     <form onSubmit={save} className="space-y-4">
       <PageHeader
         title="السياسات والإعدادات"
-        subtitle="قواعد الحجز والإلغاء والغياب والدفع"
+        subtitle="قواعد الحجز والإلغاء والغياب والدفع والوصفات"
         action={
           <div className="flex gap-2">
             <Button type="button" variant="outline" disabled={!isDirty} onClick={reset}>
@@ -81,6 +81,19 @@ export default function SettingsPage() {
           label="مبلغ المقدّم"
           unit="د.ع"
           hint="اكتب 0 إذا ما تريد مقدّم. يرجع للمريض إذا ألغى بالوقت المسموح."
+        />
+      </PolicySection>
+
+      <PolicySection
+        title="الوصفات"
+        description="مدة صلاحية الوصفة الطبية للصرف."
+      >
+        <PolicyField
+          {...field}
+          name="prescriptionValidityDays"
+          label="صلاحية الوصفة"
+          unit="يوم"
+          hint="بعد هذي المدة الصيدلية ما تقدر تصرف الوصفة."
         />
       </PolicySection>
     </form>

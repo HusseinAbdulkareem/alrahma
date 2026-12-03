@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import { buildSlots } from "@/lib/slots";
+import { buildSlots, visitMinutes } from "@/lib/slots";
 import { formatIQD } from "@/lib/utils";
+import { initialPolicies } from "@/pages/admin/settings/useSettings";
 import {
   doctorOptions,
   initialSchedules,
@@ -9,13 +10,13 @@ import {
 
 // الدمي داتا (تنحذف لما يجهز الباك إند)
 const NOW = new Date("2026-12-02T09:00:00");
-const CANCEL_WINDOW_HOURS = 2; // من صفحة السياسات
+const CANCEL_WINDOW_HOURS = initialPolicies.cancelWindowHours; // من صفحة السياسات
 
 const initialAppointments = [
   { id: 1, patient: "زينب كاظم", phone: "07802223344", doctorId: 3, date: "2026-12-02", time: "10:30", visitType: "followUp", paid: 30000, status: "booked" },
   { id: 2, patient: "علي حسن", phone: "07714445566", doctorId: 3, date: "2026-12-02", time: "11:00", visitType: "new", paid: 5000, status: "booked" },
   { id: 3, patient: "حسين علي", phone: "07701112233", doctorId: 1, date: "2026-12-05", time: "09:00", visitType: "new", paid: 0, status: "booked" },
-  { id: 4, patient: "فاطمة حسن", phone: "07714445566", doctorId: 1, date: "2026-12-05", time: "09:15", visitType: "new", paid: 5000, status: "booked" },
+  { id: 4, patient: "فاطمة حسن", phone: "07714445566", doctorId: 1, date: "2026-12-05", time: "09:30", visitType: "new", paid: 5000, status: "booked" },
   { id: 5, patient: "محمد جاسم", phone: "07903334455", doctorId: 2, date: "2026-12-06", time: "09:30", visitType: "followUp", paid: 20000, status: "booked" },
   { id: 6, patient: "زينب كاظم", phone: "07802223344", doctorId: 2, date: "2026-12-06", time: "10:00", visitType: "new", paid: 0, status: "booked" },
   { id: 7, patient: "حسين علي", phone: "07701112233", doctorId: 1, date: "2026-12-07", time: "16:30", visitType: "followUp", paid: 5000, status: "booked" },
@@ -47,21 +48,27 @@ export function useAppointments() {
     );
 
   // المواعيد الفاضية: نستثني موعد المريض نفسه لما نغيّره
-  const getSlots = (doctorId, date, excludeId) =>
-    buildSlots({
+  const durationOf = (doctorId, visitType) =>
+    visitMinutes(doctorOptions.find((d) => d.id === Number(doctorId)), visitType);
+
+  const getSlots = (doctorId, date, excludeId) => {
+    const moving = appointments.find((a) => a.id === excludeId);
+    return buildSlots({
       schedules: initialSchedules,
       doctorId,
       date,
-      isTaken: (time) =>
-        appointments.some(
+      duration: durationOf(doctorId, moving.visitType),
+      booked: appointments
+        .filter(
           (a) =>
             a.id !== excludeId &&
             a.status !== "cancelled" &&
             a.doctorId === Number(doctorId) &&
-            a.date === date &&
-            a.time === time,
-        ),
+            a.date === date,
+        )
+        .map((a) => ({ time: a.time, duration: durationOf(a.doctorId, a.visitType) })),
     });
+  };
 
   // ── تغيير موعد ────────────────────────────────
   const openReschedule = (appointment) => setRescheduleTarget(appointment);

@@ -12,6 +12,20 @@ const amount = (label, min) =>
         .min(min, `${label} لا يقل عن ${min}`),
     );
 
+const minutes = (label) =>
+  z
+    .string()
+    .trim()
+    .min(1, `${label} مطلوبة`)
+    .transform(Number)
+    .pipe(
+      z
+        .number({ error: `${label} يجب أن تكون رقمًا` })
+        .int(`${label} يجب أن تكون رقمًا صحيحًا`)
+        .min(5, `${label} لا تقل عن 5 دقائق`)
+        .max(120, `${label} لا تزيد عن 120 دقيقة`),
+    );
+
 export const doctorSchema = z
   .object({
     name: z.string().trim().min(3, "اسم الطبيب مطلوب (3 أحرف على الأقل)"),
@@ -20,6 +34,8 @@ export const doctorSchema = z
       .string()
       .trim()
       .regex(/^07\d{9}$/, "رقم الموبايل غير صحيح، مثال: 07701234567"),
+    newVisitMinutes: minutes("مدة الكشف الجديد"),
+    followUpMinutes: minutes("مدة المراجعة"),
     consultationFee: amount("سعر الكشفية", 1),
     clinicShare: amount("حصة المجمع", 0),
     isActive: z.boolean(),

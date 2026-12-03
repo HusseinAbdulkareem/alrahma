@@ -47,6 +47,9 @@ export default function DoctorsTable({ doctors, onEdit, onDelete }) {
                 <div className="text-muted-foreground">
                   حصة المجمع: {formatIQD(doctor.clinicShare)}
                 </div>
+                <div className="text-muted-foreground">
+                  المدة: جديد {doctor.newVisitMinutes} د · مراجعة {doctor.followUpMinutes} د
+                </div>
               </TableCell>
               <TableCell>
                 {doctor.isActive ? (

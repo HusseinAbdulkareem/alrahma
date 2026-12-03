@@ -20,6 +20,7 @@ export const policiesSchema = z.object({
   noShowLimit: whole("عدد الغيابات", 1, 10),
   noShowBlockDays: whole("مدة التقييد", 1, 365),
   depositAmount: whole("مبلغ المقدم", 0, 1000000),
+  prescriptionValidityDays: whole("صلاحية الوصفة", 1, 365),
 });
 
 export function validatePolicies(form) {

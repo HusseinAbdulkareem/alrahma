@@ -3,12 +3,13 @@ import { toast } from "sonner";
 import { validatePolicies } from "./schema";
 
 // الدمي داتا (تنحذف لما يجهز الباك إند)
-const initialPolicies = {
+export const initialPolicies = {
   bookingAheadDays: 14,
   cancelWindowHours: 2,
   noShowLimit: 3,
   noShowBlockDays: 30,
   depositAmount: 5000,
+  prescriptionValidityDays: 30,
 };
 
 const toForm = (policies) =>

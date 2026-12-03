@@ -4,9 +4,9 @@ import { days } from "./schema";
 
 // الدمي داتا (تنحذف لما يجهز الباك إند)
 export const doctorOptions = [
-  { id: 1, name: "د. أحمد الكربلائي" },
-  { id: 2, name: "د. سارة الحسيني" },
-  { id: 3, name: "د. علي الموسوي" },
+  { id: 1, name: "د. أحمد الكربلائي", newVisitMinutes: 30, followUpMinutes: 15 },
+  { id: 2, name: "د. سارة الحسيني", newVisitMinutes: 20, followUpMinutes: 10 },
+  { id: 3, name: "د. علي الموسوي", newVisitMinutes: 30, followUpMinutes: 15 },
 ];
 
 export const initialSchedules = [
