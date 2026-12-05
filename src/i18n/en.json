@@ -1,0 +1,306 @@
+{
+  "appName": "Al-Rahma Medical Complex",
+  "loading": "Please wait a moment",
+  "currency": "IQD",
+  "common": {
+    "back": "Back",
+    "next": "Next",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "save": "Save",
+    "viewAll": "View all",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "yearsOld": "{{age}} yrs",
+    "phone": "Phone",
+    "doctor": "Doctor",
+    "date": "Date",
+    "time": "Time",
+    "price": "Price",
+    "none": "None",
+    "all": "All"
+  },
+  "gender": {
+    "male": "Male",
+    "female": "Female"
+  },
+  "relation": {
+    "self": "Me",
+    "daughter": "My daughter",
+    "son": "My son",
+    "mother": "My mother",
+    "father": "My father",
+    "wife": "My wife",
+    "husband": "My husband",
+    "other": "Family member"
+  },
+  "tabs": {
+    "home": "Home",
+    "appointments": "Appointments",
+    "file": "My file",
+    "account": "Account"
+  },
+  "status": {
+    "booked": "Booked",
+    "waiting": "Waiting",
+    "inConsult": "With the doctor",
+    "done": "Done",
+    "cancelled": "Cancelled",
+    "noShow": "No-show"
+  },
+  "login": {
+    "welcome": "Welcome",
+    "subtitle": "Sign in with your phone number to book appointments and follow your medical file",
+    "phone": "Phone number",
+    "phonePlaceholder": "07XXXXXXXXX",
+    "sendCode": "Send verification code",
+    "codeSentTo": "We sent a verification code to {{phone}}",
+    "code": "Verification code",
+    "verify": "Verify and sign in",
+    "changePhone": "Change number",
+    "demoHint": "Demo version: any 4-digit code works.",
+    "errors": {
+      "phone": "Enter a valid Iraqi phone number (11 digits starting with 07)",
+      "code": "Enter the 4-digit code"
+    },
+    "register": {
+      "title": "Complete your details",
+      "subtitle": "This is your first time with this number. We need a few details to open your medical file.",
+      "submit": "Create account"
+    },
+    "demoDoctorHint": "Demo doctor account: 07701234567"
+  },
+  "home": {
+    "hello": "Hello, {{name}}",
+    "subtitle": "How can we help you today?",
+    "bookNow": "Book an appointment",
+    "bookNowDesc": "Pick a doctor and a suitable time",
+    "todayTitle": "Today's appointments",
+    "noToday": "You have no appointments today",
+    "upcomingTitle": "Your next appointment",
+    "noUpcoming": "You have no upcoming appointments",
+    "resultsTitle": "Latest results",
+    "noResults": "No results are ready yet",
+    "queue": {
+      "yourTurn": "Your turn: {{n}}",
+      "ahead": "{{count}} patients ahead of you",
+      "aheadOne": "1 patient ahead of you",
+      "next": "You are next",
+      "inConsult": "You are with the doctor now",
+      "waitApprox": "About {{min}} min wait",
+      "notArrived": "When you arrive, reception will check you in and you will join the queue",
+      "done": "Consultation finished"
+    }
+  },
+  "appointments": {
+    "title": "My appointments",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "emptyUpcoming": "No upcoming appointments",
+    "emptyUpcomingDesc": "Book your first appointment with one of our doctors",
+    "emptyPast": "No past appointments",
+    "newBooking": "New booking",
+    "cancel": "Cancel appointment",
+    "reschedule": "Reschedule",
+    "visitType": {
+      "new": "New visit",
+      "followUp": "Follow-up"
+    },
+    "paid": "Paid {{amount}}",
+    "lockedNote": "Cancelling or changing is not possible less than {{hours}} hours before the appointment",
+    "cancelTitle": "Cancel the appointment?",
+    "cancelMsg": "Your appointment with {{doctor}} on {{date}} will be cancelled. Your payment is refunded when you cancel within the allowed period.",
+    "keep": "Keep it",
+    "cancelledToast": "Appointment cancelled"
+  },
+  "file": {
+    "title": "My medical file",
+    "forWho": "File of",
+    "visits": "Visits",
+    "prescriptions": "Prescriptions",
+    "labs": "Lab tests",
+    "noVisits": "No recorded visits",
+    "noPrescriptions": "No prescriptions",
+    "noLabs": "No lab tests",
+    "diagnosis": "Diagnosis",
+    "rx": {
+      "valid": "Valid until {{date}}",
+      "expired": "Expired",
+      "issued": "Issued {{date}}",
+      "dose": "Dose",
+      "qty": "Qty",
+      "hint": "A prescription is dispensed once, from the complex pharmacy."
+    },
+    "lab": {
+      "pending": "In progress",
+      "ready": "Result ready",
+      "value": "Result",
+      "normalRange": "Normal range",
+      "normal": "Normal",
+      "high": "High",
+      "low": "Low",
+      "attachment": "Attached file",
+      "pendingMsg": "The result will appear here once the lab confirms it, and you will get a notification.",
+      "requestedAt": "Requested {{date}}"
+    }
+  },
+  "account": {
+    "title": "Account",
+    "family": "Family members",
+    "familyDesc": "You can book for yourself or a family member from the same account",
+    "addMember": "Add member",
+    "settings": "Settings",
+    "language": "Language",
+    "notifications": "Notifications",
+    "notificationsDesc": "Appointment reminders, results and queue",
+    "contact": "Contact the complex",
+    "location": "Holy Karbala",
+    "logout": "Sign out",
+    "restartTitle": "Restart the app",
+    "restartMsg": "To apply the new language direction, close the app and open it again.",
+    "remove": "Remove",
+    "removeTitle": "Remove {{name}}?",
+    "removeMsg": "They disappear from your account, but their medical file stays safe at the clinic.",
+    "removeBlockedTitle": "Cannot remove",
+    "removeBlocked": "They have upcoming appointments. Cancel them first, then remove.",
+    "deleteAccount": "Delete account",
+    "deleteTitle": "Delete your account?",
+    "deleteMsg": "Your account will be deleted from the app. Your medical file stays safe at the clinic and is never erased.",
+    "deleteConfirm": "Delete account"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications",
+    "items": {
+      "reminder": "Reminder: your appointment with {{doctor}} is today at {{time}}",
+      "result": "Your {{test}} result is ready",
+      "queue": "Your turn is getting close at {{doctor}}",
+      "changed": "Your appointment with {{doctor}} was changed"
+    },
+    "ago": {
+      "min": "{{n}} min ago",
+      "hour": "{{n}} h ago",
+      "day": "Yesterday"
+    }
+  },
+  "booking": {
+    "title": "Book an appointment",
+    "step": "Step {{n}} of {{total}}",
+    "steps": {
+      "who": "Who is it for?",
+      "doctor": "Choose the doctor",
+      "when": "Choose day and time",
+      "review": "Review your booking"
+    },
+    "whoDesc": "Choose the patient",
+    "doctorDesc": "Doctors available now",
+    "fee": "Fee {{amount}}",
+    "day": "Day",
+    "slots": "Available times",
+    "noSlots": "No available times on this day",
+    "noDays": "This doctor has no working hours in the coming period",
+    "pickDay": "Pick a day first",
+    "summary": "Booking summary",
+    "patient": "Patient",
+    "type": "Visit type",
+    "total": "Full consultation fee",
+    "deposit": "Deposit due now",
+    "rest": "The rest is paid at the complex",
+    "payOnline": "Pay the deposit online",
+    "payOnlineDesc": "Booking is confirmed right away",
+    "payClinic": "I will pay at the complex",
+    "payClinicDesc": "The slot is held and you pay the deposit on arrival",
+    "policy": "You can cancel at least {{hours}} hours before the appointment for a refund. No-shows are recorded.",
+    "blocked": "Because of repeated no-shows, the deposit must be paid online to confirm the booking.",
+    "confirm": "Confirm booking",
+    "doneTitle": "Your appointment is booked",
+    "doneDesc": "We will remind you before the appointment. When you arrive, check in at reception.",
+    "backHome": "Back to home",
+    "viewAppointments": "View my appointments"
+  },
+  "family": {
+    "title": "Add a family member",
+    "subtitle": "A separate medical file will be opened for them, linked to your account",
+    "name": "Full name",
+    "namePlaceholder": "First, father and grandfather name",
+    "relation": "Relationship",
+    "gender": "Gender",
+    "birth": "Date of birth",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "save": "Add",
+    "errors": {
+      "name": "Enter the full name (at least 3 characters)",
+      "relation": "Choose the relationship",
+      "gender": "Choose the gender",
+      "birth": "Enter a valid date of birth",
+      "duplicate": "This person is already registered at the clinic. Ask reception to link their file to your account."
+    }
+  },
+  "doctor": {
+    "tabs": {
+      "today": "Today",
+      "patients": "My patients"
+    },
+    "hello": "Hello, {{name}}",
+    "queueSubtitle": "Today's queue",
+    "stats": {
+      "waiting": "Waiting",
+      "inConsult": "In consult",
+      "done": "Seen"
+    },
+    "empty": "No patients today",
+    "emptyDesc": "Patients appear here once booked or arrived at the clinic.",
+    "status": {
+      "booked": "Not arrived",
+      "waiting": "Waiting",
+      "inConsult": "In consult",
+      "done": "Done"
+    },
+    "arrivedAt": "Arrived at {{time}}",
+    "appointmentAt": "Appointment {{time}}",
+    "start": "Start consult",
+    "continue": "Continue consult",
+    "finishFirst": "Finish the current consult first",
+    "consult": {
+      "history": "Previous visits",
+      "noHistory": "No previous visits",
+      "exam": "Examination",
+      "complaint": "Complaint",
+      "diagnosis": "Diagnosis",
+      "notes": "Internal notes (hidden from the patient)",
+      "prescription": "Prescription",
+      "drugName": "Drug name",
+      "dose": "Dose",
+      "qty": "Quantity",
+      "addDrug": "Add drug",
+      "removeDrug": "Remove drug",
+      "tests": "Order lab tests",
+      "finish": "Finish consult",
+      "later": "Later",
+      "savedTitle": "{{patient}} was seen",
+      "toPharmacy": "Prescription ({{count}} drugs) sent to the pharmacy",
+      "toLab": "{{count}} test(s) sent to the lab",
+      "errors": {
+        "diagnosis": "Enter the diagnosis",
+        "drugName": "Enter the drug name",
+        "qty": "Enter the quantity (whole number)"
+      }
+    },
+    "patients": {
+      "title": "My patients",
+      "count": "{{count}} patients",
+      "search": "Search by name or phone",
+      "empty": "No results",
+      "lastVisit": "Last visit {{date}}",
+      "noVisit": "Not seen yet"
+    },
+    "file": {
+      "rxNo": "Prescription #{{id}}",
+      "dispensed": "Dispensed",
+      "notDispensed": "Not dispensed"
+    }
+  }
+}
