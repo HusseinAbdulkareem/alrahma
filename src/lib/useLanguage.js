@@ -13,7 +13,7 @@ export function useLanguage() {
     if (!needsRestart) return;
     // اتجاه الواجهة يتغير بعد إعادة التحميل
     if (__DEV__) DevSettings.reload();
-    else Alert.alert(t("account.restartTitle"), t("account.restartMsg"));
+    else Alert.alert(t("account.restartTitle"), t("account.restartMsg"), [{ text: t("common.ok") }]);
   };
 
   return { lang, selectLanguage };

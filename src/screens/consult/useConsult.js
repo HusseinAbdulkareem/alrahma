@@ -63,7 +63,7 @@ export function useConsult() {
     const sent = [];
     if (data.items.length) sent.push(t("doctor.consult.toPharmacy", { count: data.items.length }));
     if (data.testIds.length) sent.push(t("doctor.consult.toLab", { count: data.testIds.length }));
-    Alert.alert(t("doctor.consult.savedTitle", { patient: patient.name }), sent.join("\n") || undefined);
+    Alert.alert(t("doctor.consult.savedTitle", { patient: patient.name }), sent.join("\n") || undefined, [{ text: t("common.ok") }]);
     router.back();
   };
 

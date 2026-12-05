@@ -24,7 +24,7 @@ export function useAccount() {
         style: "destructive",
         onPress: () => {
           const result = removeFamilyMember(member.patientId);
-          if (result.error) Alert.alert(t("account.removeBlockedTitle"), t("account.removeBlocked"));
+          if (result.error) Alert.alert(t("account.removeBlockedTitle"), t("account.removeBlocked"), [{ text: t("common.ok") }]);
         },
       },
     ]);
