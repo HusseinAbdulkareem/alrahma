@@ -19,6 +19,7 @@ import { useLocation } from "react-router-dom";
 import useHandleRoutes from "@/app/router";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
+import OfflineBanner from "@/components/layout/OfflineBanner";
 
 export default function AppShell({ children }) {
   const { t, i18n } = useTranslation();
@@ -77,6 +78,7 @@ export default function AppShell({ children }) {
             <LanguageSwitcher />
           </div>
         </header>
+        <OfflineBanner />
         <div className="flex-1 overflow-auto">{children}</div>
       </SidebarInset>
     </SidebarProvider>

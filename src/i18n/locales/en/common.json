@@ -79,5 +79,16 @@
     }
   },
   "consultation": "Consultation",
-  "phone": "Phone"
+  "phone": "Phone",
+  "pagination": {
+    "prev": "Previous",
+    "next": "Next",
+    "page": "Page {{page}} of {{pages}}",
+    "summary": "{{from}}–{{to}} of {{total}}"
+  },
+  "offline": {
+    "title": "No internet connection",
+    "desc": "Check your network connection. Changes may not be saved until it returns.",
+    "back": "Back online"
+  }
 }

@@ -11,6 +11,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
+import TablePagination from "@/components/shared/TablePagination";
+import { usePagination } from "@/hooks/usePagination";
 import { formatTime } from "@/lib/utils";
 import { statuses } from "@/pages/reception/queue/schema";
 import { Card } from "@/components/ui/card";
@@ -56,6 +58,7 @@ export default function QueueTable({
   onCheckIn,
   onNoShow,
 }) {
+  const pager = usePagination(rows, 15);
   const { t } = useTranslation("reception");
   return (
     <Card className="overflow-hidden">
@@ -80,11 +83,11 @@ export default function QueueTable({
               description={t("queue.table.emptyDesc")}
             />
           )}
-          {rows.map((row, index) => {
+          {pager.items.map((row, index) => {
             const status = statuses[row.status];
             return (
               <TableRow key={row.id}>
-                <TableCell className="text-muted-foreground">{index + 1}</TableCell>
+                <TableCell className="text-muted-foreground">{pager.offset + index + 1}</TableCell>
                 <TableCell className="whitespace-nowrap">
                   {row.position ? (
                     <>
@@ -126,6 +129,7 @@ export default function QueueTable({
           })}
         </TableBody>
       </Table>
+      <TablePagination pager={pager} />
     </Card>
   );
 }

@@ -10,6 +10,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
+import TablePagination from "@/components/shared/TablePagination";
+import { usePagination } from "@/hooks/usePagination";
 import { genders } from "@/pages/reception/patients/schema";
 import { Card } from "@/components/ui/card";
 
@@ -21,6 +23,7 @@ const formatBirthDate = (iso) => {
 };
 
 export default function PatientsTable({ patients, onEdit }) {
+  const pager = usePagination(patients, 10);
   const { t } = useTranslation("reception");
   return (
     <Card className="overflow-hidden">
@@ -43,9 +46,9 @@ export default function PatientsTable({ patients, onEdit }) {
               description={t("patients.table.emptyDesc")}
             />
           )}
-          {patients.map((patient, index) => (
+          {pager.items.map((patient, index) => (
             <TableRow key={patient.id}>
-              <TableCell className="text-muted-foreground">{index + 1}</TableCell>
+              <TableCell className="text-muted-foreground">{pager.offset + index + 1}</TableCell>
               <TableCell>
                 <div className="font-semibold">{patient.name}</div>
               </TableCell>
@@ -70,6 +73,7 @@ export default function PatientsTable({ patients, onEdit }) {
           ))}
         </TableBody>
       </Table>
+      <TablePagination pager={pager} />
     </Card>
   );
 }

@@ -11,11 +11,14 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
+import TablePagination from "@/components/shared/TablePagination";
+import { usePagination } from "@/hooks/usePagination";
 import { formatIQD } from "@/lib/utils";
 import { invoiceStatuses } from "@/pages/accountant/payments/schema";
 import { Card } from "@/components/ui/card";
 
 export default function InvoicesTable({ rows, onReceive, onRefund, onPrint }) {
+  const pager = usePagination(rows, 10);
   const { t } = useTranslation("accountant");
   return (
     <Card className="overflow-hidden">
@@ -41,11 +44,11 @@ export default function InvoicesTable({ rows, onReceive, onRefund, onPrint }) {
               description={t("payments.table.emptyDesc")}
             />
           )}
-          {rows.map((row, index) => {
+          {pager.items.map((row, index) => {
             const status = invoiceStatuses[row.status];
             return (
               <TableRow key={row.id}>
-                <TableCell className="text-muted-foreground">{index + 1}</TableCell>
+                <TableCell className="text-muted-foreground">{pager.offset + index + 1}</TableCell>
                 <TableCell>
                   <div className="font-semibold">{row.patient}</div>
                 </TableCell>
@@ -109,6 +112,7 @@ export default function InvoicesTable({ rows, onReceive, onRefund, onPrint }) {
           })}
         </TableBody>
       </Table>
+      <TablePagination pager={pager} />
     </Card>
   );
 }

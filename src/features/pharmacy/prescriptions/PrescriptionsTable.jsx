@@ -11,11 +11,14 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
+import TablePagination from "@/components/shared/TablePagination";
+import { usePagination } from "@/hooks/usePagination";
 import { formatDateTime } from "@/lib/utils";
 import { statuses } from "@/pages/pharmacy/prescriptions/schema";
 import { Card } from "@/components/ui/card";
 
 export default function PrescriptionsTable({ rows, onOpen }) {
+  const pager = usePagination(rows, 10);
   const { t } = useTranslation("pharmacy");
   return (
     <Card className="overflow-hidden">
@@ -40,12 +43,12 @@ export default function PrescriptionsTable({ rows, onOpen }) {
               description={t("prescriptions.table.emptyDesc")}
             />
           )}
-          {rows.map((row, index) => {
+          {pager.items.map((row, index) => {
             const status = statuses[row.status];
             const [first, ...rest] = row.items;
             return (
               <TableRow key={row.id}>
-                <TableCell className="text-muted-foreground">{index + 1}</TableCell>
+                <TableCell className="text-muted-foreground">{pager.offset + index + 1}</TableCell>
                 <TableCell className="whitespace-nowrap font-semibold">{row.id}</TableCell>
                 <TableCell>
                   <div className="whitespace-nowrap font-semibold">{row.patient}</div>
@@ -90,6 +93,7 @@ export default function PrescriptionsTable({ rows, onOpen }) {
           })}
         </TableBody>
       </Table>
+      <TablePagination pager={pager} />
     </Card>
   );
 }

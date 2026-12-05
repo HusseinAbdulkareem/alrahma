@@ -10,10 +10,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
+import TablePagination from "@/components/shared/TablePagination";
+import { usePagination } from "@/hooks/usePagination";
 import { formatDate } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 
 export default function DoctorPatientsTable({ rows, onOpen }) {
+  const pager = usePagination(rows, 10);
   const { t } = useTranslation("doctor");
   return (
     <Card className="overflow-hidden">
@@ -36,9 +39,9 @@ export default function DoctorPatientsTable({ rows, onOpen }) {
               description={t("patients.table.emptyDesc")}
             />
           )}
-          {rows.map((file, index) => (
+          {pager.items.map((file, index) => (
             <TableRow key={file.id}>
-              <TableCell className="text-muted-foreground">{index + 1}</TableCell>
+              <TableCell className="text-muted-foreground">{pager.offset + index + 1}</TableCell>
               <TableCell>
                 <div className="font-semibold">{file.name}</div>
                 <div className="text-xs text-muted-foreground">
@@ -66,6 +69,7 @@ export default function DoctorPatientsTable({ rows, onOpen }) {
           ))}
         </TableBody>
       </Table>
+      <TablePagination pager={pager} />
     </Card>
   );
 }

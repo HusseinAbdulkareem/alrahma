@@ -9,6 +9,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
+import TablePagination from "@/components/shared/TablePagination";
+import { usePagination } from "@/hooks/usePagination";
 import { formatDateTime } from "@/lib/utils";
 import { actions } from "@/pages/admin/audit/schema";
 import { Card } from "@/components/ui/card";
@@ -16,6 +18,7 @@ import { Card } from "@/components/ui/card";
 const findAction = (value) => actions.find((a) => a.value === value);
 
 export default function AuditTable({ rows }) {
+  const pager = usePagination(rows, 15);
   const { t } = useTranslation("admin");
   return (
     <Card className="overflow-hidden">
@@ -37,11 +40,11 @@ export default function AuditTable({ rows }) {
               description={t("audit.table.emptyDesc")}
             />
           )}
-          {rows.map((row, index) => {
+          {pager.items.map((row, index) => {
             const action = findAction(row.action);
             return (
               <TableRow key={row.id}>
-                <TableCell className="text-muted-foreground">{index + 1}</TableCell>
+                <TableCell className="text-muted-foreground">{pager.offset + index + 1}</TableCell>
                 <TableCell className="whitespace-nowrap text-sm">
                   {formatDateTime(row.at)}
                 </TableCell>
@@ -60,6 +63,7 @@ export default function AuditTable({ rows }) {
           })}
         </TableBody>
       </Table>
+      <TablePagination pager={pager} />
     </Card>
   );
 }
