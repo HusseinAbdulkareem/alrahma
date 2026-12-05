@@ -9,7 +9,8 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "iq.alrahma.patient"
+      "bundleIdentifier": "iq.alrahma.patient",
+      "infoPlist": {}
     },
     "android": {
       "package": "iq.alrahma.patient",
@@ -18,7 +19,9 @@
         "foregroundImage": "./assets/icon.png"
       }
     },
-    "web": { "favicon": "./assets/favicon.png" },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
     "plugins": [
       "expo-router",
       "expo-font",
@@ -31,6 +34,17 @@
           "backgroundColor": "#F6F9FD"
         }
       ]
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "a4bfc9b6-d57e-4cdc-9646-d3e3a0ff3f9e"
+      }
+    },
+    "owner": "2.004lr"
   }
 }
