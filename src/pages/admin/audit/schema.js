@@ -1,5 +1,5 @@
 import i18n from "@/i18n";
-// لا يوجد فورم بهذي الصفحة، فقط أنواع العمليات للفلترة والعرض
+// لا يوجد نموذج في هذه الصفحة، فقط أنواع العمليات للتصفية والعرض
 export const actions = [
   { value: "login", get label() { return i18n.t("admin:audit.actions.login"); }, className: "bg-muted text-muted-foreground" },
   { value: "create", get label() { return i18n.t("admin:audit.actions.create"); }, className: "bg-success/15 text-success" },

@@ -1,10 +1,9 @@
-import i18n from "@/i18n";
 import { useState } from "react";
-import { toast } from "sonner";
-import { doctors as seedDoctors } from "@/data";
+import { useAction, useApi } from "@/lib/query";
 
 export function useDoctors() {
-  const [doctors, setDoctors] = useState(seedDoctors);
+  const query = useApi("admin/doctors");
+  const { run, pending } = useAction();
   const [formOpen, setFormOpen] = useState(false);
   const [editTarget, setEditTarget] = useState(null); // null = إضافة
   const [deleteTarget, setDeleteTarget] = useState(null);
@@ -20,30 +19,26 @@ export function useDoctors() {
   };
   const closeForm = () => setFormOpen(false);
 
-  const saveDoctor = (data) => {
-    if (editTarget) {
-      setDoctors((prev) =>
-        prev.map((d) => (d.id === editTarget.id ? { ...d, ...data } : d)),
-      );
-      toast.success(i18n.t("admin:doctors.toast.updated"));
-    } else {
-      setDoctors((prev) => [{ id: Date.now(), ...data }, ...prev]);
-      toast.success(i18n.t("admin:doctors.toast.added"));
-    }
-    setFormOpen(false);
-  };
+  const saveDoctor = (body) =>
+    run({
+      method: editTarget ? "put" : "post",
+      url: editTarget ? `admin/doctors/${editTarget.id}` : "admin/doctors",
+      body,
+      done: closeForm,
+    });
 
   // ── حذف ───────────────────────────────────────
   const confirmDelete = (doctor) => setDeleteTarget(doctor);
   const cancelDelete = () => setDeleteTarget(null);
   const deleteDoctor = () => {
-    setDoctors((prev) => prev.filter((d) => d.id !== deleteTarget.id));
+    run({ method: "delete", url: `admin/doctors/${deleteTarget.id}` });
     setDeleteTarget(null);
-    toast.success(i18n.t("admin:doctors.toast.deleted"));
   };
 
   return {
-    doctors,
+    query,
+    pending,
+    doctors: query.data ?? [],
 
     // Add / Edit
     formOpen,

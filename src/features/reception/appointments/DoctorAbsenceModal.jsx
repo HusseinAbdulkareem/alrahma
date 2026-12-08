@@ -9,7 +9,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -20,15 +19,16 @@ import {
 import DatePicker from "@/components/shared/DatePicker";
 import FormField from "@/components/shared/FormField";
 import NumberInput from "@/components/shared/NumberInput";
-import { TODAY } from "@/data";
+import { useApi } from "@/lib/query";
+import { today } from "@/lib/utils";
 import {
   absenceKinds,
   validateAbsence,
 } from "@/pages/reception/appointments/schema";
 
-const emptyForm = { doctorId: "", date: TODAY, kind: "delay", minutes: "" };
+const emptyForm = () => ({ doctorId: "", date: today(), kind: "delay", minutes: "" });
 
-function AbsenceForm({ doctors, affectedBy, onClose, onSubmit }) {
+function AbsenceForm({ doctors, pending, onClose, onSubmit }) {
   const { t } = useTranslation("reception");
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
@@ -38,10 +38,16 @@ function AbsenceForm({ doctors, affectedBy, onClose, onSubmit }) {
     setErrors((prev) => ({ ...prev, [field]: undefined }));
   };
 
-  const affected = form.doctorId ? affectedBy(form.doctorId, form.date) : [];
+  const day = useApi(
+    "reception/appointments",
+    { doctorId: form.doctorId, date: form.date, perPage: 100 },
+    { enabled: !!form.doctorId },
+  ).data;
+  const affected = day?.items.filter((a) => ["booked", "waiting"].includes(a.status)) ?? [];
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (form.doctorId && !day) return;
     const { data, errors } = validateAbsence(form, affected.length);
     if (data) onSubmit(data);
     else setErrors(errors);
@@ -71,7 +77,7 @@ function AbsenceForm({ doctors, affectedBy, onClose, onSubmit }) {
         <FormField label={t("appointments.absenceForm.date")} htmlFor="date" error={errors.date}>
           <DatePicker
             id="date"
-            min={TODAY}
+            min={today()}
             value={form.date}
             onChange={(value) => setField("date", value)}
           />
@@ -111,7 +117,7 @@ function AbsenceForm({ doctors, affectedBy, onClose, onSubmit }) {
       </p>
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">{t("appointments.absenceForm.send")}</Button>
+        <Button type="submit" disabled={pending}>{t("appointments.absenceForm.send")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
           {t("appointments.absenceForm.cancel")}
         </Button>
@@ -123,7 +129,7 @@ function AbsenceForm({ doctors, affectedBy, onClose, onSubmit }) {
 export default function DoctorAbsenceModal({
   open,
   doctors,
-  affectedBy,
+  pending,
   onClose,
   onSubmit,
 }) {
@@ -139,7 +145,7 @@ export default function DoctorAbsenceModal({
         </DialogHeader>
         <AbsenceForm
           doctors={doctors}
-          affectedBy={affectedBy}
+          pending={pending}
           onClose={onClose}
           onSubmit={onSubmit}
         />

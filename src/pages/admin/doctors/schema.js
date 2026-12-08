@@ -2,7 +2,7 @@ import { z } from "zod";
 import i18n from "@/i18n";
 import { msg, toErrors } from "@/lib/validation";
 
-// labelKey: مفتاح اسم الحقل بملف الترجمة، يندمج برسائل الخطأ
+// labelKey: مفتاح اسم الحقل في ملف الترجمة، ويُدمج في رسائل الخطأ
 const lbl = (labelKey) => () => ({ label: i18n.t(`admin:${labelKey}`) });
 
 const amount = (labelKey, min) =>

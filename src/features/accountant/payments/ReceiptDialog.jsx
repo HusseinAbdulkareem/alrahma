@@ -22,11 +22,13 @@ function Row({ label, value, bold }) {
 
 export default function ReceiptDialog({ receipt, onClose }) {
   const { t } = useTranslation("accountant");
+  const isRefund = receipt?.kind === "refund";
+  const title = t(isRefund ? "receipt.refundTitle" : "receipt.title");
   return (
     <Dialog open={!!receipt} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <DialogContent className="print-receipt max-w-sm">
         <DialogHeader className="text-start sm:text-start" data-print-hide>
-          <DialogTitle>{t("receipt.title")}</DialogTitle>
+          <DialogTitle>{title}</DialogTitle>
           <DialogDescription>
             {t("receipt.description")}
           </DialogDescription>
@@ -36,7 +38,7 @@ export default function ReceiptDialog({ receipt, onClose }) {
           <div className="space-y-3 rounded-md border p-4 text-sm print:border-0 print:p-0">
             <div className="text-center">
               <div className="text-base font-bold">{t("receipt.clinic")}</div>
-              <div className="font-semibold">{t("receipt.title")}</div>
+              <div className="font-semibold">{title}</div>
               <div className="text-xs text-muted-foreground print:text-black">
                 {t("receipt.number", { number: receipt.number })} · {formatDateTime(receipt.at)}
               </div>
@@ -46,17 +48,26 @@ export default function ReceiptDialog({ receipt, onClose }) {
               <Row label={t("receipt.patient")} value={receipt.patient} />
               <Row label={t("receipt.doctor")} value={receipt.doctor} />
               {receipt.items.map((item) => (
-                <Row key={item.label} label={item.label} value={formatIQD(item.amount)} />
+                <Row
+                  key={item.id ?? item.type}
+                  label={item.label ?? t("payments.consultation")}
+                  value={formatIQD(item.amount)}
+                />
               ))}
+              {receipt.discount > 0 && (
+                <Row label={t("receipt.discount")} value={`− ${formatIQD(receipt.discount)}`} />
+              )}
               <Row label={t("receipt.total")} value={formatIQD(receipt.total)} bold />
             </div>
 
             <div className="space-y-1">
               <Row
-                label={t("receipt.received")}
+                label={t(isRefund ? "receipt.refunded" : "receipt.received")}
                 value={formatIQD(receipt.amount)}
                 bold
               />
+              {receipt.note && <Row label={t("receipt.note")} value={receipt.note} />}
+              <Row label={t("receipt.by")} value={receipt.by} />
               {receipt.payments.length > 1 && (
                 <div className="space-y-1 border-y py-2">
                   <div className="text-xs font-semibold">{t("receipt.payments")}</div>

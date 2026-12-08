@@ -10,7 +10,7 @@ export const toErrors = (issues) => {
   return errors;
 };
 
-// رسالة خطأ لـ Zod تنترجم وقت التحقق (مو وقت تحميل الملف)، فتتبع اللغة الحالية
+// رسالة خطأ لـ Zod تُترجم وقت التحقق (لا وقت تحميل الملف)، فتتبع اللغة الحالية
 // مثال: z.string().min(3, msg("admin:doctors.v.name"))
 export const msg = (key, params) => ({
   error: () => i18n.t(key, typeof params === "function" ? params() : params),

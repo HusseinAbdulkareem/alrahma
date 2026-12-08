@@ -9,17 +9,21 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import DatePicker from "@/components/shared/DatePicker";
 import FormField from "@/components/shared/FormField";
 import SlotPicker from "@/components/shared/SlotPicker";
-import { TODAY } from "@/data";
+import { useApi } from "@/lib/query";
+import { today } from "@/lib/utils";
 import { validateReschedule } from "@/pages/reception/appointments/schema";
 
-function RescheduleForm({ appointment, getSlots, onClose, onSubmit }) {
+function RescheduleForm({ appointment, pending, onClose, onSubmit }) {
   const { t } = useTranslation("reception");
-  const [form, setForm] = useState({ date: appointment.date, time: "" });
+  const [form, setForm] = useState({
+    // الموعد المنتظر لإعادة الحجز قد يكون تاريخه قد فات
+    date: appointment.date < today() ? today() : appointment.date,
+    time: "",
+  });
   const [errors, setErrors] = useState({});
 
   const setField = (field, value) => {
@@ -31,11 +35,12 @@ function RescheduleForm({ appointment, getSlots, onClose, onSubmit }) {
     setErrors((prev) => ({ ...prev, [field]: undefined, time: undefined }));
   };
 
-  const { slots, hasShift } = getSlots(
-    appointment.doctorId,
-    form.date,
-    appointment.id,
-  );
+  // يُرسل رقم الموعد حتى لا يُحسب وقته الحالي محجوزاً
+  const day = useApi(`reception/doctors/${appointment.doctorId}/slots`, {
+    date: form.date,
+    visitType: appointment.visitType,
+    appointmentId: appointment.id,
+  }).data;
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -49,7 +54,7 @@ function RescheduleForm({ appointment, getSlots, onClose, onSubmit }) {
       <FormField label={t("appointments.reschedule.newDate")} htmlFor="date" error={errors.date}>
         <DatePicker
           id="date"
-          min={TODAY}
+          min={today()}
           value={form.date}
           onChange={(value) => setField("date", value)}
         />
@@ -58,8 +63,7 @@ function RescheduleForm({ appointment, getSlots, onClose, onSubmit }) {
       <div className="space-y-2">
         <Label>{t("booking.available")}</Label>
         <SlotPicker
-          slots={slots}
-          hasShift={hasShift}
+          day={day}
           hasDoctor
           value={form.time}
           onChange={(time) => setField("time", time)}
@@ -68,7 +72,7 @@ function RescheduleForm({ appointment, getSlots, onClose, onSubmit }) {
       </div>
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">{t("appointments.reschedule.save")}</Button>
+        <Button type="submit" disabled={pending}>{t("appointments.reschedule.save")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
           {t("appointments.reschedule.cancel")}
         </Button>
@@ -79,7 +83,7 @@ function RescheduleForm({ appointment, getSlots, onClose, onSubmit }) {
 
 export default function RescheduleModal({
   appointment,
-  getSlots,
+  pending,
   onClose,
   onSubmit,
 }) {
@@ -90,14 +94,14 @@ export default function RescheduleModal({
         <DialogHeader className="text-start sm:text-start">
           <DialogTitle>{t("appointments.reschedule.title", { patient: appointment?.patient })}</DialogTitle>
           <DialogDescription>
-            {t("appointments.reschedule.description", { doctor: appointment?.doctor.name })}
+            {t("appointments.reschedule.description", { doctor: appointment?.doctor })}
           </DialogDescription>
         </DialogHeader>
         {appointment && (
           <RescheduleForm
             key={appointment.id}
             appointment={appointment}
-            getSlots={getSlots}
+            pending={pending}
             onClose={onClose}
             onSubmit={onSubmit}
           />

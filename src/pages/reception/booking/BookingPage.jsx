@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -14,8 +13,8 @@ import PageHeader from "@/components/shared/PageHeader";
 import DatePicker from "@/components/shared/DatePicker";
 import FormField from "@/components/shared/FormField";
 import SlotPicker from "@/components/shared/SlotPicker";
-import { formatIQD } from "@/lib/utils";
-import { TODAY } from "@/data";
+import PatientSearch from "@/components/shared/PatientSearch";
+import { formatIQD, today } from "@/lib/utils";
 import { visitTypes } from "./schema";
 import { useBooking } from "./useBooking";
 
@@ -26,12 +25,10 @@ export default function BookingPage() {
     errors,
     setField,
     submit,
-    patients,
+    undoAbsence,
+    pending,
     doctors,
-    slots,
-    hasShift,
-    fee,
-    duration,
+    day,
   } = useBooking();
 
   return (
@@ -43,21 +40,11 @@ export default function BookingPage() {
 
       <Card className="space-y-4 p-5">
         <FormField label={t("booking.patient")} htmlFor="patientId" error={errors.patientId}>
-          <Select
-            value={form.patientId}
-            onValueChange={(v) => setField("patientId", v)}
-          >
-            <SelectTrigger id="patientId">
-              <SelectValue placeholder={t("booking.pickPatient")} />
-            </SelectTrigger>
-            <SelectContent>
-              {patients.map((p) => (
-                <SelectItem key={p.id} value={String(p.id)}>
-                  {p.name} — {p.phone}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <PatientSearch
+            id="patientId"
+            value={form.patient}
+            onChange={(patient) => setField("patient", patient)}
+          />
         </FormField>
 
         <div className="grid gap-4 sm:grid-cols-3">
@@ -81,7 +68,7 @@ export default function BookingPage() {
           <FormField label={t("booking.date")} htmlFor="date" error={errors.date}>
             <DatePicker
               id="date"
-              min={TODAY}
+              min={today()}
               value={form.date}
               onChange={(value) => setField("date", value)}
             />
@@ -108,16 +95,16 @@ export default function BookingPage() {
         <div className="space-y-2">
           <Label>
             {t("booking.available")}
-            {duration > 0 && (
+            {day && (
               <span className="ms-2 text-xs font-normal text-muted-foreground">
-                {t("booking.duration", { minutes: duration })}
+                {t("booking.duration", { minutes: day.duration })}
               </span>
             )}
           </Label>
           <SlotPicker
-            slots={slots}
-            hasShift={hasShift}
+            day={day}
             hasDoctor={!!form.doctorId}
+            onUndoAbsence={undoAbsence}
             value={form.time}
             onChange={(time) => setField("time", time)}
             error={errors.time}
@@ -130,11 +117,11 @@ export default function BookingPage() {
           <div className="text-sm text-muted-foreground">
             {t("booking.fee")}{" "}
             <span className="font-semibold text-foreground">
-              {fee ? formatIQD(fee) : "—"}
+              {form.doctorId && day ? formatIQD(day.fee) : "—"}
             </span>{" "}
             · {t("booking.payAtAccounts")}
           </div>
-          <Button type="submit">{t("booking.confirm")}</Button>
+          <Button type="submit" disabled={pending}>{t("booking.confirm")}</Button>
         </div>
       </Card>
     </form>

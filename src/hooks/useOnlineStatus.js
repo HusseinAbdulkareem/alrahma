@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-// حالة الاتصال بالإنترنت (تتحدث لحظيًا)
+// حالة الاتصال بالشبكة (تتحدث لحظياً)
 export function useOnlineStatus() {
   const [online, setOnline] = useState(() => navigator.onLine);
 

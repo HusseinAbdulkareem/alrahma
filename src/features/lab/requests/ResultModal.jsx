@@ -19,13 +19,15 @@ import {
   validateResult,
 } from "@/pages/lab/requests/schema";
 
-function ResultForm({ request, onClose, onSubmit }) {
+function ResultForm({ request, pending, onClose, onSubmit }) {
   const { t } = useTranslation("lab");
   const isEdit = request.status !== "pending";
   const { kind, unit } = request.test;
   const [form, setForm] = useState({
     value: request.result?.value ?? "",
-    fileName: request.result?.fileName ?? "",
+    // تعديل نتيجة ملف يعني رفع ملف جديد
+    fileName: "",
+    file: null,
     reason: "",
   });
   const [errors, setErrors] = useState({});
@@ -39,17 +41,18 @@ function ResultForm({ request, onClose, onSubmit }) {
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.size > MAX_FILE_MB * 1024 * 1024) {
-      setField("fileName", "");
+      setForm((prev) => ({ ...prev, fileName: "", file: null }));
       setErrors((prev) => ({ ...prev, fileName: t("requests.resultForm.fileTooBig", { mb: MAX_FILE_MB }) }));
       return;
     }
-    setField("fileName", file.name);
+    setForm((prev) => ({ ...prev, fileName: file.name, file }));
+    setErrors((prev) => ({ ...prev, fileName: undefined }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const { data, errors } = validateResult(form, { kind, isEdit });
-    if (data) onSubmit(data);
+    if (data) onSubmit({ ...data, file: form.file });
     else setErrors(errors);
   };
 
@@ -88,7 +91,7 @@ function ResultForm({ request, onClose, onSubmit }) {
         <div className="space-y-1 rounded-md border bg-muted/40 p-3 text-sm">
           <div className="font-semibold">{t("requests.resultForm.history")}</div>
           {request.history.map((h) => (
-            <div key={h.at} className="text-xs text-muted-foreground">
+            <div key={h.at + h.previous} className="text-xs text-muted-foreground">
               {t("requests.resultForm.was")} <span dir="ltr">{h.previous}</span> · {h.by} · {formatDateTime(h.at)}
               {h.reason ? ` · ${h.reason}` : ""}
             </div>
@@ -97,7 +100,7 @@ function ResultForm({ request, onClose, onSubmit }) {
       )}
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">{isEdit ? t("requests.resultForm.saveEdit") : t("requests.resultForm.save")}</Button>
+        <Button type="submit" disabled={pending}>{isEdit ? t("requests.resultForm.saveEdit") : t("requests.resultForm.save")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
           {t("requests.resultForm.cancel")}
         </Button>
@@ -106,7 +109,7 @@ function ResultForm({ request, onClose, onSubmit }) {
   );
 }
 
-export default function ResultModal({ target, onClose, onSubmit }) {
+export default function ResultModal({ target, pending, onClose, onSubmit }) {
   const { t } = useTranslation("lab");
   const isEdit = target ? target.status !== "pending" : false;
 
@@ -122,7 +125,7 @@ export default function ResultModal({ target, onClose, onSubmit }) {
               : t("requests.resultForm.enterNote")}
           </DialogDescription>
         </DialogHeader>
-        {target && <ResultForm request={target} onClose={onClose} onSubmit={onSubmit} />}
+        {target && <ResultForm request={target} pending={pending} onClose={onClose} onSubmit={onSubmit} />}
       </DialogContent>
     </Dialog>
   );

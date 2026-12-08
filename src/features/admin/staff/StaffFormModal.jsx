@@ -30,7 +30,7 @@ const emptyForm = {
   isActive: true,
 };
 
-function StaffForm({ member, onClose, onSubmit }) {
+function StaffForm({ member, pending, onClose, onSubmit }) {
   const { t } = useTranslation("admin");
   const isEdit = !!member;
   const [form, setForm] = useState(
@@ -113,7 +113,7 @@ function StaffForm({ member, onClose, onSubmit }) {
       </Label>
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">{t("staff.form.save")}</Button>
+        <Button type="submit" disabled={pending}>{t("staff.form.save")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
           {t("staff.form.cancel")}
         </Button>
@@ -122,7 +122,7 @@ function StaffForm({ member, onClose, onSubmit }) {
   );
 }
 
-export default function StaffFormModal({ open, member, onClose, onSubmit }) {
+export default function StaffFormModal({ open, member, pending, onClose, onSubmit }) {
   const { t } = useTranslation("admin");
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
@@ -133,7 +133,7 @@ export default function StaffFormModal({ open, member, onClose, onSubmit }) {
             {t("staff.form.hint")}
           </DialogDescription>
         </DialogHeader>
-        <StaffForm member={member} onClose={onClose} onSubmit={onSubmit} />
+        <StaffForm member={member} pending={pending} onClose={onClose} onSubmit={onSubmit} />
       </DialogContent>
     </Dialog>
   );

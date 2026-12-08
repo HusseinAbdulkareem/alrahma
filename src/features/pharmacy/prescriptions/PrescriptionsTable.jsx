@@ -12,13 +12,11 @@ import {
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
 import TablePagination from "@/components/shared/TablePagination";
-import { usePagination } from "@/hooks/usePagination";
 import { formatDateTime } from "@/lib/utils";
 import { statuses } from "@/pages/pharmacy/prescriptions/schema";
 import { Card } from "@/components/ui/card";
 
-export default function PrescriptionsTable({ rows, onOpen }) {
-  const pager = usePagination(rows, 10);
+export default function PrescriptionsTable({ rows, pager, onOpen }) {
   const { t } = useTranslation("pharmacy");
   return (
     <Card className="overflow-hidden">
@@ -43,7 +41,7 @@ export default function PrescriptionsTable({ rows, onOpen }) {
               description={t("prescriptions.table.emptyDesc")}
             />
           )}
-          {pager.items.map((row, index) => {
+          {rows.map((row, index) => {
             const status = statuses[row.status];
             const [first, ...rest] = row.items;
             return (

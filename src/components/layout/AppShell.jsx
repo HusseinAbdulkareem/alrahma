@@ -19,6 +19,7 @@ import { useLocation } from "react-router-dom";
 import useHandleRoutes from "@/app/router";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
+import NotificationBell from "@/components/layout/NotificationBell";
 import OfflineBanner from "@/components/layout/OfflineBanner";
 
 export default function AppShell({ children }) {
@@ -75,6 +76,7 @@ export default function AppShell({ children }) {
           </Breadcrumb>
 
           <div className="ms-auto flex items-center gap-2">
+            <NotificationBell />
             <LanguageSwitcher />
           </div>
         </header>

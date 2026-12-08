@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { LogIn, UserX } from "lucide-react";
+import { LogIn, Undo2, UserX } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,12 +17,12 @@ import { formatTime } from "@/lib/utils";
 import { statuses } from "@/pages/reception/queue/schema";
 import { Card } from "@/components/ui/card";
 
-function Actions({ row, onCheckIn, onNoShow }) {
+function Actions({ row, pending, onCheckIn, onNoShow, onUndo }) {
   const { t } = useTranslation("reception");
   if (row.status === "booked") {
     return (
       <div className="flex gap-1">
-        <Button size="sm" onClick={() => onCheckIn(row)}>
+        <Button size="sm" disabled={pending} onClick={() => onCheckIn(row)}>
           <LogIn className="h-4 w-4 me-1" />
           {t("queue.table.arrive")}
         </Button>
@@ -36,6 +36,14 @@ function Actions({ row, onCheckIn, onNoShow }) {
           {t("queue.table.noShow")}
         </Button>
       </div>
+    );
+  }
+  if (row.canUndo) {
+    return (
+      <Button size="sm" variant="ghost" disabled={pending} onClick={() => onUndo(row)}>
+        <Undo2 className="h-4 w-4 me-1" />
+        {t("queue.table.undo")}
+      </Button>
     );
   }
   return <span className="text-muted-foreground">—</span>;
@@ -55,8 +63,10 @@ function Payment({ row }) {
 
 export default function QueueTable({
   rows,
+  pending,
   onCheckIn,
   onNoShow,
+  onUndo,
 }) {
   const pager = usePagination(rows, 15);
   const { t } = useTranslation("reception");
@@ -86,14 +96,14 @@ export default function QueueTable({
           {pager.items.map((row, index) => {
             const status = statuses[row.status];
             return (
-              <TableRow key={row.id}>
+              <TableRow key={row.appointmentId}>
                 <TableCell className="text-muted-foreground">{pager.offset + index + 1}</TableCell>
                 <TableCell className="whitespace-nowrap">
                   {row.position ? (
                     <>
                       <div className="font-bold text-primary">{row.position}</div>
                       <div className="text-xs text-muted-foreground">
-                        {t("queue.table.turnAt", { doctor: row.doctor.name })}
+                        {t("queue.table.turnAt", { doctor: row.doctor })}
                       </div>
                     </>
                   ) : (
@@ -105,7 +115,7 @@ export default function QueueTable({
                     <span className="font-semibold">{row.patient}</span>
                   </div>
                 </TableCell>
-                <TableCell className="text-sm">{row.doctor.name}</TableCell>
+                <TableCell className="text-sm">{row.doctor}</TableCell>
                 <TableCell className="whitespace-nowrap text-sm">
                   {row.time ? formatTime(row.time) : t("queue.table.noAppointment")}
                 </TableCell>
@@ -120,8 +130,10 @@ export default function QueueTable({
                 <TableCell>
                   <Actions
                     row={row}
+                    pending={pending}
                     onCheckIn={onCheckIn}
                     onNoShow={onNoShow}
+                    onUndo={onUndo}
                   />
                 </TableCell>
               </TableRow>

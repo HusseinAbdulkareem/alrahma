@@ -3,6 +3,7 @@ import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHeader from "@/components/shared/PageHeader";
 import ConfirmDialog from "@/components/shared/ConfirmDialog";
+import QueryState from "@/components/shared/QueryState";
 import ServicesTable from "@/features/admin/services/ServicesTable";
 import ServiceFormModal from "@/features/admin/services/ServiceFormModal";
 import { useServices } from "./useServices";
@@ -10,7 +11,10 @@ import { useServices } from "./useServices";
 export default function ServicesPage() {
   const { t } = useTranslation("admin");
   const {
+    query,
+    pending,
     services,
+    usdRateMissing,
     formOpen,
     editTarget,
     openAdd,
@@ -36,15 +40,19 @@ export default function ServicesPage() {
         }
       />
 
-      <ServicesTable
-        services={services}
-        onEdit={openEdit}
-        onDelete={confirmDelete}
-      />
+      <QueryState query={query}>
+        <ServicesTable
+          services={services}
+          onEdit={openEdit}
+          onDelete={confirmDelete}
+        />
+      </QueryState>
 
       <ServiceFormModal
         open={formOpen}
         service={editTarget}
+        pending={pending}
+        usdRateMissing={usdRateMissing}
         onClose={closeForm}
         onSubmit={saveService}
       />

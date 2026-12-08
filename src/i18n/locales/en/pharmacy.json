@@ -10,7 +10,8 @@
     "status": {
       "ready": "Ready to dispense",
       "dispensed": "Dispensed",
-      "expired": "Expired"
+      "expired": "Expired",
+      "cancelled": "Cancelled"
     },
     "title": "Prescriptions",
     "subtitle": "Receive prescriptions and record the dispensed medicines",
@@ -22,9 +23,6 @@
       "ready": "Ready to dispense",
       "dispensed": "Dispensed",
       "expired": "Expired"
-    },
-    "toast": {
-      "dispensed": "Prescription dispensed"
     },
     "table": {
       "number": "Prescription no.",
@@ -56,7 +54,8 @@
       "requiredQty": "Requested quantity {{qty}}",
       "dispensedNote": "Dispensed on {{date}} by {{by}}. A prescription can be dispensed only once.",
       "title": "Prescription no. {{id}} · {{status}}",
-      "hint": ". Enter the quantity actually dispensed of each medicine. A prescription can be dispensed only once."
+      "hint": ". Enter the quantity actually dispensed of each medicine. A prescription can be dispensed only once.",
+      "cancelledNote": "The doctor cancelled this prescription; do not dispense it."
     }
   }
 }

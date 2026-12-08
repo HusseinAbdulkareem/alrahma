@@ -9,7 +9,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -18,14 +17,16 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import FormField from "@/components/shared/FormField";
+import PatientSearch from "@/components/shared/PatientSearch";
 import { validateWalkIn } from "@/pages/reception/queue/schema";
 
 const emptyForm = { patientId: "", doctorId: "" };
 
-function WalkInForm({ patients, doctors, onClose, onSubmit }) {
+function WalkInForm({ doctors, pending, onClose, onSubmit }) {
   const { t } = useTranslation("reception");
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
+  const [patient, setPatient] = useState(null);
 
   const setField = (field, value) => {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -42,21 +43,14 @@ function WalkInForm({ patients, doctors, onClose, onSubmit }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <FormField label={t("queue.walkInForm.patient")} htmlFor="patientId" error={errors.patientId}>
-        <Select
-          value={form.patientId}
-          onValueChange={(v) => setField("patientId", v)}
-        >
-          <SelectTrigger id="patientId">
-            <SelectValue placeholder={t("queue.walkInForm.pickPatient")} />
-          </SelectTrigger>
-          <SelectContent>
-            {patients.map((p) => (
-              <SelectItem key={p.id} value={String(p.id)}>
-                {p.name} — {p.phone}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <PatientSearch
+          id="patientId"
+          value={patient}
+          onChange={(picked) => {
+            setPatient(picked);
+            setField("patientId", picked ? String(picked.id) : "");
+          }}
+        />
       </FormField>
 
       <FormField label={t("queue.walkInForm.doctor")} htmlFor="doctorId" error={errors.doctorId}>
@@ -78,7 +72,7 @@ function WalkInForm({ patients, doctors, onClose, onSubmit }) {
       </FormField>
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">{t("queue.walkInForm.add")}</Button>
+        <Button type="submit" disabled={pending}>{t("queue.walkInForm.add")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
           {t("queue.walkInForm.cancel")}
         </Button>
@@ -89,8 +83,8 @@ function WalkInForm({ patients, doctors, onClose, onSubmit }) {
 
 export default function WalkInModal({
   open,
-  patients,
   doctors,
+  pending,
   onClose,
   onSubmit,
 }) {
@@ -105,8 +99,8 @@ export default function WalkInModal({
           </DialogDescription>
         </DialogHeader>
         <WalkInForm
-          patients={patients}
           doctors={doctors}
+          pending={pending}
           onClose={onClose}
           onSubmit={onSubmit}
         />

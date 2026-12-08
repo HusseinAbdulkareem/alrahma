@@ -12,15 +12,13 @@ import {
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
 import TablePagination from "@/components/shared/TablePagination";
-import { usePagination } from "@/hooks/usePagination";
 import { formatDate, formatIQD, formatTime } from "@/lib/utils";
 import { statuses, visitTypes } from "@/pages/reception/appointments/schema";
 import { Card } from "@/components/ui/card";
 
 const visitLabel = (value) => visitTypes.find((v) => v.value === value)?.label;
 
-export default function AppointmentsTable({ rows, onReschedule, onCancel }) {
-  const pager = usePagination(rows, 10);
+export default function AppointmentsTable({ rows, pager, onReschedule, onCancel }) {
   const { t } = useTranslation("reception");
   return (
     <Card className="overflow-hidden">
@@ -45,9 +43,8 @@ export default function AppointmentsTable({ rows, onReschedule, onCancel }) {
               description={t("appointments.table.emptyDesc")}
             />
           )}
-          {pager.items.map((row, index) => {
+          {rows.map((row, index) => {
             const status = statuses[row.status];
-            const isCancelled = row.status === "cancelled";
             return (
               <TableRow key={row.id}>
                 <TableCell className="text-muted-foreground">{pager.offset + index + 1}</TableCell>
@@ -58,7 +55,7 @@ export default function AppointmentsTable({ rows, onReschedule, onCancel }) {
                   <span dir="ltr">{row.phone}</span>
                 </TableCell>
                 <TableCell>
-                  <div className="text-sm">{row.doctor.name}</div>
+                  <div className="text-sm">{row.doctor}</div>
                   <div className="text-xs text-muted-foreground">
                     {visitLabel(row.visitType)}
                   </div>
@@ -78,7 +75,7 @@ export default function AppointmentsTable({ rows, onReschedule, onCancel }) {
                   </Badge>
                 </TableCell>
                 <TableCell>
-                  {isCancelled ? (
+                  {!row.canModify ? (
                     <span className="text-muted-foreground">—</span>
                   ) : (
                     <div className="flex gap-1">

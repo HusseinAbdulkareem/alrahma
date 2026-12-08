@@ -11,12 +11,10 @@ import {
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
 import TablePagination from "@/components/shared/TablePagination";
-import { usePagination } from "@/hooks/usePagination";
 import { formatDate } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 
-export default function DoctorPatientsTable({ rows, onOpen }) {
-  const pager = usePagination(rows, 10);
+export default function DoctorPatientsTable({ rows, pager, onOpen }) {
   const { t } = useTranslation("doctor");
   return (
     <Card className="overflow-hidden">
@@ -39,7 +37,7 @@ export default function DoctorPatientsTable({ rows, onOpen }) {
               description={t("patients.table.emptyDesc")}
             />
           )}
-          {pager.items.map((file, index) => (
+          {rows.map((file, index) => (
             <TableRow key={file.id}>
               <TableCell className="text-muted-foreground">{pager.offset + index + 1}</TableCell>
               <TableCell>
@@ -58,7 +56,7 @@ export default function DoctorPatientsTable({ rows, onOpen }) {
                   <span className="text-muted-foreground">{t("patients.table.noVisit")}</span>
                 )}
               </TableCell>
-              <TableCell className="text-sm">{file.visits.length}</TableCell>
+              <TableCell className="text-sm">{file.visitsCount}</TableCell>
               <TableCell>
                 <Button size="sm" variant="outline" onClick={() => onOpen(file)}>
                   <FolderOpen className="h-4 w-4 me-1" />

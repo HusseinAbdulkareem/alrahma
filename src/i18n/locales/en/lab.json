@@ -3,7 +3,8 @@
     "status": {
       "pending": "Awaiting result",
       "draft": "Awaiting confirmation",
-      "confirmed": "Confirmed"
+      "confirmed": "Confirmed",
+      "cancelled": "Cancelled"
     },
     "validation": {
       "value": "Enter the value",
@@ -30,12 +31,6 @@
       "title": "Confirm result",
       "action": "Confirm",
       "description": "After confirmation, the {{test}} result becomes visible to the doctor and to the patient {{patient}}. Continue?"
-    },
-    "toast": {
-      "updated": "Result updated",
-      "saved": "Result saved, awaiting confirmation",
-      "added": "Request added",
-      "confirmed": "Result confirmed and the doctor and patient notified"
     },
     "external": "External (outside the complex)",
     "newForm": {
@@ -65,7 +60,8 @@
       "abnormal": "Out of range",
       "edited": "Edited",
       "age": "{{age}} years",
-      "normal": "Normal {{min}} - {{max}} {{unit}}"
+      "normal": "Normal {{min}} - {{max}} {{unit}}",
+      "cancel": "Cancel"
     },
     "gender": {
       "male": "Male",
@@ -87,6 +83,11 @@
       "was": "Was",
       "editNote": ". The edit is logged with the old value and your name.",
       "enterNote": ". The patient and doctor only see it after confirmation."
+    },
+    "cancel": {
+      "title": "Cancel test request",
+      "action": "Cancel request",
+      "description": "Cancel {{test}} for {{patient}}? Its price is removed from the invoice."
     }
   }
 }

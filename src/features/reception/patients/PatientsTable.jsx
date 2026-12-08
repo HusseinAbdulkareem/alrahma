@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Pencil } from "lucide-react";
+import { Pencil, Unlink } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -11,7 +12,6 @@ import {
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
 import TablePagination from "@/components/shared/TablePagination";
-import { usePagination } from "@/hooks/usePagination";
 import { genders } from "@/pages/reception/patients/schema";
 import { Card } from "@/components/ui/card";
 
@@ -22,8 +22,7 @@ const formatBirthDate = (iso) => {
   return `${day}/${month}/${year}`;
 };
 
-export default function PatientsTable({ patients, onEdit }) {
-  const pager = usePagination(patients, 10);
+export default function PatientsTable({ patients, pager, onEdit, onUnlink }) {
   const { t } = useTranslation("reception");
   return (
     <Card className="overflow-hidden">
@@ -46,11 +45,16 @@ export default function PatientsTable({ patients, onEdit }) {
               description={t("patients.table.emptyDesc")}
             />
           )}
-          {pager.items.map((patient, index) => (
+          {patients.map((patient, index) => (
             <TableRow key={patient.id}>
               <TableCell className="text-muted-foreground">{pager.offset + index + 1}</TableCell>
               <TableCell>
                 <div className="font-semibold">{patient.name}</div>
+                {patient.noShowCount > 0 && (
+                  <Badge className="bg-destructive/10 text-destructive">
+                    {t("patients.table.noShows", { count: patient.noShowCount })}
+                  </Badge>
+                )}
               </TableCell>
               <TableCell className="whitespace-nowrap text-sm">
                 <span dir="ltr">{patient.phone}</span>
@@ -68,6 +72,18 @@ export default function PatientsTable({ patients, onEdit }) {
                 >
                   <Pencil className="h-4 w-4" />
                 </Button>
+                {patient.hasAccount && (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="text-destructive hover:text-destructive"
+                    aria-label={t("patients.table.unlink")}
+                    title={t("patients.table.unlink")}
+                    onClick={() => onUnlink(patient)}
+                  >
+                    <Unlink className="h-4 w-4" />
+                  </Button>
+                )}
               </TableCell>
             </TableRow>
           ))}

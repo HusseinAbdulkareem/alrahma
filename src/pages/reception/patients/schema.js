@@ -1,6 +1,7 @@
 import i18n from "@/i18n";
 import { z } from "zod";
 import { msg, toErrors } from "@/lib/validation";
+import { today } from "@/lib/utils";
 
 export const genders = [
   { value: "male", get label() { return i18n.t("reception:patients.gender.male"); } },
@@ -20,25 +21,13 @@ export const patientSchema = z.object({
   birthDate: z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/, msg("reception:patients.validation.birth"))
-    .refine((d) => d <= "2026-12-02", msg("reception:patients.validation.birthFuture")),
+    .refine((d) => d <= today(), msg("reception:patients.validation.birthFuture")),
 });
 
-export function validatePatient(form, others) {
+// تكرار الاسم وتاريخ الميلاد يتحقق منه الخادم
+export function validatePatient(form) {
   const result = patientSchema.safeParse(form);
-  const errors = {};
-
-  if (result.success) {
-    const duplicate = others.find(
-      (p) =>
-        p.name.trim() === result.data.name &&
-        p.birthDate === result.data.birthDate,
-    );
-    if (duplicate) {
-      errors.name = i18n.t("reception:patients.validation.duplicate");
-      return { data: null, errors };
-    }
-    return { data: result.data, errors };
-  }
+  if (result.success) return { data: result.data, errors: {} };
 
   return { data: null, errors: toErrors(result.error.issues) };
 }

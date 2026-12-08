@@ -1,93 +1,69 @@
-import { useState } from "react";
+import { useCallback, useContext, useRef, useState } from "react";
 import { toast } from "sonner";
 import i18n from "@/i18n";
-import {
-  TODAY,
-  ageOfPatient,
-  doctorById,
-  initialTickets,
-  patientById,
-  tests,
-  visits as seedVisits,
-} from "@/data";
-
-// الطبيب الحالي (لحد ما يرتبط الدخول بالباك إند)
-export const CURRENT_DOCTOR_ID = 1;
-
-const order = { inConsult: 0, waiting: 1, booked: 2, done: 3 };
+import { Context } from "@/hooks/Context";
+import { useAction, useApi } from "@/lib/query";
 
 export function useDoctorQueue() {
-  const [tickets, setTickets] = useState(initialTickets);
-  const [visits, setVisits] = useState(seedVisits);
+  const { user } = useContext(Context);
   const [consultId, setConsultId] = useState(null);
+  const [filePatient, setFilePatient] = useState(null);
+  // ما كُتب في الكشف يبقى في الذاكرة عند إغلاق النافذة للمتابعة لاحقاً
+  const drafts = useRef({});
+  const { run, pending } = useAction();
 
-  const mine = tickets.filter(
-    (t) => t.doctorId === CURRENT_DOCTOR_ID && t.status !== "noShow",
+  const query = useApi("doctor/queue", undefined, { refetchInterval: 15000 });
+  const tests = useApi("doctor/tests", undefined, { staleTime: 5 * 60000 }).data ?? [];
+  const rows = query.data?.rows ?? [];
+  const target = rows.find((r) => r.appointmentId === consultId && r.status !== "done") ?? null;
+
+  const history = useApi(`doctor/patients/${target?.patientId}`, undefined, { enabled: !!target }).data?.visits;
+
+  const saveDraft = useCallback(
+    (form) => {
+      drafts.current[consultId] = form;
+    },
+    [consultId],
   );
-  const hasActive = mine.some((t) => t.status === "inConsult");
 
-  const rows = mine
-    .map((t) => {
-      const patient = patientById(t.patientId);
-      return { ...t, gender: patient.gender, age: ageOfPatient(patient) };
-    })
-    .sort((a, b) =>
-      order[a.status] !== order[b.status]
-        ? order[a.status] - order[b.status]
-        : (a.time ?? a.arrivedAt ?? "").localeCompare(b.time ?? b.arrivedAt ?? ""),
-    );
+  // يبدأ الكشف (واحد فقط في الوقت نفسه) ثم يفتح نافذته
+  const startConsult = (row) =>
+    run({
+      url: `doctor/queue/${row.appointmentId}/start`,
+      done: () => setConsultId(row.appointmentId),
+    });
 
-  const count = (status) => mine.filter((t) => t.status === status).length;
-  const counts = { waiting: count("waiting"), inConsult: count("inConsult"), done: count("done") };
-
-  const update = (id, changes) =>
-    setTickets((prev) => prev.map((t) => (t.id === id ? { ...t, ...changes } : t)));
-
-  // يبدأ الكشف (واحد بس بنفس الوقت) ثم يفتح نافذة الكشف
-  const startConsult = (ticket) => {
-    update(ticket.id, { status: "inConsult" });
-    setConsultId(ticket.id);
-  };
-  const openConsult = (ticket) => setConsultId(ticket.id);
-  const closeConsult = () => setConsultId(null);
-
-  const target = rows.find((r) => r.id === consultId) ?? null;
-
-  const finishConsult = (data) => {
-    update(target.id, { status: "done" });
-    setVisits((prev) => [
-      {
-        id: Date.now(),
-        patientId: target.patientId,
-        patient: target.patient,
-        doctorId: CURRENT_DOCTOR_ID,
-        doctor: doctorById(CURRENT_DOCTOR_ID).name,
-        date: TODAY,
-        diagnosis: data.diagnosis,
-        notes: data.notes,
+  const finishConsult = ({ testKeys, items, ...data }) =>
+    run({
+      url: `doctor/queue/${target.appointmentId}/finish`,
+      body: { ...data, items, serviceIds: testKeys.map(Number) },
+      done: () => {
+        delete drafts.current[target.appointmentId];
+        setConsultId(null);
+        if (items.length) toast.info(i18n.t("doctor:toast.toPharmacy", { count: items.length }));
+        if (testKeys.length) toast.info(i18n.t("doctor:toast.toLab", { count: testKeys.length }));
       },
-      ...prev,
-    ]);
-    setConsultId(null);
-    toast.success(i18n.t("doctor:toast.finished", { patient: target.patient }));
-    if (data.items.length) toast.info(i18n.t("doctor:toast.toPharmacy", { count: data.items.length }));
-    if (data.testKeys.length) toast.info(i18n.t("doctor:toast.toLab", { count: data.testKeys.length }));
-  };
+    });
 
   return {
+    doctor: user,
+    query,
     rows,
-    counts,
-    hasActive,
+    counts: query.data?.counts,
+    hasActive: rows.some((r) => r.status === "inConsult"),
+    pending,
     startConsult,
-    openConsult,
+    openConsult: (row) => setConsultId(row.appointmentId),
     target,
-    closeConsult,
+    closeConsult: () => setConsultId(null),
     finishConsult,
-    history: target
-      ? visits
-          .filter((v) => v.patientId === target.patientId)
-          .sort((a, b) => b.date.localeCompare(a.date))
-      : [],
+    draft: drafts.current[consultId],
+    saveDraft,
+    history,
     tests,
+    filePatient,
+    openFile: (row) =>
+      setFilePatient({ id: row.patientId, name: row.patient, gender: row.gender, age: row.age }),
+    closeFile: () => setFilePatient(null),
   };
 }

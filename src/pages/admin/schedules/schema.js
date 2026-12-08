@@ -35,7 +35,7 @@ export const scheduleSchema = z
     error: () => i18n.t("admin:schedules.validation.order"),
   });
 
-// others: دوام نفس الطبيب بدون السجل اللي يتعدل
+// others: دوام الطبيب نفسه دون السجل الجاري تعديله
 export function validateSchedule(form, others) {
   const result = scheduleSchema.safeParse(form);
   if (!result.success) return { data: null, errors: toErrors(result.error.issues) };

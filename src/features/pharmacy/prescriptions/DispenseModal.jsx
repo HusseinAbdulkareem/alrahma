@@ -14,7 +14,7 @@ import NumberInput from "@/components/shared/NumberInput";
 import { formatDateTime } from "@/lib/utils";
 import { statuses, validateDispense } from "@/pages/pharmacy/prescriptions/schema";
 
-function DispenseForm({ prescription, onClose, onSubmit }) {
+function DispenseForm({ prescription, pending, onClose, onSubmit }) {
   const { t } = useTranslation("pharmacy");
   const [form, setForm] = useState(
     Object.fromEntries(prescription.items.map((i) => [String(i.id), String(i.qty)])),
@@ -74,7 +74,7 @@ function DispenseForm({ prescription, onClose, onSubmit }) {
       )}
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">{t("prescriptions.modal.confirm")}</Button>
+        <Button type="submit" disabled={pending}>{t("prescriptions.modal.confirm")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
           {t("prescriptions.modal.cancel")}
         </Button>
@@ -106,7 +106,7 @@ function Details({ prescription, onClose }) {
       <p className="text-sm text-muted-foreground">
         {isDispensed
           ? t("prescriptions.modal.dispensedNote", { date: formatDateTime(prescription.dispensedAt), by: prescription.dispensedBy })
-          : t("prescriptions.modal.expiredNote")}
+          : t(prescription.status === "cancelled" ? "prescriptions.modal.cancelledNote" : "prescriptions.modal.expiredNote")}
       </p>
       <DialogFooter>
         <Button variant="outline" onClick={onClose}>
@@ -117,7 +117,7 @@ function Details({ prescription, onClose }) {
   );
 }
 
-export default function DispenseModal({ target, onClose, onSubmit }) {
+export default function DispenseModal({ target, pending, onClose, onSubmit }) {
   const { t } = useTranslation("pharmacy");
   const isReady = target?.status === "ready";
 
@@ -137,7 +137,7 @@ export default function DispenseModal({ target, onClose, onSubmit }) {
         </DialogHeader>
         {target &&
           (isReady ? (
-            <DispenseForm prescription={target} onClose={onClose} onSubmit={onSubmit} />
+            <DispenseForm prescription={target} pending={pending} onClose={onClose} onSubmit={onSubmit} />
           ) : (
             <Details prescription={target} onClose={onClose} />
           ))}

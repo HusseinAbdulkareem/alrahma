@@ -10,15 +10,13 @@ import {
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
 import TablePagination from "@/components/shared/TablePagination";
-import { usePagination } from "@/hooks/usePagination";
 import { formatDateTime } from "@/lib/utils";
 import { actions } from "@/pages/admin/audit/schema";
 import { Card } from "@/components/ui/card";
 
 const findAction = (value) => actions.find((a) => a.value === value);
 
-export default function AuditTable({ rows }) {
-  const pager = usePagination(rows, 15);
+export default function AuditTable({ rows, pager }) {
   const { t } = useTranslation("admin");
   return (
     <Card className="overflow-hidden">
@@ -40,7 +38,7 @@ export default function AuditTable({ rows }) {
               description={t("audit.table.emptyDesc")}
             />
           )}
-          {pager.items.map((row, index) => {
+          {rows.map((row, index) => {
             const action = findAction(row.action);
             return (
               <TableRow key={row.id}>

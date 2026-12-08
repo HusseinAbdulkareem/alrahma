@@ -6,10 +6,11 @@ export const statuses = {
   ready: { get label() { return i18n.t("pharmacy:prescriptions.status.ready"); }, className: "bg-warning/15 text-warning" },
   dispensed: { get label() { return i18n.t("pharmacy:prescriptions.status.dispensed"); }, className: "bg-success/15 text-success" },
   expired: { get label() { return i18n.t("pharmacy:prescriptions.status.expired"); }, className: "bg-destructive/10 text-destructive" },
+  cancelled: { get label() { return i18n.t("pharmacy:prescriptions.status.cancelled"); }, className: "bg-muted text-muted-foreground" },
 };
 
 // ── صرف وصفة ─────────────────────────────────────
-// الوصفة تنصرف مرة وحدة، فنسجل الكمية اللي انصرفت فعلًا لكل دواء (ممكن أقل إذا ما متوفر)
+// تُصرف الوصفة مرة واحدة، فتُسجَّل الكمية المصروفة فعلاً لكل دواء (قد تكون أقل إن لم يتوفر)
 // items: أدوية الوصفة { id, name, qty }
 export function validateDispense(form, items) {
   const shape = Object.fromEntries(

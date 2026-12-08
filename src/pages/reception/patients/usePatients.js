@@ -1,55 +1,55 @@
-import i18n from "@/i18n";
 import { useState } from "react";
-import { toast } from "sonner";
-import { patients as seedPatients } from "@/data";
+import { useDebounced } from "@/hooks/useDebounced";
+import { serverPager, useAction, useApi } from "@/lib/query";
 
 export function usePatients() {
-  const [patients, setPatients] = useState(seedPatients);
   const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
   const [formOpen, setFormOpen] = useState(false);
   const [editTarget, setEditTarget] = useState(null); // null = إضافة
+  const [unlinkTarget, setUnlinkTarget] = useState(null);
+  const term = useDebounced(search.trim());
+  const { run, pending } = useAction();
 
-  const term = search.trim();
-  const filtered = patients.filter(
-    (p) => p.name.includes(term) || p.phone.includes(term),
-  );
+  const query = useApi("reception/patients", { search: term, page, perPage: 10 }, { list: true });
 
-  // ── إضافة / تعديل (بدون حذف: الملف الطبي ما ينمسح) ──
-  const openAdd = () => {
-    setEditTarget(null);
-    setFormOpen(true);
-  };
-  const openEdit = (patient) => {
+  const openForm = (patient) => {
     setEditTarget(patient);
     setFormOpen(true);
   };
-  const closeForm = () => setFormOpen(false);
-
-  const savePatient = (data) => {
-    if (editTarget) {
-      setPatients((prev) =>
-        prev.map((p) => (p.id === editTarget.id ? { ...p, ...data } : p)),
-      );
-      toast.success(i18n.t("reception:patients.toast.updated"));
-    } else {
-      setPatients((prev) => [{ id: Date.now(), ...data }, ...prev]);
-      toast.success(i18n.t("reception:patients.toast.added"));
-    }
-    setFormOpen(false);
-  };
 
   return {
-    patients: filtered,
-    total: patients.length,
+    query,
+    patients: query.data?.items ?? [],
+    pager: serverPager(query.data, setPage),
+    total: query.data?.total ?? 0,
     search,
-    setSearch,
-    others: patients.filter((p) => p.id !== editTarget?.id),
+    setSearch: (value) => {
+      setSearch(value);
+      setPage(1);
+    },
+    pending,
 
+    // إضافة وتعديل فقط: الملف الطبي لا يُحذف
     formOpen,
     editTarget,
-    openAdd,
-    openEdit,
-    closeForm,
-    savePatient,
+    openAdd: () => openForm(null),
+    openEdit: openForm,
+    closeForm: () => setFormOpen(false),
+    savePatient: (data) =>
+      run({
+        method: editTarget ? "put" : "post",
+        url: editTarget ? `reception/patients/${editTarget.id}` : "reception/patients",
+        body: data,
+        done: () => setFormOpen(false),
+      }),
+
+    unlinkTarget,
+    confirmUnlink: setUnlinkTarget,
+    cancelUnlink: () => setUnlinkTarget(null),
+    unlink: () => {
+      run({ method: "delete", url: `reception/patients/${unlinkTarget.id}/account` });
+      setUnlinkTarget(null);
+    },
   };
 }

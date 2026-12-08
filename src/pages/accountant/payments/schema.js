@@ -32,3 +32,28 @@ export function validatePayment(form, { max, requireNote }) {
   if (result.success) return { data: result.data, errors: {} };
   return { data: null, errors: toErrors(result.error.issues) };
 }
+
+// ── الخصم ─────────────────────────────────────────
+// الصفر يلغي الخصم، وعندها لا يلزم سبب
+export function validateDiscount(form, { max }) {
+  const schema = z
+    .object({
+      amount: z
+        .string()
+        .min(1, msg("accountant:payments.validation.amountRequired"))
+        .pipe(
+          z.coerce
+            .number()
+            .int(msg("accountant:payments.validation.integer"))
+            .max(max, { error: () => i18n.t("accountant:payments.validation.max", { amount: formatIQD(max) }) }),
+        ),
+      reason: z.string().trim(),
+    })
+    .refine((data) => data.amount === 0 || data.reason.length >= 3, {
+      error: () => i18n.t("accountant:payments.validation.reason"),
+      path: ["reason"],
+    });
+  const result = schema.safeParse(form);
+  if (result.success) return { data: result.data, errors: {} };
+  return { data: null, errors: toErrors(result.error.issues) };
+}

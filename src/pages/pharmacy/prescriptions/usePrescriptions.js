@@ -1,84 +1,48 @@
-import i18n from "@/i18n";
 import { useState } from "react";
-import { toast } from "sonner";
-import {
-  TODAY,
-  policies,
-  prescriptions as seedPrescriptions,
-  staffNameByRole,
-} from "@/data";
-
-// الصيدلية تشوف الوصفة بس: ما أكو تشخيص ولا ملف طبي
-const CURRENT_USER = staffNameByRole("pharmacy");
-// مدة صلاحية الوصفة بالأيام من صفحة السياسات
-const EXPIRY_DAYS = policies.prescriptionValidityDays;
+import { useDebounced } from "@/hooks/useDebounced";
+import { serverPager, useAction, useApi } from "@/lib/query";
 
 const ALL = "all";
-const nowTime = () => new Date().toTimeString().slice(0, 5);
 
-const daysBetween = (fromIso, toDate) =>
-  Math.floor((new Date(`${toDate}T23:59:59`) - new Date(fromIso)) / 864e5);
-
-const statusOf = (p) => {
-  if (p.dispensedAt) return "dispensed";
-  return daysBetween(p.issuedAt, TODAY) > EXPIRY_DAYS ? "expired" : "ready";
-};
-
+// ترى الصيدلية الوصفة فقط: لا تشخيص ولا ملف طبياً. حالة الوصفة وصلاحيتها يحددها الخادم
 export function usePrescriptions() {
-  const [prescriptions, setPrescriptions] = useState(seedPrescriptions);
-  const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState(ALL);
+  const [filters, setFilters] = useState({ search: "", status: ALL, page: 1 });
   const [target, setTarget] = useState(null);
+  const term = useDebounced(filters.search.trim());
+  const { run, pending } = useAction();
 
-  const all = prescriptions.map((p) => ({ ...p, status: statusOf(p) }));
-
-  const rows = all
-    .filter((p) => p.patient.includes(search.trim()) || String(p.id).includes(search.trim()))
-    .filter((p) => statusFilter === ALL || p.status === statusFilter)
-    .sort((a, b) => b.issuedAt.localeCompare(a.issuedAt));
-
-  const count = (status) => all.filter((p) => p.status === status).length;
-  const stats = {
-    ready: count("ready"),
-    dispensed: count("dispensed"),
-    expired: count("expired"),
-  };
-
-  // ── صرف / عرض ─────────────────────────────────
-  const openPrescription = (prescription) => setTarget(prescription);
-  const closePrescription = () => setTarget(null);
-
-  const dispense = (quantities) => {
-    setPrescriptions((prev) =>
-      prev.map((p) =>
-        p.id === target.id
-          ? {
-              ...p,
-              items: p.items.map((item) => ({
-                ...item,
-                dispensedQty: quantities[String(item.id)],
-              })),
-              dispensedAt: `${TODAY}T${nowTime()}`,
-              dispensedBy: CURRENT_USER,
-            }
-          : p,
-      ),
-    );
-    setTarget(null);
-    toast.success(i18n.t("pharmacy:prescriptions.toast.dispensed"));
-  };
+  const query = useApi(
+    "pharmacy/prescriptions",
+    {
+      search: term || undefined,
+      status: filters.status === ALL ? undefined : filters.status,
+      page: filters.page,
+      perPage: 10,
+    },
+    { list: true, refetchInterval: 20000 },
+  );
+  const setFilter = (changes) => setFilters((prev) => ({ ...prev, page: 1, ...changes }));
 
   return {
     ALL,
-    search,
-    setSearch,
-    statusFilter,
-    setStatusFilter,
-    stats,
-    rows,
+    query,
+    rows: query.data?.items ?? [],
+    stats: query.data?.stats,
+    pager: serverPager(query.data, (page) => setFilter({ page })),
+    search: filters.search,
+    setSearch: (search) => setFilter({ search }),
+    statusFilter: filters.status,
+    setStatusFilter: (status) => setFilter({ status }),
+    pending,
+
     target,
-    openPrescription,
-    closePrescription,
-    dispense,
+    openPrescription: setTarget,
+    closePrescription: () => setTarget(null),
+    dispense: (quantities) =>
+      run({
+        url: `pharmacy/prescriptions/${target.id}/dispense`,
+        body: { items: Object.entries(quantities).map(([id, qty]) => ({ id: Number(id), qty })) },
+        done: () => setTarget(null),
+      }),
   };
 }

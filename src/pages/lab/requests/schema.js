@@ -6,13 +6,14 @@ export const statuses = {
   pending: { get label() { return i18n.t("lab:requests.status.pending"); }, className: "bg-muted text-muted-foreground" },
   draft: { get label() { return i18n.t("lab:requests.status.draft"); }, className: "bg-warning/15 text-warning" },
   confirmed: { get label() { return i18n.t("lab:requests.status.confirmed"); }, className: "bg-success/15 text-success" },
+  cancelled: { get label() { return i18n.t("lab:requests.status.cancelled"); }, className: "bg-destructive/10 text-destructive" },
 };
 
 export const MAX_FILE_MB = 10;
 export const FILE_ACCEPT = ".pdf,.jpg,.jpeg,.png";
 
 // النتيجة رقم (مثل السكر) أو ملف PDF / صورة (مثل الأشعة)
-// isEdit: تعديل نتيجة مدخلة سابقًا، فالسبب إجباري ويتسجل بالسجل
+// isEdit: تعديل نتيجة مدخلة سابقاً، فالسبب إلزامي ويُحفظ في السجل
 export function validateResult(form, { kind, isEdit }) {
   const schema = z.object({
     value:
@@ -35,7 +36,7 @@ export function validateResult(form, { kind, isEdit }) {
   return { data: null, errors: toErrors(result.error.issues) };
 }
 
-// ── طلب جديد يضيفه المختبر بنفسه (مثل مريض جاي بورقة تحليل) ──
+// ── طلب جديد يضيفه المختبر بنفسه (مثل مريض أتى بورقة تحليل) ──
 export const EXTERNAL_DOCTOR = "external";
 
 export const newRequestSchema = z.object({

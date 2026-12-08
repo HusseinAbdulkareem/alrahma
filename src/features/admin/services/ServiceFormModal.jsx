@@ -23,6 +23,7 @@ import NumberInput from "@/components/shared/NumberInput";
 import {
   categories,
   currencies,
+  resultKinds,
   validateService,
 } from "@/pages/admin/services/schema";
 
@@ -32,12 +33,25 @@ const emptyForm = {
   price: "",
   currency: "IQD",
   isActive: true,
+  resultKind: "file",
+  resultUnit: "",
+  resultMin: "",
+  resultMax: "",
 };
 
-function ServiceForm({ service, onClose, onSubmit }) {
+function ServiceForm({ service, pending, usdRateMissing, onClose, onSubmit }) {
   const { t } = useTranslation("admin");
   const [form, setForm] = useState(
-    service ? { ...service, price: String(service.price) } : emptyForm,
+    service
+      ? {
+          ...service,
+          price: String(service.price),
+          resultKind: service.resultKind ?? "file",
+          resultUnit: service.resultUnit ?? "",
+          resultMin: String(service.resultMin ?? ""),
+          resultMax: String(service.resultMax ?? ""),
+        }
+      : emptyForm,
   );
   const [errors, setErrors] = useState({});
 
@@ -85,7 +99,6 @@ function ServiceForm({ service, onClose, onSubmit }) {
         <FormField label={t("services.form.price")} htmlFor="price" error={errors.price}>
           <NumberInput
             id="price"
-            decimal
             value={form.price}
             onValueChange={(value) => setField("price", value)}
           />
@@ -108,6 +121,60 @@ function ServiceForm({ service, onClose, onSubmit }) {
           </Select>
         </FormField>
       </div>
+      {form.currency === "USD" && usdRateMissing && (
+        <p className="text-sm text-warning">{t("services.form.noUsdRate")}</p>
+      )}
+
+      {(form.category === "analysis" || form.category === "xray") && (
+        <FormField label={t("services.form.resultKind")} htmlFor="resultKind">
+          <Select
+            value={form.resultKind}
+            onValueChange={(value) => setField("resultKind", value)}
+          >
+            <SelectTrigger id="resultKind">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {resultKinds.map((k) => (
+                <SelectItem key={k.value} value={k.value}>
+                  {k.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </FormField>
+      )}
+
+      {form.category !== "procedure" && form.resultKind === "number" && (
+        <div className="grid grid-cols-3 gap-3">
+          <FormField label={t("services.form.unit")} htmlFor="resultUnit" error={errors.resultUnit}>
+            <Input
+              id="resultUnit"
+              dir="ltr"
+              className="text-start"
+              placeholder="mg/dL"
+              value={form.resultUnit}
+              onChange={(e) => setField("resultUnit", e.target.value)}
+            />
+          </FormField>
+          <FormField label={t("services.form.min")} htmlFor="resultMin" error={errors.resultMin}>
+            <NumberInput
+              id="resultMin"
+              decimal
+              value={form.resultMin}
+              onValueChange={(value) => setField("resultMin", value)}
+            />
+          </FormField>
+          <FormField label={t("services.form.max")} htmlFor="resultMax" error={errors.resultMax}>
+            <NumberInput
+              id="resultMax"
+              decimal
+              value={form.resultMax}
+              onValueChange={(value) => setField("resultMax", value)}
+            />
+          </FormField>
+        </div>
+      )}
 
       <Label className="flex cursor-pointer items-center gap-2">
         <Checkbox
@@ -118,7 +185,7 @@ function ServiceForm({ service, onClose, onSubmit }) {
       </Label>
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">{t("services.form.save")}</Button>
+        <Button type="submit" disabled={pending}>{t("services.form.save")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
           {t("services.form.cancel")}
         </Button>
@@ -127,7 +194,7 @@ function ServiceForm({ service, onClose, onSubmit }) {
   );
 }
 
-export default function ServiceFormModal({ open, service, onClose, onSubmit }) {
+export default function ServiceFormModal({ open, service, pending, usdRateMissing, onClose, onSubmit }) {
   const { t } = useTranslation("admin");
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
@@ -135,7 +202,13 @@ export default function ServiceFormModal({ open, service, onClose, onSubmit }) {
         <DialogHeader className="text-start sm:text-start">
           <DialogTitle>{service ? t("services.form.editTitle") : t("services.form.addTitle")}</DialogTitle>
         </DialogHeader>
-        <ServiceForm service={service} onClose={onClose} onSubmit={onSubmit} />
+        <ServiceForm
+          service={service}
+          pending={pending}
+          usdRateMissing={usdRateMissing}
+          onClose={onClose}
+          onSubmit={onSubmit}
+        />
       </DialogContent>
     </Dialog>
   );

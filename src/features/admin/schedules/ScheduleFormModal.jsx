@@ -19,7 +19,7 @@ import {
 import FormField from "@/components/shared/FormField";
 import { days, validateSchedule } from "@/pages/admin/schedules/schema";
 
-function ScheduleForm({ schedule, others, onClose, onSubmit }) {
+function ScheduleForm({ schedule, others, pending, onClose, onSubmit }) {
   const { t } = useTranslation("admin");
   const [form, setForm] = useState(
     schedule ?? { day: "", from: "", to: "" },
@@ -79,7 +79,7 @@ function ScheduleForm({ schedule, others, onClose, onSubmit }) {
       </div>
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">{t("schedules.form.save")}</Button>
+        <Button type="submit" disabled={pending}>{t("schedules.form.save")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
           {t("schedules.form.cancel")}
         </Button>
@@ -92,6 +92,7 @@ export default function ScheduleFormModal({
   open,
   schedule,
   others,
+  pending,
   onClose,
   onSubmit,
 }) {
@@ -105,6 +106,7 @@ export default function ScheduleFormModal({
         <ScheduleForm
           schedule={schedule}
           others={others}
+          pending={pending}
           onClose={onClose}
           onSubmit={onSubmit}
         />

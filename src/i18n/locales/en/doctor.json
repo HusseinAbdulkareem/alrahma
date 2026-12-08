@@ -6,6 +6,7 @@
   "queue": {
     "title": "Consultation queue",
     "subtitle": "Your patients today in order",
+    "greeting": "{{name}} · {{specialty}} — your patients today in order",
     "stats": {
       "waiting": "Waiting",
       "inConsult": "With you now",
@@ -20,9 +21,11 @@
       "noAppointment": "No appointment",
       "start": "Start consultation",
       "continue": "Continue consultation",
+      "arrivedAt": "Arrived {{time}}",
       "finishFirst": "Finish the current patient first",
       "emptyTitle": "No patients",
-      "emptyDesc": "There are no patients in the queue today."
+      "emptyDesc": "There are no patients in the queue today.",
+      "carriedOver": "Open consultation from {{date}}"
     }
   },
   "patients": {
@@ -53,7 +56,21 @@
       "labs": "Tests and imaging",
       "noLabs": "No tests requested.",
       "result": "Result: {{value}}",
-      "close": "Close"
+      "low": "Below normal",
+      "high": "Above normal",
+      "close": "Close",
+      "correct": "Correct",
+      "reason": "Reason for the change",
+      "save": "Save changes",
+      "cancel": "Discard",
+      "edit": "Edit",
+      "corrected": "Corrected by {{by}} ({{at}}): {{reason}}. Previous diagnosis: {{previous}}",
+      "cancelPrescription": "Cancel prescription",
+      "cancelPrescriptionDesc": "Cancel prescription no. {{id}}? The pharmacy will not be able to dispense it.",
+      "dispensedQty": "Dispensed {{qty}}",
+      "openResult": "Open file",
+      "cancelLab": "Cancel request",
+      "cancelLabDesc": "Cancel the {{test}} request? Its price is removed from the patient's invoice."
     }
   },
   "consult": {
@@ -82,10 +99,11 @@
     "drugName": "Enter the medicine name",
     "qty": "Enter the quantity",
     "qtyInteger": "The quantity must be a whole number",
-    "qtyPositive": "The quantity must be greater than zero"
+    "qtyPositive": "The quantity must be greater than zero",
+    "reason": "Write the reason (at least 3 characters)",
+    "oneDrug": "Add at least one medicine, or cancel the prescription"
   },
   "toast": {
-    "finished": "Consultation for {{patient}} finished",
     "toPharmacy": "Prescription ({{count}} medicines) sent to the pharmacy",
     "toLab": "{{count}} test request(s) sent to the lab"
   }

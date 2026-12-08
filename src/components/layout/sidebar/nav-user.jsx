@@ -17,17 +17,16 @@ import {
 } from "@/components/ui/sidebar";
 import { useTranslation } from "react-i18next";
 import { Context } from "@/hooks/Context";
-import { USER_TYPES } from "@/app/userTypes";
+import { api } from "@/lib/axios";
 
 export function NavUser() {
   const { isMobile } = useSidebar();
   const { t, i18n } = useTranslation();
-  const { setUserToken, removeToken, userType, setUserType } =
-    useContext(Context);
+  const { user, userType, signOut } = useContext(Context);
 
+  // يُلغى الرمز في الخادم، وإن لم يرد الخادم يتم الخروج على أي حال
   const handleLogout = () => {
-    removeToken();
-    setUserToken(null);
+    api.post("auth/logout").catch(() => {}).finally(signOut);
   };
 
   return (
@@ -45,8 +44,10 @@ export function NavUser() {
                 </AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-start text-sm leading-tight">
-                <span className="truncate font-semibold">{t("user.name")}</span>
-                <span className="truncate text-xs text-muted-foreground">{t(`roles.${userType}`)}</span>
+                <span className="truncate font-semibold">{user?.name}</span>
+                <span className="truncate text-xs text-muted-foreground">
+                  {user?.specialty ?? t(`roles.${userType}`)}
+                </span>
               </div>
               <ChevronsUpDown className="ms-auto size-4 text-muted-foreground" />
             </SidebarMenuButton>
@@ -57,19 +58,15 @@ export function NavUser() {
             align="end"
             sideOffset={4}
           >
-            {/* تجريبي: تبديل الدور لحد ما يجهز تسجيل الدخول الحقيقي */}
-            <DropdownMenuLabel className="text-xs text-muted-foreground">
-              {t("user.viewAs")}
+            <DropdownMenuLabel className="font-normal">
+              <div className="font-semibold">{user?.name}</div>
+              <div className="text-xs text-muted-foreground">
+                {user?.specialty ?? t(`roles.${userType}`)}
+              </div>
+              <div className="text-start text-xs text-muted-foreground" dir="ltr">
+                {user?.phone}
+              </div>
             </DropdownMenuLabel>
-            {Object.keys(USER_TYPES).map((type) => (
-              <DropdownMenuItem
-                key={type}
-                disabled={type === userType}
-                onClick={() => setUserType(type)}
-              >
-                {t(`roles.${type}`)}
-              </DropdownMenuItem>
-            ))}
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleLogout}>
               <LogOut />

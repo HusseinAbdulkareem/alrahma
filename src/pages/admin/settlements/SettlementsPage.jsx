@@ -10,6 +10,7 @@ import {
 import PageHeader from "@/components/shared/PageHeader";
 import StatCard from "@/components/shared/StatCard";
 import ConfirmDialog from "@/components/shared/ConfirmDialog";
+import QueryState from "@/components/shared/QueryState";
 import SettlementsTable from "@/features/admin/settlements/SettlementsTable";
 import { formatIQD } from "@/lib/utils";
 import { useSettlements } from "./useSettlements";
@@ -20,8 +21,11 @@ export default function SettlementsPage() {
     month,
     setMonth,
     months,
+    query,
     rows,
     totals,
+    canPay,
+    pending,
     payTarget,
     confirmPay,
     cancelPay,
@@ -49,30 +53,38 @@ export default function SettlementsPage() {
         }
       />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard
-          icon={Wallet}
-          label={t("settlements.stats.total")}
-          value={formatIQD(totals.collected)}
-        />
-        <StatCard
-          icon={Building2}
-          label={t("settlements.stats.clinic")}
-          value={formatIQD(totals.clinicShare)}
-        />
-        <StatCard
-          icon={HandCoins}
-          label={t("settlements.title")}
-          value={formatIQD(totals.doctorDue)}
-        />
-        <StatCard
-          icon={Hourglass}
-          label={t("settlements.stats.unpaid")}
-          value={formatIQD(totals.unpaid)}
-        />
-      </div>
+      <QueryState query={query}>
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <StatCard
+              icon={Wallet}
+              label={t("settlements.stats.total")}
+              value={formatIQD(totals?.collected ?? 0)}
+            />
+            <StatCard
+              icon={Building2}
+              label={t("settlements.stats.clinic")}
+              value={formatIQD(totals?.clinicShare ?? 0)}
+            />
+            <StatCard
+              icon={HandCoins}
+              label={t("settlements.title")}
+              value={formatIQD(totals?.doctorDue ?? 0)}
+            />
+            <StatCard
+              icon={Hourglass}
+              label={t("settlements.stats.unpaid")}
+              value={formatIQD(totals?.unpaid ?? 0)}
+            />
+          </div>
 
-      <SettlementsTable rows={rows} onPay={confirmPay} />
+          {!canPay && (
+            <p className="text-sm text-muted-foreground">{t("settlements.notEnded")}</p>
+          )}
+
+          <SettlementsTable rows={rows} canPay={canPay} pending={pending} onPay={confirmPay} />
+        </div>
+      </QueryState>
 
       <ConfirmDialog
         open={!!payTarget}

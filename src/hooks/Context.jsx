@@ -1,57 +1,52 @@
-import React, { createContext, useEffect, useState } from "react";
+import { createContext, useCallback, useEffect, useState } from "react";
 import { USER_TYPES } from "@/app/userTypes";
+
 export const Context = createContext(null);
+
+// الجلسة المحفوظة. دور غير معروف أو بيانات ناقصة = لا توجد جلسة
+const readSession = () => {
+  try {
+    const token = localStorage.getItem("token");
+    const user = JSON.parse(localStorage.getItem("user"));
+    return token && USER_TYPES[user?.role] ? { token, user } : null;
+  } catch {
+    return null;
+  }
+};
+
 export const ContextProvider = ({ children }) => {
-  const [token, setToken] = useState(
-    () => localStorage.getItem("token") || null
-  );
-  const [userToken, setUserToken] = useState(() => {
-    const user = localStorage.getItem("user");
-    return user ? JSON.parse(user) : null;
-  });
+  const [session, setSession] = useState(readSession);
 
-  // نوع المستخدم (الدور): تجريبي لحد ما ينجاب من الباك إند مع تسجيل الدخول
-  const [userType, setUserType] = useState(() => {
-    const saved = localStorage.getItem("userType");
-    return USER_TYPES[saved] ? saved : "admin";
-  });
+  // يُكتب في التخزين فوراً (لا عبر useEffect) حتى يجد أول طلب بعد الدخول الرمز
+  const signIn = useCallback((token, user) => {
+    localStorage.setItem("token", token);
+    localStorage.setItem("user", JSON.stringify(user));
+    setSession({ token, user });
+  }, []);
 
-  useEffect(() => {
-    localStorage.setItem("userType", userType);
-  }, [userType]);
-
-  useEffect(() => {
-    if (token) {
-      localStorage.setItem("token", token);
-    } else {
-      localStorage.removeItem("token");
-    }
-
-    if (userToken) {
-      localStorage.setItem("user", JSON.stringify(userToken));
-    } else {
-      localStorage.removeItem("user");
-    }
-  }, [token, userToken]);
-
-  const removeToken = () => {
-    setToken(null);
+  const signOut = useCallback(() => {
     localStorage.removeItem("token");
-  };
-  const removeUserToken = () => {
-    setUserToken(null);
     localStorage.removeItem("user");
-  };
+    setSession(null);
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener("auth:expired", signOut);
+    // تسجيل خروج أو دخول من تبويب آخر
+    const sync = () => setSession(readSession());
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener("auth:expired", signOut);
+      window.removeEventListener("storage", sync);
+    };
+  }, [signOut]);
 
   const value = {
-    token,
-    setToken,
-    userToken,
-    setUserToken,
-    userType,
-    setUserType,
-    removeToken,
-    removeUserToken,
+    token: session?.token ?? null,
+    user: session?.user ?? null,
+    userType: session?.user.role ?? null,
+    signIn,
+    signOut,
   };
 
   return <Context.Provider value={value}>{children}</Context.Provider>;

@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/select";
 import PageHeader from "@/components/shared/PageHeader";
 import StatCard from "@/components/shared/StatCard";
+import QueryState from "@/components/shared/QueryState";
 import DispenseModal from "@/features/pharmacy/prescriptions/DispenseModal";
 import PrescriptionsTable from "@/features/pharmacy/prescriptions/PrescriptionsTable";
 import { statuses } from "./schema";
@@ -17,19 +18,7 @@ import { usePrescriptions } from "./usePrescriptions";
 
 export default function PrescriptionsPage() {
   const { t } = useTranslation("pharmacy");
-  const {
-    ALL,
-    search,
-    setSearch,
-    statusFilter,
-    setStatusFilter,
-    stats,
-    rows,
-    target,
-    openPrescription,
-    closePrescription,
-    dispense,
-  } = usePrescriptions();
+  const page = usePrescriptions();
 
   return (
     <div className="space-y-4">
@@ -42,15 +31,15 @@ export default function PrescriptionsPage() {
               className="w-56"
               placeholder={t("prescriptions.search")}
               aria-label={t("prescriptions.searchLabel")}
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              value={page.search}
+              onChange={(e) => page.setSearch(e.target.value)}
             />
-            <Select value={statusFilter} onValueChange={setStatusFilter}>
+            <Select value={page.statusFilter} onValueChange={page.setStatusFilter}>
               <SelectTrigger className="w-44" aria-label={t("prescriptions.statusLabel")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={ALL}>{t("prescriptions.allStatuses")}</SelectItem>
+                <SelectItem value={page.ALL}>{t("prescriptions.allStatuses")}</SelectItem>
                 {Object.entries(statuses).map(([value, s]) => (
                   <SelectItem key={value} value={value}>
                     {s.label}
@@ -62,15 +51,22 @@ export default function PrescriptionsPage() {
         }
       />
 
+      <QueryState query={page.query}>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <StatCard icon={Pill} label={t("prescriptions.stats.ready")} value={stats.ready} />
-        <StatCard icon={CheckCircle2} label={t("prescriptions.stats.dispensed")} value={stats.dispensed} />
-        <StatCard icon={Clock} label={t("prescriptions.stats.expired")} value={stats.expired} />
+        <StatCard icon={Pill} label={t("prescriptions.stats.ready")} value={page.stats?.ready} />
+        <StatCard icon={CheckCircle2} label={t("prescriptions.stats.dispensed")} value={page.stats?.dispensed} />
+        <StatCard icon={Clock} label={t("prescriptions.stats.expired")} value={page.stats?.expired} />
       </div>
 
-      <PrescriptionsTable rows={rows} onOpen={openPrescription} />
+      <PrescriptionsTable rows={page.rows} pager={page.pager} onOpen={page.openPrescription} />
+      </QueryState>
 
-      <DispenseModal target={target} onClose={closePrescription} onSubmit={dispense} />
+      <DispenseModal
+        target={page.target}
+        pending={page.pending}
+        onClose={page.closePrescription}
+        onSubmit={page.dispense}
+      />
     </div>
   );
 }

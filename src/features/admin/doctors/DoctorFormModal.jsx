@@ -27,7 +27,7 @@ const emptyForm = {
   isActive: true,
 };
 
-function DoctorForm({ doctor, onClose, onSubmit }) {
+function DoctorForm({ doctor, pending, onClose, onSubmit }) {
   const { t } = useTranslation("admin");
   const [form, setForm] = useState(
     doctor
@@ -138,9 +138,14 @@ function DoctorForm({ doctor, onClose, onSubmit }) {
         />
         {t("doctors.form.active")}
       </Label>
+      {!form.isActive && doctor?.upcomingAppointments > 0 && (
+        <p className="text-sm text-warning">
+          {t("doctors.form.stopWarning", { number: doctor.upcomingAppointments })}
+        </p>
+      )}
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">{t("doctors.form.save")}</Button>
+        <Button type="submit" disabled={pending}>{t("doctors.form.save")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
           {t("doctors.form.cancel")}
         </Button>
@@ -149,7 +154,7 @@ function DoctorForm({ doctor, onClose, onSubmit }) {
   );
 }
 
-export default function DoctorFormModal({ open, doctor, onClose, onSubmit }) {
+export default function DoctorFormModal({ open, doctor, pending, onClose, onSubmit }) {
   const { t } = useTranslation("admin");
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
@@ -162,6 +167,7 @@ export default function DoctorFormModal({ open, doctor, onClose, onSubmit }) {
         </DialogHeader>
         <DoctorForm
           doctor={doctor}
+          pending={pending}
           onClose={onClose}
           onSubmit={onSubmit}
         />

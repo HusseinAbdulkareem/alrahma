@@ -3,6 +3,7 @@ import { UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHeader from "@/components/shared/PageHeader";
 import ConfirmDialog from "@/components/shared/ConfirmDialog";
+import QueryState from "@/components/shared/QueryState";
 import StaffTable from "@/features/admin/staff/StaffTable";
 import StaffFormModal from "@/features/admin/staff/StaffFormModal";
 import { useStaff } from "./useStaff";
@@ -10,6 +11,8 @@ import { useStaff } from "./useStaff";
 export default function StaffPage() {
   const { t } = useTranslation("admin");
   const {
+    query,
+    pending,
     staff,
     formOpen,
     editTarget,
@@ -37,16 +40,20 @@ export default function StaffPage() {
         }
       />
 
-      <StaffTable
-        staff={staff}
-        onEdit={openEdit}
-        onToggleActive={toggleActive}
-        onDelete={confirmDelete}
-      />
+      <QueryState query={query}>
+        <StaffTable
+          staff={staff}
+          pending={pending}
+          onEdit={openEdit}
+          onToggleActive={toggleActive}
+          onDelete={confirmDelete}
+        />
+      </QueryState>
 
       <StaffFormModal
         open={formOpen}
         member={editTarget}
+        pending={pending}
         onClose={closeForm}
         onSubmit={saveStaff}
       />

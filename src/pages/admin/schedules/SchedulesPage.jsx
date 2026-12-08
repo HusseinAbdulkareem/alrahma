@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/select";
 import PageHeader from "@/components/shared/PageHeader";
 import ConfirmDialog from "@/components/shared/ConfirmDialog";
+import QueryState from "@/components/shared/QueryState";
 import SchedulesTable from "@/features/admin/schedules/SchedulesTable";
 import ScheduleFormModal from "@/features/admin/schedules/ScheduleFormModal";
 import { useSchedules } from "./useSchedules";
@@ -17,6 +18,9 @@ import { useSchedules } from "./useSchedules";
 export default function SchedulesPage() {
   const { t } = useTranslation("admin");
   const {
+    doctorsQuery,
+    query,
+    pending,
     doctorId,
     setDoctorId,
     doctors,
@@ -56,21 +60,24 @@ export default function SchedulesPage() {
 
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-bold">{t("schedules.week")}</h2>
-        <Button onClick={openAdd}>
+        <Button onClick={openAdd} disabled={!doctorId}>
           <Plus className="h-4 w-4 me-2" />
           {t("schedules.add")}
         </Button>
       </div>
 
-      <SchedulesTable
-        schedules={doctorSchedules}
-        onEdit={openEdit}
-        onDelete={confirmDelete}
-      />
+      <QueryState query={doctorId ? query : doctorsQuery}>
+        <SchedulesTable
+          schedules={doctorSchedules}
+          onEdit={openEdit}
+          onDelete={confirmDelete}
+        />
+      </QueryState>
 
       <ScheduleFormModal
         open={formOpen}
         schedule={editTarget}
+        pending={pending}
         others={doctorSchedules.filter((s) => s.id !== editTarget?.id)}
         onClose={closeForm}
         onSubmit={saveSchedule}

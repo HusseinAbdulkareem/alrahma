@@ -64,6 +64,11 @@ export default function DoctorsTable({ doctors, onEdit, onDelete }) {
                     {t("doctors.status.inactive")}
                   </Badge>
                 )}
+                {!doctor.hasLogin && (
+                  <div className="mt-1 text-xs text-muted-foreground">
+                    {t("doctors.table.noLogin")}
+                  </div>
+                )}
               </TableCell>
               <TableCell>
                 <div className="flex gap-1">

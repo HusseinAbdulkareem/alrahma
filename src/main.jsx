@@ -9,7 +9,12 @@ import "./styles/globals.css";
 import "./i18n";
 import App from "./app/App.jsx";
 
-const queryClient = new QueryClient();
+// تُعاد المحاولة فقط إذا لم يرد الخادم، لا عند رفض الصلاحية أو الأخطاء
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: { retry: (count, error) => !error.response && count < 2 },
+  },
+});
 
 createRoot(document.getElementById("root")).render(
   <ContextProvider>

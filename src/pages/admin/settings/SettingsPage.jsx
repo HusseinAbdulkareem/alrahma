@@ -1,13 +1,26 @@
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import PageHeader from "@/components/shared/PageHeader";
+import QueryState from "@/components/shared/QueryState";
 import PolicySection from "@/features/admin/settings/PolicySection";
 import PolicyField from "@/features/admin/settings/PolicyField";
+import { useApi } from "@/lib/query";
 import { useSettings } from "./useSettings";
 
 export default function SettingsPage() {
+  const query = useApi("policies");
+
+  return (
+    <QueryState query={query}>
+      {/* المفتاح يعيد تعبئة النموذج بعد الحفظ */}
+      <SettingsForm key={JSON.stringify(query.data)} policies={query.data} />
+    </QueryState>
+  );
+}
+
+function SettingsForm({ policies }) {
   const { t } = useTranslation("admin");
-  const { form, errors, isDirty, setField, save, reset } = useSettings();
+  const { form, errors, isDirty, pending, setField, save, reset } = useSettings(policies);
   const field = { form, errors, onChange: setField };
 
   return (
@@ -20,7 +33,7 @@ export default function SettingsPage() {
             <Button type="button" variant="outline" disabled={!isDirty} onClick={reset}>
               {t("settings.undo")}
             </Button>
-            <Button type="submit" disabled={!isDirty}>
+            <Button type="submit" disabled={!isDirty || pending}>
               {t("settings.save")}
             </Button>
           </div>
@@ -96,6 +109,19 @@ export default function SettingsPage() {
           label={t("settings.prescriptions.label")}
           unit={t("settings.units.day")}
           hint={t("settings.prescriptions.hint")}
+        />
+      </PolicySection>
+
+      <PolicySection
+        title={t("settings.usd.title")}
+        description={t("settings.usd.description")}
+      >
+        <PolicyField
+          {...field}
+          name="usdRate"
+          label={t("settings.usd.label")}
+          unit={t("settings.units.iqd")}
+          hint={t("settings.usd.hint")}
         />
       </PolicySection>
     </form>

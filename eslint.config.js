@@ -27,8 +27,8 @@ export default defineConfig([
     },
   },
   {
-    // ملفات shadcn/ui والـ Context/Theme تصدّر مكوّن مع hook أو ثابت بنفس الملف،
-    // وهذا يأثر بس على الـ hot reload وقت التطوير، فنطفي التحذير لهذي الملفات بس
+    // ملفات shadcn/ui والـ Context/Theme تصدّر مكوّناً مع hook أو ثابت في الملف نفسه،
+    // وهذا لا يؤثر إلا في hot reload أثناء التطوير، فيُعطَّل التحذير لهذه الملفات فقط
     files: [
       'src/components/ui/**',
       'src/components/layout/theme-provider.jsx',

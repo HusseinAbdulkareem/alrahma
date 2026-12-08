@@ -3,9 +3,11 @@
   "dashboard": "Dashboard",
   "home": "Home",
   "language": "Language",
+  "errors": {
+    "network": "Cannot reach the server",
+    "unknown": "Something went wrong, please try again"
+  },
   "user": {
-    "name": "Staff name",
-    "viewAs": "View as (demo)",
     "logout": "Log out"
   },
   "roles": {
@@ -59,7 +61,9 @@
   },
   "slots": {
     "pick": "Choose a doctor and date to see available times.",
-    "noShift": "The doctor has no shift on this day, try another date."
+    "noShift": "The doctor has no shift on this day, try another date.",
+    "absent": "The doctor is marked absent on this day.",
+    "undoAbsence": "Remove the absence"
   },
   "units": {
     "iqd": "IQD",
@@ -90,5 +94,16 @@
     "title": "No internet connection",
     "desc": "Check your network connection. Changes may not be saved until it returns.",
     "back": "Back online"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "open": "Notifications, unread: {{count}}",
+    "readAll": "Mark all read",
+    "empty": "No notifications"
+  },
+  "patientSearch": {
+    "placeholder": "Search by patient name or phone",
+    "none": "No matching patient",
+    "change": "Change"
   }
 }

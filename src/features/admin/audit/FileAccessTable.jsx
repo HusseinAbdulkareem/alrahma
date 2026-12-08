@@ -10,13 +10,11 @@ import {
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
 import TablePagination from "@/components/shared/TablePagination";
-import { usePagination } from "@/hooks/usePagination";
 import { formatDateTime } from "@/lib/utils";
 import { accessBasis } from "@/pages/admin/audit/schema";
 import { Card } from "@/components/ui/card";
 
-export default function FileAccessTable({ rows }) {
-  const pager = usePagination(rows, 15);
+export default function FileAccessTable({ rows, pager }) {
   const { t } = useTranslation("admin");
   return (
     <Card className="overflow-hidden">
@@ -38,7 +36,7 @@ export default function FileAccessTable({ rows }) {
               description={t("audit.files.emptyDesc")}
             />
           )}
-          {pager.items.map((row, index) => (
+          {rows.map((row, index) => (
             <TableRow key={row.id}>
               <TableCell className="text-muted-foreground">{pager.offset + index + 1}</TableCell>
               <TableCell className="font-semibold">{row.patient}</TableCell>

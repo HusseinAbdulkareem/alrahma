@@ -1,58 +1,27 @@
 import { useState } from "react";
-import {
-  ageOfPatient,
-  initialTickets,
-  labRequests,
-  patients,
-  prescriptions,
-  visits,
-} from "@/data";
-import { CURRENT_DOCTOR_ID } from "@/pages/doctor/queue/useDoctorQueue";
-
-// الأحدث أول
-const byDateDesc = (field) => (a, b) => b[field].localeCompare(a[field]);
-
-// ملف كل مريض تعامل وياه الطبيب الحالي (كشف أو موعد اليوم): كشوفات + وصفات + تحاليل
-// الملف الطبي للمجمع كله، فيشوف الطبيب كل كشوفات المريض حتى من أطباء ثانيين
-// (تنحذف لما يجهز الباك إند: الباك يرجّع الملف جاهز)
-const buildFiles = () =>
-  patients
-    .map((p) => {
-      const own = (rows) => rows.filter((r) => r.patientId === p.id);
-      const patientVisits = own(visits).sort(byDateDesc("date"));
-      return {
-        ...p,
-        age: ageOfPatient(p),
-        visits: patientVisits,
-        prescriptions: own(prescriptions).sort(byDateDesc("issuedAt")),
-        labs: own(labRequests).sort(byDateDesc("requestedAt")),
-        lastVisit: patientVisits[0]?.date ?? null,
-        isMine:
-          patientVisits.some((v) => v.doctorId === CURRENT_DOCTOR_ID) ||
-          initialTickets.some(
-            (t) => t.patientId === p.id && t.doctorId === CURRENT_DOCTOR_ID,
-          ),
-      };
-    })
-    .filter((f) => f.isMine)
-    .sort((a, b) => (b.lastVisit ?? "").localeCompare(a.lastVisit ?? ""));
-
-const files = buildFiles();
+import { useDebounced } from "@/hooks/useDebounced";
+import { serverPager, useApi } from "@/lib/query";
 
 export function useDoctorPatients() {
   const [search, setSearch] = useState("");
-  const [selectedId, setSelectedId] = useState(null);
+  const [page, setPage] = useState(1);
+  const [selected, setSelected] = useState(null);
+  const term = useDebounced(search.trim());
 
-  const term = search.trim();
-  const rows = files.filter((f) => f.name.includes(term) || f.phone.includes(term));
+  const query = useApi("doctor/patients", { search: term, page, perPage: 10 }, { list: true });
 
   return {
-    rows,
-    total: files.length,
+    query,
+    rows: query.data?.items ?? [],
+    pager: serverPager(query.data, setPage),
+    total: query.data?.total ?? 0,
     search,
-    setSearch,
-    selected: files.find((f) => f.id === selectedId) ?? null,
-    openFile: (file) => setSelectedId(file.id),
-    closeFile: () => setSelectedId(null),
+    setSearch: (value) => {
+      setSearch(value);
+      setPage(1);
+    },
+    selected,
+    openFile: setSelected,
+    closeFile: () => setSelected(null),
   };
 }

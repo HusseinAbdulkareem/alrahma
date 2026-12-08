@@ -1,10 +1,10 @@
-import i18n from "@/i18n";
 import { useState } from "react";
-import { toast } from "sonner";
-import { services as seedServices } from "@/data";
+import { useAction, useApi, usePolicies } from "@/lib/query";
 
 export function useServices() {
-  const [services, setServices] = useState(seedServices);
+  const query = useApi("admin/services");
+  const policies = usePolicies();
+  const { run, pending } = useAction();
   const [formOpen, setFormOpen] = useState(false);
   const [editTarget, setEditTarget] = useState(null); // null = إضافة
   const [deleteTarget, setDeleteTarget] = useState(null);
@@ -20,30 +20,28 @@ export function useServices() {
   };
   const closeForm = () => setFormOpen(false);
 
-  const saveService = (data) => {
-    if (editTarget) {
-      setServices((prev) =>
-        prev.map((s) => (s.id === editTarget.id ? { ...s, ...data } : s)),
-      );
-      toast.success(i18n.t("admin:services.toast.updated"));
-    } else {
-      setServices((prev) => [{ id: Date.now(), ...data }, ...prev]);
-      toast.success(i18n.t("admin:services.toast.added"));
-    }
-    setFormOpen(false);
-  };
+  const saveService = (body) =>
+    run({
+      method: editTarget ? "put" : "post",
+      url: editTarget ? `admin/services/${editTarget.id}` : "admin/services",
+      body,
+      done: closeForm,
+    });
 
   // ── حذف ───────────────────────────────────────
   const confirmDelete = (service) => setDeleteTarget(service);
   const cancelDelete = () => setDeleteTarget(null);
   const deleteService = () => {
-    setServices((prev) => prev.filter((s) => s.id !== deleteTarget.id));
+    run({ method: "delete", url: `admin/services/${deleteTarget.id}` });
     setDeleteTarget(null);
-    toast.success(i18n.t("admin:services.toast.deleted"));
   };
 
   return {
-    services,
+    query,
+    pending,
+    services: query.data ?? [],
+    // دون سعر الدولار لا تُضاف الخدمة المسعّرة بالدولار إلى فاتورة
+    usdRateMissing: policies?.usdRate === 0,
 
     // Add / Edit
     formOpen,

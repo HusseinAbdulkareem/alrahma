@@ -14,7 +14,7 @@ import EmptyState from "@/components/ui-states/EmptyState";
 import { formatDate, formatIQD } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 
-export default function SettlementsTable({ rows, onPay }) {
+export default function SettlementsTable({ rows, canPay, pending, onPay }) {
   const { t } = useTranslation("admin");
   return (
     <Card className="overflow-hidden">
@@ -40,10 +40,17 @@ export default function SettlementsTable({ rows, onPay }) {
             />
           )}
           {rows.map((row, index) => (
-            <TableRow key={row.id}>
+            <TableRow key={row.doctorId}>
               <TableCell className="text-muted-foreground">{index + 1}</TableCell>
               <TableCell className="font-semibold">{row.doctor}</TableCell>
-              <TableCell>{row.visits}</TableCell>
+              <TableCell>
+                {row.visits}
+                {row.unpaidVisits > 0 && (
+                  <div className="whitespace-nowrap text-xs text-warning">
+                    {t("settlements.table.unpaidVisits", { number: row.unpaidVisits })}
+                  </div>
+                )}
+              </TableCell>
               <TableCell className="whitespace-nowrap text-sm">
                 {formatIQD(row.collected)}
               </TableCell>
@@ -70,7 +77,12 @@ export default function SettlementsTable({ rows, onPay }) {
                     {t("settlements.table.paidOn", { date: formatDate(row.paidAt) })}
                   </span>
                 ) : (
-                  <Button size="sm" variant="outline" onClick={() => onPay(row)}>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={!canPay || pending}
+                    onClick={() => onPay(row)}
+                  >
                     <CheckCircle2 className="h-4 w-4 me-1" />
                     {t("settlements.table.record")}
                   </Button>

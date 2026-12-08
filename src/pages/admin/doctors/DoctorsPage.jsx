@@ -3,6 +3,7 @@ import { UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHeader from "@/components/shared/PageHeader";
 import ConfirmDialog from "@/components/shared/ConfirmDialog";
+import QueryState from "@/components/shared/QueryState";
 import DoctorsTable from "@/features/admin/doctors/DoctorsTable";
 import DoctorFormModal from "@/features/admin/doctors/DoctorFormModal";
 import { useDoctors } from "./useDoctors";
@@ -10,6 +11,8 @@ import { useDoctors } from "./useDoctors";
 export default function DoctorsPage() {
   const { t } = useTranslation("admin");
   const {
+    query,
+    pending,
     doctors,
     formOpen,
     editTarget,
@@ -36,15 +39,18 @@ export default function DoctorsPage() {
         }
       />
 
-      <DoctorsTable
-        doctors={doctors}
-        onEdit={openEdit}
-        onDelete={confirmDelete}
-      />
+      <QueryState query={query}>
+        <DoctorsTable
+          doctors={doctors}
+          onEdit={openEdit}
+          onDelete={confirmDelete}
+        />
+      </QueryState>
 
       <DoctorFormModal
         open={formOpen}
         doctor={editTarget}
+        pending={pending}
         onClose={closeForm}
         onSubmit={saveDoctor}
       />

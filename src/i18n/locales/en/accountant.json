@@ -14,7 +14,7 @@
       "max": "The amount cannot exceed {{amount}}"
     },
     "title": "Payments",
-    "subtitle": "Receive fees, refund and print receipts",
+    "subtitle": "Collect payments, discounts, refunds and print receipts",
     "search": "Search by patient name",
     "searchLabel": "Search by patient name",
     "allStatuses": "All statuses",
@@ -22,10 +22,6 @@
       "total": "Total invoices",
       "paid": "Actually paid",
       "remaining": "Remaining"
-    },
-    "toast": {
-      "payment": "Payment recorded",
-      "refund": "Refund recorded"
     },
     "table": {
       "patient": "Patient",
@@ -39,7 +35,9 @@
       "emptyDesc": "Change the search or filter to see other invoices.",
       "receive": "Receive payment",
       "refund": "Refund",
-      "printLast": "Print last receipt"
+      "printLast": "Print last receipt",
+      "discount": "Discount",
+      "discounted": "Discount {{amount}}"
     },
     "modal": {
       "receiveTitle": "Receive payment",
@@ -51,7 +49,27 @@
       "reasonExample": "e.g. appointment cancelled",
       "cancel": "Cancel",
       "receiveHint": "Invoice remaining: {{amount}}",
-      "refundHint": "Paid by the patient so far: {{amount}}"
+      "refundHint": "Amount paid on this invoice {{amount}}"
+    },
+    "date": "Invoice date",
+    "consultation": "Consultation fee",
+    "discount": {
+      "title": "Invoice discount",
+      "amount": "Discount amount (IQD)",
+      "reason": "Discount reason",
+      "reasonExample": "e.g. humanitarian case",
+      "submit": "Save discount",
+      "hint": "Maximum discount {{amount}}; zero removes the discount"
+    },
+    "remove": {
+      "title": "Remove test from invoice",
+      "label": "Remove {{test}} from invoice",
+      "description": "The “{{test}}” request for {{patient}} will be cancelled and its price removed from the invoice.",
+      "action": "Remove test"
+    },
+    "refundsDue": {
+      "title": "Refunds due",
+      "subtitle": "Cancelled appointments that were paid in advance"
     }
   },
   "receipt": {
@@ -68,11 +86,16 @@
     "print": "Print",
     "close": "Close",
     "number": "No. {{number}}",
-    "refund": "refund"
+    "refund": "refund",
+    "refundTitle": "Refund receipt",
+    "refunded": "Refunded amount",
+    "discount": "Discount",
+    "note": "Note",
+    "by": "Staff"
   },
   "reports": {
     "title": "Reports",
-    "subtitle": "Daily and monthly revenue vs. actually collected",
+    "subtitle": "Revenue, daily cashbox and debts",
     "stats": {
       "expected": "Expected revenue",
       "collected": "Actually collected",
@@ -86,6 +109,31 @@
       "emptyDesc": "There is no revenue in this period.",
       "month": "Month",
       "day": "Day"
+    },
+    "tabs": {
+      "revenue": "Revenue",
+      "cashbox": "Cashbox",
+      "debts": "Debts"
+    },
+    "cashbox": {
+      "date": "Cashbox date",
+      "received": "Received",
+      "refunded": "Refunded",
+      "net": "Net",
+      "split": "Cash {{cash}} · Online {{online}}",
+      "byUser": "By staff member",
+      "userTotals": "Received {{received}} · Refunded {{refunded}}",
+      "time": "Time",
+      "kind": "Type",
+      "amount": "Amount",
+      "payment": "Payment",
+      "emptyTitle": "No movements",
+      "emptyDesc": "Nothing was received or refunded on this day."
+    },
+    "debts": {
+      "total": "Total debts: {{amount}}",
+      "emptyTitle": "No debts",
+      "emptyDesc": "All invoices from previous days are paid."
     }
   }
 }

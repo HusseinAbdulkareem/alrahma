@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { msg } from "@/lib/validation";
+import { msg, toErrors } from "@/lib/validation";
 
 const itemSchema = z.object({
   name: z.string().trim().min(2, msg("doctor:validation.drugName")),
@@ -23,19 +23,42 @@ const consultationSchema = z.object({
   testKeys: z.array(z.string()),
 });
 
-// صف الدواء الفاضي بالكامل يتجاهل (ما يعتبر خطأ)
-export function validateConsultation(form) {
-  const items = form.items.filter((i) => i.name.trim() || i.dose.trim() || i.qty);
-  const result = consultationSchema.safeParse({ ...form, items });
+const visitSchema = z.object({
+  complaint: z.string().trim(),
+  diagnosis: z.string().trim().min(3, msg("doctor:validation.diagnosis")),
+  notes: z.string().trim(),
+  reason: z.string().trim().min(3, msg("doctor:validation.reason")),
+});
+
+// صف الدواء الفارغ بالكامل يُتجاهل (لا يُعد خطأ)
+const filled = (items) => items.filter((i) => i.name.trim() || i.dose.trim() || i.qty);
+
+const validate = (schema, value) => {
+  const result = schema.safeParse(value);
   if (result.success) return { data: result.data, errors: {} };
 
   const errors = {};
   for (const issue of result.error.issues) {
-    // الأخطاء داخل صف دواء: items.<index>.<field>
+    // أخطاء صف الدواء: items.<index>.<field>
     const key = issue.path.join(".");
     if (!errors[key]) errors[key] = issue.message;
   }
   return { data: null, errors };
+};
+
+export const validateConsultation = (form) =>
+  validate(consultationSchema, { ...form, items: filled(form.items) });
+
+export const validatePrescription = (items) =>
+  validate(
+    z.object({ items: z.array(itemSchema).min(1, msg("doctor:validation.oneDrug")) }),
+    { items: filled(items) },
+  );
+
+export function validateVisit(form) {
+  const result = visitSchema.safeParse(form);
+  if (result.success) return { data: result.data, errors: {} };
+  return { data: null, errors: toErrors(result.error.issues) };
 }
 
 export const emptyItem = () => ({ key: crypto.randomUUID(), name: "", dose: "", qty: "" });
@@ -46,4 +69,3 @@ export const emptyConsultation = () => ({
   items: [emptyItem()],
   testKeys: [],
 });
-

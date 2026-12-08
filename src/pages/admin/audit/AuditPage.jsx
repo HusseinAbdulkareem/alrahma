@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import PageHeader from "@/components/shared/PageHeader";
+import QueryState from "@/components/shared/QueryState";
 import AuditTable from "@/features/admin/audit/AuditTable";
 import FileAccessTable from "@/features/admin/audit/FileAccessTable";
 import { actions } from "./schema";
@@ -25,6 +26,8 @@ export default function AuditPage() {
   const {
     tab,
     setTab,
+    query,
+    total,
     ALL,
     actionFilter,
     setActionFilter,
@@ -32,9 +35,11 @@ export default function AuditPage() {
     setUserFilter,
     users,
     rows,
+    pager,
     patientSearch,
     setPatientSearch,
     fileRows,
+    filePager,
   } = useAudit();
 
   const isOperations = tab === "operations";
@@ -43,7 +48,7 @@ export default function AuditPage() {
     <div className="space-y-4">
       <PageHeader
         title={t("audit.title")}
-        subtitle={t("audit.count", { count: isOperations ? rows.length : fileRows.length })}
+        subtitle={t("audit.count", { count: total })}
         action={
           isOperations ? (
             <div className="flex gap-2">
@@ -96,7 +101,13 @@ export default function AuditPage() {
         </TabsList>
       </Tabs>
 
-      {isOperations ? <AuditTable rows={rows} /> : <FileAccessTable rows={fileRows} />}
+      <QueryState query={query}>
+        {isOperations ? (
+          <AuditTable rows={rows} pager={pager} />
+        ) : (
+          <FileAccessTable rows={fileRows} pager={filePager} />
+        )}
+      </QueryState>
     </div>
   );
 }

@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import FormField from "@/components/shared/FormField";
+import PatientSearch from "@/components/shared/PatientSearch";
 import {
   EXTERNAL_DOCTOR,
   validateNewRequest,
@@ -24,10 +25,11 @@ import {
 
 const emptyForm = { patientId: "", testKey: "", doctorId: EXTERNAL_DOCTOR };
 
-function NewRequestForm({ patients, doctors, tests, onClose, onSubmit }) {
+function NewRequestForm({ options, pending, onClose, onSubmit }) {
   const { t } = useTranslation("lab");
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
+  const [patient, setPatient] = useState(null);
 
   const setField = (field, value) => {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -37,25 +39,29 @@ function NewRequestForm({ patients, doctors, tests, onClose, onSubmit }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     const { data, errors } = validateNewRequest(form);
-    if (data) onSubmit(data);
-    else setErrors(errors);
+    if (!data) {
+      setErrors(errors);
+      return;
+    }
+    onSubmit({
+      patientId: Number(data.patientId),
+      serviceId: Number(data.testKey),
+      doctorId: data.doctorId === EXTERNAL_DOCTOR ? null : Number(data.doctorId),
+    });
   };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <FormField label={t("requests.newForm.patient")} htmlFor="patientId" error={errors.patientId}>
-        <Select value={form.patientId} onValueChange={(v) => setField("patientId", v)}>
-          <SelectTrigger id="patientId">
-            <SelectValue placeholder={t("requests.newForm.pickPatient")} />
-          </SelectTrigger>
-          <SelectContent>
-            {patients.map((p) => (
-              <SelectItem key={p.id} value={String(p.id)}>
-                {p.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <PatientSearch
+          id="patientId"
+          endpoint="lab/patients"
+          value={patient}
+          onChange={(picked) => {
+            setPatient(picked);
+            setField("patientId", picked ? String(picked.id) : "");
+          }}
+        />
       </FormField>
 
       <FormField label={t("requests.newForm.test")} htmlFor="testKey" error={errors.testKey}>
@@ -64,9 +70,9 @@ function NewRequestForm({ patients, doctors, tests, onClose, onSubmit }) {
             <SelectValue placeholder={t("requests.newForm.pickTest")} />
           </SelectTrigger>
           <SelectContent>
-            {tests.map((t) => (
-              <SelectItem key={t.key} value={t.key}>
-                {t.name}
+            {(options?.tests ?? []).map((test) => (
+              <SelectItem key={test.id} value={String(test.id)}>
+                {test.name}
               </SelectItem>
             ))}
           </SelectContent>
@@ -80,7 +86,7 @@ function NewRequestForm({ patients, doctors, tests, onClose, onSubmit }) {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value={EXTERNAL_DOCTOR}>{t("requests.external")}</SelectItem>
-            {doctors.map((d) => (
+            {(options?.doctors ?? []).map((d) => (
               <SelectItem key={d.id} value={String(d.id)}>
                 {d.name}
               </SelectItem>
@@ -90,7 +96,7 @@ function NewRequestForm({ patients, doctors, tests, onClose, onSubmit }) {
       </FormField>
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">{t("requests.newForm.add")}</Button>
+        <Button type="submit" disabled={pending}>{t("requests.newForm.add")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
           {t("requests.newForm.cancel")}
         </Button>
@@ -101,9 +107,8 @@ function NewRequestForm({ patients, doctors, tests, onClose, onSubmit }) {
 
 export default function NewRequestModal({
   open,
-  patients,
-  doctors,
-  tests,
+  options,
+  pending,
   onClose,
   onSubmit,
 }) {
@@ -119,9 +124,8 @@ export default function NewRequestModal({
         </DialogHeader>
         {open && (
           <NewRequestForm
-            patients={patients}
-            doctors={doctors}
-            tests={tests}
+            options={options}
+            pending={pending}
             onClose={onClose}
             onSubmit={onSubmit}
           />

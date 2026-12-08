@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { CheckCircle2, ClipboardEdit, Pencil } from "lucide-react";
+import { CheckCircle2, ClipboardEdit, FileText, Pencil, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,27 +12,36 @@ import {
 } from "@/components/ui/table";
 import EmptyState from "@/components/ui-states/EmptyState";
 import TablePagination from "@/components/shared/TablePagination";
-import { usePagination } from "@/hooks/usePagination";
+import { openFile } from "@/lib/query";
+import { formatResult } from "@/lib/results";
 import { formatDateTime } from "@/lib/utils";
 import { statuses } from "@/pages/lab/requests/schema";
-import {
-  formatResult,
-  isAbnormal,
-} from "@/pages/lab/requests/useLabRequests";
 import { Card } from "@/components/ui/card";
 
-function Actions({ row, onEnter, onConfirm }) {
+function Actions({ row, onEnter, onConfirm, onCancel }) {
   const { t } = useTranslation("lab");
+  if (row.status === "cancelled") return <span className="text-muted-foreground">—</span>;
   if (row.status === "pending") {
     return (
-      <Button size="sm" onClick={() => onEnter(row)}>
-        <ClipboardEdit className="h-4 w-4 me-1" />
-        {t("requests.table.enter")}
-      </Button>
+      <div className="flex flex-wrap gap-1">
+        <Button size="sm" onClick={() => onEnter(row)}>
+          <ClipboardEdit className="h-4 w-4 me-1" />
+          {t("requests.table.enter")}
+        </Button>
+        <Button
+          size="sm"
+          variant="ghost"
+          className="text-destructive hover:text-destructive"
+          onClick={() => onCancel(row)}
+        >
+          <X className="h-4 w-4 me-1" />
+          {t("requests.table.cancel")}
+        </Button>
+      </div>
     );
   }
   return (
-    <div className="flex gap-1">
+    <div className="flex flex-wrap gap-1">
       {row.status === "draft" && (
         <Button size="sm" onClick={() => onConfirm(row)}>
           <CheckCircle2 className="h-4 w-4 me-1" />
@@ -47,8 +56,7 @@ function Actions({ row, onEnter, onConfirm }) {
   );
 }
 
-export default function RequestsTable({ rows, onEnter, onConfirm }) {
-  const pager = usePagination(rows, 10);
+export default function RequestsTable({ rows, pager, onEnter, onConfirm, onCancel }) {
   const { t } = useTranslation("lab");
   return (
     <Card className="overflow-hidden">
@@ -73,7 +81,7 @@ export default function RequestsTable({ rows, onEnter, onConfirm }) {
               description={t("requests.table.emptyDesc")}
             />
           )}
-          {pager.items.map((row, index) => {
+          {rows.map((row, index) => {
             const status = statuses[row.status];
             return (
               <TableRow key={row.id}>
@@ -87,22 +95,29 @@ export default function RequestsTable({ rows, onEnter, onConfirm }) {
                 <TableCell>
                   <div className="text-sm">{row.test.name}</div>
                   {row.test.kind === "number" && (
-                    <div className="text-xs text-muted-foreground">
+                    <div className="whitespace-nowrap text-xs text-muted-foreground">
                       {t("requests.table.normal", { min: row.test.min, max: row.test.max, unit: row.test.unit })}
                     </div>
                   )}
                 </TableCell>
-                <TableCell className="text-sm">{row.doctor}</TableCell>
+                <TableCell className="text-sm">{row.doctor ?? t("requests.external")}</TableCell>
                 <TableCell className="whitespace-nowrap text-sm">
                   {formatDateTime(row.requestedAt)}
                 </TableCell>
                 <TableCell>
                   {row.result ? (
                     <div className="flex flex-wrap items-center gap-1">
-                      <span className="whitespace-nowrap text-sm font-semibold" dir="ltr">
-                        {formatResult(row)}
-                      </span>
-                      {isAbnormal(row) && (
+                      {row.result.hasFile ? (
+                        <Button size="sm" variant="outline" onClick={() => openFile(`lab/requests/${row.id}/file`)}>
+                          <FileText className="h-4 w-4 me-1" />
+                          <span className="max-w-32 truncate" dir="ltr">{row.result.fileName}</span>
+                        </Button>
+                      ) : (
+                        <span className="whitespace-nowrap text-sm font-semibold" dir="ltr">
+                          {formatResult(row.test, row.result)}
+                        </span>
+                      )}
+                      {row.abnormal && (
                         <Badge className="bg-destructive/10 text-destructive">
                           {t("requests.table.abnormal")}
                         </Badge>
@@ -121,7 +136,7 @@ export default function RequestsTable({ rows, onEnter, onConfirm }) {
                   </Badge>
                 </TableCell>
                 <TableCell>
-                  <Actions row={row} onEnter={onEnter} onConfirm={onConfirm} />
+                  <Actions row={row} onEnter={onEnter} onConfirm={onConfirm} onCancel={onCancel} />
                 </TableCell>
               </TableRow>
             );

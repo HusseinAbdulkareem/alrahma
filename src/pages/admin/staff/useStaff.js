@@ -1,10 +1,9 @@
-import i18n from "@/i18n";
 import { useState } from "react";
-import { toast } from "sonner";
-import { staff as seedStaff } from "@/data";
+import { useAction, useApi } from "@/lib/query";
 
 export function useStaff() {
-  const [staff, setStaff] = useState(seedStaff);
+  const query = useApi("admin/staff");
+  const { run, pending } = useAction();
   const [formOpen, setFormOpen] = useState(false);
   const [editTarget, setEditTarget] = useState(null); // null = إضافة
   const [deleteTarget, setDeleteTarget] = useState(null);
@@ -20,43 +19,34 @@ export function useStaff() {
   };
   const closeForm = () => setFormOpen(false);
 
-  const saveStaff = (formData) => {
-    // كلمة المرور ما تنحفظ بالواجهة، الباك إند هو اللي يتعامل وياها
-    const data = { ...formData };
-    delete data.password;
-    if (editTarget) {
-      setStaff((prev) =>
-        prev.map((s) => (s.id === editTarget.id ? { ...s, ...data } : s)),
-      );
-      toast.success(i18n.t("admin:staff.toast.updated"));
-    } else {
-      setStaff((prev) => [{ id: Date.now(), ...data }, ...prev]);
-      toast.success(i18n.t("admin:staff.toast.added"));
-    }
-    setFormOpen(false);
-  };
+  const saveStaff = (body) =>
+    run({
+      method: editTarget ? "put" : "post",
+      url: editTarget ? `admin/staff/${editTarget.id}` : "admin/staff",
+      body,
+      done: closeForm,
+    });
 
   // ── تفعيل / تعطيل سريع ────────────────────────
-  const toggleActive = (member) => {
-    setStaff((prev) =>
-      prev.map((s) =>
-        s.id === member.id ? { ...s, isActive: !s.isActive } : s,
-      ),
-    );
-    toast.success(member.isActive ? i18n.t("admin:staff.toast.disabled") : i18n.t("admin:staff.toast.enabled"));
-  };
+  const toggleActive = ({ id, name, phone, role, isActive }) =>
+    run({
+      method: "put",
+      url: `admin/staff/${id}`,
+      body: { name, phone, role, isActive: !isActive },
+    });
 
   // ── حذف ───────────────────────────────────────
   const confirmDelete = (member) => setDeleteTarget(member);
   const cancelDelete = () => setDeleteTarget(null);
   const deleteStaff = () => {
-    setStaff((prev) => prev.filter((s) => s.id !== deleteTarget.id));
+    run({ method: "delete", url: `admin/staff/${deleteTarget.id}` });
     setDeleteTarget(null);
-    toast.success(i18n.t("admin:staff.toast.deleted"));
   };
 
   return {
-    staff,
+    query,
+    pending,
+    staff: query.data ?? [],
 
     // Add / Edit
     formOpen,

@@ -33,7 +33,7 @@ const modes = {
   },
 };
 
-function PaymentForm({ target, onClose, onSubmit }) {
+function PaymentForm({ target, pending, onClose, onSubmit }) {
   const { t } = useTranslation("accountant");
   const config = modes[target.mode];
   const max = config.max(target.invoice);
@@ -69,6 +69,7 @@ function PaymentForm({ target, onClose, onSubmit }) {
         <FormField label={t("payments.modal.reason")} htmlFor="note" error={errors.note}>
           <Input
             id="note"
+            maxLength={255}
             placeholder={t("payments.modal.reasonExample")}
             value={form.note}
             onChange={(e) => setField("note", e.target.value)}
@@ -77,7 +78,7 @@ function PaymentForm({ target, onClose, onSubmit }) {
       )}
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">{config.submit}</Button>
+        <Button type="submit" disabled={pending}>{config.submit}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
           {t("payments.modal.cancel")}
         </Button>
@@ -86,7 +87,7 @@ function PaymentForm({ target, onClose, onSubmit }) {
   );
 }
 
-export default function PaymentModal({ target, onClose, onSubmit }) {
+export default function PaymentModal({ target, pending, onClose, onSubmit }) {
   const config = target ? modes[target.mode] : modes.receive;
 
   return (
@@ -99,7 +100,7 @@ export default function PaymentModal({ target, onClose, onSubmit }) {
           </DialogDescription>
         </DialogHeader>
         {target && (
-          <PaymentForm target={target} onClose={onClose} onSubmit={onSubmit} />
+          <PaymentForm target={target} pending={pending} onClose={onClose} onSubmit={onSubmit} />
         )}
       </DialogContent>
     </Dialog>

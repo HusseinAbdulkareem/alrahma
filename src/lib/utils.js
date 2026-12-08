@@ -38,9 +38,16 @@ export const formatTime = (value) => {
   return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${period}`;
 };
 
-// العمر بالسنوات من تاريخ الميلاد (YYYY-MM-DD) بالنسبة لتاريخ معيّن
+// العمر بالسنوات من تاريخ الميلاد (YYYY-MM-DD) نسبةً إلى تاريخ معيّن
 export const ageFrom = (birthDate, onDate) => {
   const [by, bm, bd] = birthDate.split("-").map(Number);
   const [y, m, d] = onDate.split("-").map(Number);
   return y - by - (m < bm || (m === bm && d < bd) ? 1 : 0);
+};
+
+// تاريخ اليوم بتوقيت الجهاز بصيغة YYYY-MM-DD
+export const today = () => {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 };

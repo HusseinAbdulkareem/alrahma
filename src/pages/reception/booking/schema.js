@@ -1,6 +1,6 @@
 import i18n from "@/i18n";
 import { z } from "zod";
-import { TODAY } from "@/data";
+import { today } from "@/lib/utils";
 import { msg, toErrors } from "@/lib/validation";
 
 export const visitTypes = [
@@ -14,7 +14,7 @@ export const bookingSchema = z.object({
   date: z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/, msg("reception:booking.validation.date"))
-    .refine((d) => d >= TODAY, msg("reception:booking.validation.past")),
+    .refine((d) => d >= today(), msg("reception:booking.validation.past")),
   visitType: z.enum(
     visitTypes.map((v) => v.value),
     { error: () => i18n.t("reception:booking.validation.visitType") },

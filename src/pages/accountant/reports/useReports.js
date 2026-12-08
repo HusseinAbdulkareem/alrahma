@@ -1,28 +1,34 @@
 import { useState } from "react";
-import { todayTotals } from "@/data";
-import {
-  REVENUE_PERIODS,
-  buildRevenueSeries,
-  sumRevenue,
-} from "@/lib/revenue";
+import { useInvoicePayment } from "@/hooks/useInvoicePayment";
+import { useApi } from "@/lib/query";
+import { REVENUE_PERIODS, labelSeries } from "@/lib/revenue";
+import { today } from "@/lib/utils";
 
 export function useReports() {
   const [period, setPeriod] = useState(REVENUE_PERIODS[0].value);
+  const [date, setDate] = useState(today);
+  const payment = useInvoicePayment();
 
-  const series = buildRevenueSeries(period, todayTotals());
-  const expected = sumRevenue(series, "expected");
-  const collected = sumRevenue(series, "collected");
+  const revenue = useApi("accountant/revenue", { period }, { list: true });
+  const cashbox = useApi("accountant/cashbox", { date }, { list: true });
+  const debts = useApi("accountant/debts");
+
+  const series = labelSeries(revenue.data?.series ?? []);
 
   return {
     period,
     setPeriod,
     periods: REVENUE_PERIODS,
+    revenue,
     series,
-    expected,
-    collected,
-    uncollected: expected - collected,
     // الأحدث أولًا بالجدول
     rows: [...series].reverse(),
-    isMonthly: period === "months",
+    isMonthly: series[0]?.date.length === 7,
+
+    date,
+    setDate,
+    cashbox,
+    debts,
+    payment,
   };
 }

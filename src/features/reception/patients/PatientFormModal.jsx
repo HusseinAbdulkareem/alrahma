@@ -17,14 +17,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { TODAY } from "@/data";
+import { today } from "@/lib/utils";
 import DatePicker from "@/components/shared/DatePicker";
 import FormField from "@/components/shared/FormField";
 import { genders, validatePatient } from "@/pages/reception/patients/schema";
 
 const emptyForm = { name: "", phone: "", gender: "", birthDate: "" };
 
-function PatientForm({ patient, others, onClose, onSubmit }) {
+function PatientForm({ patient, pending, onClose, onSubmit }) {
   const { t } = useTranslation("reception");
   const [form, setForm] = useState(patient ?? emptyForm);
   const [errors, setErrors] = useState({});
@@ -36,7 +36,7 @@ function PatientForm({ patient, others, onClose, onSubmit }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const { data, errors } = validatePatient(form, others);
+    const { data, errors } = validatePatient(form);
     if (data) onSubmit(data);
     else setErrors(errors);
   };
@@ -88,7 +88,7 @@ function PatientForm({ patient, others, onClose, onSubmit }) {
           <DatePicker
             id="birthDate"
             yearPicker
-            max={TODAY}
+            max={today()}
             value={form.birthDate}
             onChange={(value) => setField("birthDate", value)}
           />
@@ -96,7 +96,7 @@ function PatientForm({ patient, others, onClose, onSubmit }) {
       </div>
 
       <DialogFooter className="gap-2 sm:space-x-0">
-        <Button type="submit">{t("patients.form.save")}</Button>
+        <Button type="submit" disabled={pending}>{t("patients.form.save")}</Button>
         <Button type="button" variant="outline" onClick={onClose}>
           {t("patients.form.cancel")}
         </Button>
@@ -108,7 +108,7 @@ function PatientForm({ patient, others, onClose, onSubmit }) {
 export default function PatientFormModal({
   open,
   patient,
-  others,
+  pending,
   onClose,
   onSubmit,
 }) {
@@ -124,7 +124,7 @@ export default function PatientFormModal({
         </DialogHeader>
         <PatientForm
           patient={patient}
-          others={others}
+          pending={pending}
           onClose={onClose}
           onSubmit={onSubmit}
         />

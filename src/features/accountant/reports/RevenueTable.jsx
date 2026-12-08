@@ -34,7 +34,7 @@ export default function RevenueTable({ rows, isMonthly }) {
             />
           )}
           {rows.map((row, index) => (
-            <TableRow key={row.label}>
+            <TableRow key={row.date}>
               <TableCell className="text-muted-foreground">{index + 1}</TableCell>
               <TableCell className="whitespace-nowrap font-semibold">{row.label}</TableCell>
               <TableCell className="whitespace-nowrap text-sm">

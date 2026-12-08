@@ -22,7 +22,8 @@
     },
     "noShow": {
       "title": "Most no-shows",
-      "missed": "Missed {{count}} times"
+      "missed": "Missed {{count}} times",
+      "empty": "No patients with repeated no-shows."
     }
   },
   "validation": {
@@ -53,14 +54,9 @@
     "delete": {
       "title": "Delete doctor",
       "confirm": "Delete",
-      "description": "Do you want to delete {{name}}? This action cannot be undone."
+      "description": "Delete {{name}}? A doctor with history cannot be deleted; deactivate them instead."
     },
     "total": "Total: {{count}}",
-    "toast": {
-      "updated": "Doctor details updated",
-      "added": "Doctor added",
-      "deleted": "Doctor deleted"
-    },
     "table": {
       "doctor": "Doctor",
       "fee": "Fee",
@@ -72,7 +68,8 @@
       "delete": "Delete",
       "feeLine": "Fee: {{amount}}",
       "shareLine": "Clinic share: {{amount}}",
-      "durationLine": "Duration: new {{newMin}} min · follow-up {{followMin}} min"
+      "durationLine": "Duration: new {{newMin}} min · follow-up {{followMin}} min",
+      "noLogin": "No login account"
     },
     "status": {
       "active": "Active",
@@ -91,7 +88,8 @@
       "cancel": "Cancel",
       "editTitle": "Edit doctor",
       "addTitle": "Add doctor",
-      "hint": "The clinic share is the amount the complex takes from each consultation; the rest goes to the doctor."
+      "hint": "The clinic share is the amount the complex takes from each consultation; the rest goes to the doctor.",
+      "stopWarning": "Upcoming appointments ({{number}}) will move to “choose another time”."
     }
   },
   "schedules": {
@@ -114,11 +112,6 @@
       "title": "Delete shift",
       "description": "Do you want to delete this shift? Appointments booked in it need follow-up.",
       "confirm": "Delete"
-    },
-    "toast": {
-      "updated": "Shift updated",
-      "added": "Shift added",
-      "deleted": "Shift deleted"
     },
     "form": {
       "day": "Day",
@@ -165,21 +158,20 @@
       "priceRequired": "Price is required",
       "priceNumber": "Price must be a number",
       "pricePositive": "Price must be greater than zero",
-      "currency": "Choose a currency"
+      "currency": "Choose a currency",
+      "priceInteger": "Price must be a whole number",
+      "limit": "Enter a valid number",
+      "unit": "Unit cannot exceed 20 characters",
+      "range": "Maximum must not be less than minimum"
     },
     "title": "Services & prices",
     "add": "Add service",
     "delete": {
       "title": "Delete service",
       "confirm": "Delete",
-      "description": "Do you want to delete {{name}}? Past invoices are not affected."
+      "description": "Delete {{name}}? A service used on past invoices cannot be deleted; deactivate it instead."
     },
     "total": "Total: {{count}}",
-    "toast": {
-      "updated": "Service updated",
-      "added": "Service added",
-      "deleted": "Service deleted"
-    },
     "form": {
       "name": "Service name",
       "category": "Category",
@@ -190,7 +182,12 @@
       "save": "Save",
       "cancel": "Cancel",
       "editTitle": "Edit service",
-      "addTitle": "Add service"
+      "addTitle": "Add service",
+      "resultKind": "Result type",
+      "unit": "Unit",
+      "min": "Normal minimum",
+      "max": "Normal maximum",
+      "noUsdRate": "The dollar rate is not set yet. Set it in Settings so this service can be added to invoices."
     },
     "table": {
       "service": "Service",
@@ -206,6 +203,10 @@
     "status": {
       "active": "Active",
       "inactive": "Inactive"
+    },
+    "resultKinds": {
+      "number": "Number compared to the normal range",
+      "file": "File (image or report)"
     }
   },
   "settlements": {
@@ -222,9 +223,6 @@
       "action": "Confirm payout",
       "description": "Confirm payout of {{amount}} to {{doctor}}?"
     },
-    "toast": {
-      "paid": "Payout recorded"
-    },
     "table": {
       "doctor": "Doctor",
       "visits": "Visits",
@@ -238,8 +236,10 @@
       "paid": "Paid out",
       "pending": "Awaiting payout",
       "record": "Record payout",
-      "paidOn": "Paid on {{date}}"
-    }
+      "paidOn": "Paid on {{date}}",
+      "unpaidVisits": "{{number}} not paid yet"
+    },
+    "notEnded": "Dues are paid after the month ends."
   },
   "staff": {
     "roles": {
@@ -267,13 +267,6 @@
       "description": "Do you want to delete {{name}}'s account? This action cannot be undone."
     },
     "total": "Total: {{count}}",
-    "toast": {
-      "updated": "Staff account updated",
-      "added": "Staff member added",
-      "disabled": "Account disabled",
-      "enabled": "Account enabled",
-      "deleted": "Account deleted"
-    },
     "form": {
       "name": "Staff name",
       "phone": "Phone number",
@@ -299,7 +292,8 @@
       "disable": "Disable",
       "enable": "Enable",
       "edit": "Edit",
-      "delete": "Delete"
+      "delete": "Delete",
+      "noDoctorFile": "No doctor file with this phone"
     },
     "status": {
       "active": "Active",
@@ -393,9 +387,6 @@
       "times": "times",
       "iqd": "IQD"
     },
-    "toast": {
-      "saved": "Policies saved"
-    },
     "validation": {
       "integer": "{{label}} must be a whole number",
       "max": "{{label}} must be at most {{max}}"
@@ -406,7 +397,14 @@
       "noShowLimit": "Number of no-shows",
       "noShowBlockDays": "Restriction period",
       "depositAmount": "Advance amount",
-      "prescriptionValidityDays": "Prescription validity"
+      "prescriptionValidityDays": "Prescription validity",
+      "usdRate": "Dollar rate"
+    },
+    "usd": {
+      "title": "Dollar rate",
+      "description": "Used to convert dollar-priced services to dinars when added to an invoice. Visible to everyone.",
+      "label": "Price of one dollar",
+      "hint": "Changing the rate does not change past invoices."
     }
   }
 }

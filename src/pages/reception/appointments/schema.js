@@ -1,13 +1,17 @@
 import i18n from "@/i18n";
 import { z } from "zod";
 import { msg, toErrors } from "@/lib/validation";
-import { TODAY } from "@/data";
+import { today } from "@/lib/utils";
 import { visitTypes } from "@/pages/reception/booking/schema";
 
 export { visitTypes };
 
 export const statuses = {
   booked: { get label() { return i18n.t("reception:appointments.status.booked"); }, className: "bg-muted text-muted-foreground" },
+  waiting: { get label() { return i18n.t("reception:appointments.status.waiting"); }, className: "bg-warning/15 text-warning" },
+  inConsult: { get label() { return i18n.t("reception:appointments.status.inConsult"); }, className: "bg-primary/10 text-primary" },
+  done: { get label() { return i18n.t("reception:appointments.status.done"); }, className: "bg-success/15 text-success" },
+  noShow: { get label() { return i18n.t("reception:appointments.status.noShow"); }, className: "bg-destructive/10 text-destructive" },
   needsRebook: {
     get label() { return i18n.t("reception:appointments.status.needsRebook"); },
     className: "bg-warning/15 text-warning",
@@ -20,7 +24,7 @@ export const rescheduleSchema = z.object({
   date: z
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/, msg("reception:booking.validation.date"))
-    .refine((d) => d >= TODAY, msg("reception:booking.validation.past")),
+    .refine((d) => d >= today(), msg("reception:booking.validation.past")),
   time: z.string().regex(/^\d{2}:\d{2}$/, msg("reception:booking.validation.time")),
 });
 
@@ -48,7 +52,7 @@ export function validateReschedule(form) {
   return { data: null, errors: toErrors(result.error.issues) };
 }
 
-// affectedCount: عدد المواعيد المحجوزة اللي راح تتأثر
+// affectedCount: عدد المواعيد المحجوزة التي ستتأثر
 export function validateAbsence(form, affectedCount) {
   const result = absenceSchema.safeParse(form);
   if (!result.success) {

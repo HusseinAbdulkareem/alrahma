@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FlaskConical, History, Pill, Plus, Stethoscope, X } from "lucide-react";
+import { FlaskConical, History, Pill, Stethoscope, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,41 +21,29 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import FormField from "@/components/shared/FormField";
-import NumberInput from "@/components/shared/NumberInput";
 import Section from "@/components/shared/Section";
+import DrugRows from "@/features/doctor/shared/DrugRows";
 import { formatDate } from "@/lib/utils";
-import {
-  emptyConsultation,
-  emptyItem,
-  validateConsultation,
-} from "@/pages/doctor/queue/schema";
+import { emptyConsultation, validateConsultation } from "@/pages/doctor/queue/schema";
 
-function ConsultationForm({ history, tests, onClose, onSubmit }) {
+function ConsultationForm({ history, tests, draft, onDraft, pending, onClose, onSubmit }) {
   const { t } = useTranslation("doctor");
-  const [form, setForm] = useState(emptyConsultation);
+  const [form, setForm] = useState(() => draft ?? emptyConsultation());
   const [errors, setErrors] = useState({});
+  const testById = Object.fromEntries(tests.map((test) => [String(test.id), test]));
+
+  useEffect(() => {
+    onDraft(form);
+  }, [form, onDraft]);
 
   const setField = (name, value) => {
     setForm((prev) => ({ ...prev, [name]: value }));
     setErrors((prev) => ({ ...prev, [name]: undefined }));
   };
-  const setItem = (key, name, value) => {
-    setForm((prev) => ({
-      ...prev,
-      items: prev.items.map((i) => (i.key === key ? { ...i, [name]: value } : i)),
-    }));
+  const setItems = (items) => {
+    setForm((prev) => ({ ...prev, items }));
     setErrors({});
   };
-  const addItem = () =>
-    setForm((prev) => ({ ...prev, items: [...prev.items, emptyItem()] }));
-  const removeItem = (key) =>
-    setForm((prev) => ({
-      ...prev,
-      items:
-        prev.items.length > 1
-          ? prev.items.filter((i) => i.key !== key)
-          : [emptyItem()],
-    }));
 
   const addTest = (key) =>
     setForm((prev) =>
@@ -76,7 +64,7 @@ function ConsultationForm({ history, tests, onClose, onSubmit }) {
     else setErrors(errors);
   };
 
-  // الأحجام بـ style مباشر: الجسم يسكرول والأزرار تبقى ثابتة تحت
+  // الأحجام عبر style مباشرة: الجسم قابل للتمرير والأزرار ثابتة في الأسفل
   return (
     <form
       onSubmit={handleSubmit}
@@ -85,7 +73,9 @@ function ConsultationForm({ history, tests, onClose, onSubmit }) {
       <ScrollArea className="[&>[data-radix-scroll-area-viewport]]:max-h-[calc(90vh-11rem)]">
         <div className="space-y-4 px-6 py-4">
         <Section icon={History} title={t("consult.history")}>
-          {history.length === 0 ? (
+          {!history ? (
+            <p className="text-sm text-muted-foreground">{t("common:loading")}</p>
+          ) : history.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t("consult.noHistory")}</p>
           ) : (
             <ul className="divide-y rounded-md border text-sm">
@@ -126,6 +116,7 @@ function ConsultationForm({ history, tests, onClose, onSubmit }) {
           >
             <Textarea
               id="diagnosis"
+              maxLength={255}
               value={form.diagnosis}
               onChange={(e) => setField("diagnosis", e.target.value)}
             />
@@ -140,71 +131,7 @@ function ConsultationForm({ history, tests, onClose, onSubmit }) {
         </Section>
 
         <Section icon={Pill} title={t("consult.prescription")}>
-          <div className="hidden gap-2 px-0.5 text-xs text-muted-foreground sm:grid sm:grid-cols-[2fr_2fr_6rem_2.25rem]">
-            <span>{t("consult.drugName")}</span>
-            <span>{t("consult.dose")}</span>
-            <span>{t("consult.qty")}</span>
-            <span />
-          </div>
-          {form.items.map((item, index) => (
-            <div
-              key={item.key}
-              className="grid grid-cols-[1fr_2.25rem] items-start gap-2 sm:grid-cols-[2fr_2fr_6rem_2.25rem]"
-            >
-              <div className="space-y-1">
-                <Input
-                  aria-label={t("consult.drugName")}
-                  placeholder={t("consult.drugName")}
-                  value={item.name}
-                  onChange={(e) => setItem(item.key, "name", e.target.value)}
-                />
-                {errors[`items.${index}.name`] && (
-                  <p className="text-xs text-destructive">
-                    {errors[`items.${index}.name`]}
-                  </p>
-                )}
-              </div>
-              {/* زر الحذف يظهر بس إذا أكثر من دواء؛ وإلا نخلي مكانه فاضي حتى ما يتبعثر الصف */}
-              {form.items.length > 1 ? (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="order-2 h-9 w-9 sm:order-4"
-                  aria-label={t("consult.removeDrug")}
-                  onClick={() => removeItem(item.key)}
-                >
-                  <X className="h-4 w-4" />
-                </Button>
-              ) : (
-                <span className="order-2 sm:order-4" aria-hidden="true" />
-              )}
-              <Input
-                className="order-3 sm:order-2"
-                aria-label={t("consult.dose")}
-                placeholder={t("consult.dose")}
-                value={item.dose}
-                onChange={(e) => setItem(item.key, "dose", e.target.value)}
-              />
-              <div className="order-4 space-y-1 sm:order-3">
-                <NumberInput
-                  aria-label={t("consult.qty")}
-                  placeholder={t("consult.qty")}
-                  value={item.qty}
-                  onValueChange={(v) => setItem(item.key, "qty", v)}
-                />
-                {errors[`items.${index}.qty`] && (
-                  <p className="text-xs text-destructive">
-                    {errors[`items.${index}.qty`]}
-                  </p>
-                )}
-              </div>
-            </div>
-          ))}
-          <Button type="button" variant="outline" size="sm" onClick={addItem}>
-            <Plus className="h-4 w-4 me-1" />
-            {t("consult.addDrug")}
-          </Button>
+          <DrugRows items={form.items} errors={errors} onChange={setItems} />
         </Section>
 
         <Section icon={FlaskConical} title={t("consult.tests")}>
@@ -213,8 +140,8 @@ function ConsultationForm({ history, tests, onClose, onSubmit }) {
               <SelectValue placeholder={t("consult.addTest")} />
             </SelectTrigger>
             <SelectContent>
-              {Object.entries(tests).map(([key, test]) => (
-                <SelectItem key={key} value={key}>
+              {tests.map((test) => (
+                <SelectItem key={test.id} value={String(test.id)}>
                   {test.name}
                 </SelectItem>
               ))}
@@ -225,7 +152,7 @@ function ConsultationForm({ history, tests, onClose, onSubmit }) {
               {form.testKeys.map((key) => (
                 <li key={key}>
                   <Badge variant="secondary" className="gap-1 py-1 ps-3 pe-1 text-sm">
-                    {tests[key].name}
+                    {testById[key]?.name}
                     <Button
                       type="button"
                       variant="ghost"
@@ -249,17 +176,26 @@ function ConsultationForm({ history, tests, onClose, onSubmit }) {
         <Button type="button" variant="outline" onClick={onClose}>
           {t("consult.later")}
         </Button>
-        <Button type="submit">{t("consult.finish")}</Button>
+        <Button type="submit" disabled={pending}>{t("consult.finish")}</Button>
       </div>
     </form>
   );
 }
 
-export default function ConsultationModal({ target, history, tests, onClose, onSubmit }) {
+export default function ConsultationModal({
+  target,
+  history,
+  tests,
+  draft,
+  onDraft,
+  pending,
+  onClose,
+  onSubmit,
+}) {
   const { t } = useTranslation("doctor");
   return (
     <Dialog open={!!target} onOpenChange={(isOpen) => !isOpen && onClose()}>
-      {/* حجم النافذة بـ style مباشر: عمود (رأس / جسم يسكرول / أزرار) بارتفاع أقصى 90% من الشاشة */}
+      {/* حجم النافذة عبر style مباشرة: عمود (رأس / جسم قابل للتمرير / أزرار) بارتفاع أقصى 90% من الشاشة */}
       <DialogContent
         style={{
           display: "flex",
@@ -274,7 +210,7 @@ export default function ConsultationModal({ target, history, tests, onClose, onS
         <DialogHeader className="border-b px-6 py-4 text-start sm:text-start">
           <DialogTitle>{t("consult.title", { patient: target?.patient ?? "" })}</DialogTitle>
           <DialogDescription>
-            {target?.age != null
+            {target
               ? `${t(`gender.${target.gender}`)} · ${t("queue.table.age", { age: target.age })}. `
               : ""}
             {t("consult.description")}
@@ -282,9 +218,12 @@ export default function ConsultationModal({ target, history, tests, onClose, onS
         </DialogHeader>
         {target && (
           <ConsultationForm
-            key={target.id}
+            key={target.appointmentId}
             history={history}
             tests={tests}
+            draft={draft}
+            onDraft={onDraft}
+            pending={pending}
             onClose={onClose}
             onSubmit={onSubmit}
           />

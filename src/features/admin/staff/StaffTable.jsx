@@ -16,7 +16,7 @@ import { Card } from "@/components/ui/card";
 
 const findRole = (value) => roles.find((r) => r.value === value);
 
-export default function StaffTable({ staff, onEdit, onToggleActive, onDelete }) {
+export default function StaffTable({ staff, pending, onEdit, onToggleActive, onDelete }) {
   const { t } = useTranslation("admin");
   return (
     <Card className="overflow-hidden">
@@ -53,6 +53,9 @@ export default function StaffTable({ staff, onEdit, onToggleActive, onDelete }) 
                 <div className="mt-1 text-xs text-muted-foreground">
                   {findRole(member.role)?.hint}
                 </div>
+                {member.role === "doctor" && !member.doctorId && (
+                  <div className="mt-1 text-xs text-warning">{t("staff.table.noDoctorFile")}</div>
+                )}
               </TableCell>
               <TableCell>
                 {member.isActive ? (
@@ -69,6 +72,7 @@ export default function StaffTable({ staff, onEdit, onToggleActive, onDelete }) 
                     variant="ghost"
                     size="icon"
                     aria-label={member.isActive ? t("staff.table.disable") : t("staff.table.enable")}
+                    disabled={pending}
                     onClick={() => onToggleActive(member)}
                   >
                     <Power className="h-4 w-4" />

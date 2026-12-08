@@ -8,6 +8,11 @@ export default function NoShowList({ patients }) {
     <Card className="overflow-hidden">
       <div className="border-b px-4 py-3 font-semibold">{t("home.noShow.title")}</div>
       <ul className="divide-y">
+        {patients.length === 0 && (
+          <li className="px-4 py-6 text-center text-sm text-muted-foreground">
+            {t("home.noShow.empty")}
+          </li>
+        )}
         {patients.map((patient) => (
           <li
             key={patient.id}

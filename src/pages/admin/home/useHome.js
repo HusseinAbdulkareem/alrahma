@@ -1,63 +1,27 @@
 import { useState } from "react";
-import {
-  doctors,
-  initialTickets,
-  invoiceOfAppointment,
-  paidOf,
-  patients,
-  totalOf,
-} from "@/data";
-import { REVENUE_PERIODS, buildRevenueSeries } from "@/lib/revenue";
+import { useApi } from "@/lib/query";
+import { REVENUE_PERIODS, labelSeries } from "@/lib/revenue";
 
-// اليوم حسب الطبيب: من طابور اليوم وفواتير مواعيده
-const todayRows = () =>
-  doctors.map((doctor) => {
-    const tickets = initialTickets.filter((t) => t.doctorId === doctor.id);
-    const invoices = tickets
-      .map((t) => invoiceOfAppointment(t.appointmentId))
-      .filter(Boolean);
-    return {
-      id: doctor.id,
-      doctor: doctor.name,
-      patients: tickets.filter((t) => ["waiting", "inConsult", "done"].includes(t.status)).length,
-      booked: tickets.length,
-      waiting: tickets.filter((t) => t.status === "waiting").length,
-      expected: invoices.reduce((total, i) => total + totalOf(i), 0),
-      collected: invoices.reduce((total, i) => total + paidOf(i.id), 0),
-    };
-  });
-
-// الأكثر غيابًا: من عدّاد الغياب بملف المريض
-const noShowPatients = patients
-  .filter((p) => p.noShowCount >= 2)
-  .sort((a, b) => b.noShowCount - a.noShowCount)
-  .map((p) => ({ id: p.id, name: p.name, phone: p.phone, missed: p.noShowCount }));
-
-const sum = (rows, key) => rows.reduce((total, row) => total + row[key], 0);
+// تُعرض عناصر الصفحة بعد وصول البيانات، لكن React يقرأ القيم قبل ذلك
+const NO_STATS = { patients: 0, booked: 0, waiting: 0, expected: 0, collected: 0 };
 
 export function useHome() {
-  const rows = todayRows();
   const [revenuePeriod, setRevenuePeriod] = useState(REVENUE_PERIODS[0].value);
-
-  const stats = {
-    patients: sum(rows, "patients"),
-    booked: sum(rows, "booked"),
-    waiting: sum(rows, "waiting"),
-    expected: sum(rows, "expected"),
-    collected: sum(rows, "collected"),
-  };
-
-  const revenueSeries = buildRevenueSeries(revenuePeriod, stats);
+  const query = useApi("admin/home");
+  const revenue = useApi("accountant/revenue", { period: revenuePeriod }, { list: true });
 
   return {
-    stats,
+    query,
+    stats: query.data?.stats ?? NO_STATS,
+    rows: query.data?.rows ?? [],
+    noShowPatients: query.data?.noShowPatients ?? [],
+
+    revenue,
     revenuePeriod,
     setRevenuePeriod,
     revenuePeriods: REVENUE_PERIODS,
-    revenueSeries,
-    revenueExpected: sum(revenueSeries, "expected"),
-    revenueCollected: sum(revenueSeries, "collected"),
-    rows,
-    noShowPatients,
+    revenueSeries: labelSeries(revenue.data?.series ?? []),
+    revenueExpected: revenue.data?.expected ?? 0,
+    revenueCollected: revenue.data?.collected ?? 0,
   };
 }

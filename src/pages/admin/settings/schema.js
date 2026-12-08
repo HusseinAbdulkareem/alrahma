@@ -25,10 +25,14 @@ export const policiesSchema = z.object({
   noShowBlockDays: whole("noShowBlockDays", 1, 365),
   depositAmount: whole("depositAmount", 0, 1000000),
   prescriptionValidityDays: whole("prescriptionValidityDays", 1, 365),
+  usdRate: whole("usdRate", 1, 100000),
 });
 
-export function validatePolicies(form) {
-  const result = policiesSchema.safeParse(form);
+// سعر الدولار يبقى فارغًا حتى يحدده المدير أول مرة، وبعدها لا يُمسح
+export function validatePolicies(form, rateSet) {
+  const skipRate = !rateSet && form.usdRate.trim() === "";
+  const schema = skipRate ? policiesSchema.omit({ usdRate: true }) : policiesSchema;
+  const result = schema.safeParse(form);
   if (result.success) return { data: result.data, errors: {} };
 
   return { data: null, errors: toErrors(result.error.issues) };
