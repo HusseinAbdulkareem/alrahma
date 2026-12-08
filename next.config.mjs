@@ -1,16 +1,10 @@
-/** @type {import('next').NextConfig} */
+/** @type {import("next").NextConfig} */
 const nextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  devIndicators: false,
+  // حتى ينفتح سيرفر التطوير من التليفون على نفس الشبكة
+  allowedDevOrigins: ["192.168.*.*"],
+  // في lockfile ثاني بمجلد المستخدم، فنثبّت جذر المشروع
+  turbopack: { root: import.meta.dirname },
 };
 
 export default nextConfig;

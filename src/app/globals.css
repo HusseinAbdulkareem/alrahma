@@ -1,26 +1,61 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* الهوية: أساسي 60% أزرق، ثانوي 30% كحلي، تجميلي 10% أحمر (نفس هوية الداشبورد) */
+    --background: 218 67% 98%;
+    --foreground: 225 45% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 225 45% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 45% 14%;
+    --primary: 221 71% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 225 65% 22%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 218 60% 95%;
+    --muted-foreground: 220 22% 45%;
+    --accent: 218 60% 94%;
+    --accent-foreground: 225 65% 22%;
+    --highlight: 354 68% 46%;
+    --highlight-foreground: 0 0% 100%;
+    --destructive: 0 70% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 72% 24%;
+    --success-foreground: 0 0% 100%;
+    --warning: 32 92% 26%;
+    --warning-foreground: 0 0% 100%;
+    --border: 220 47% 89%;
+    --input: 220 22% 66%;
+    --ring: 221 71% 42%;
+    --radius: 0.5rem;
+    color-scheme: light;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body {
+    min-height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

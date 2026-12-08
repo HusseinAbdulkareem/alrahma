@@ -1,0 +1,241 @@
+{
+  "appName": "Al-Rahma Medical Complex",
+  "loading": "Please wait a moment",
+  "currency": "IQD",
+  "common": {
+    "back": "Back",
+    "next": "Next",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "ok": "OK",
+    "save": "Save",
+    "viewAll": "View all",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "yearsOld_zero": "under 1 yr",
+    "yearsOld_one": "1 yr",
+    "yearsOld_other": "{{count}} yrs",
+    "phone": "Phone",
+    "doctor": "Doctor",
+    "date": "Date",
+    "time": "Time",
+    "price": "Price",
+    "none": "None",
+    "all": "All",
+    "retry": "Try again",
+    "hours_one": "1 hour",
+    "hours_other": "{{count}} hours"
+  },
+  "gender": {
+    "male": "Male",
+    "female": "Female"
+  },
+  "relation": {
+    "self": "Me",
+    "daughter": "My daughter",
+    "son": "My son",
+    "mother": "My mother",
+    "father": "My father",
+    "wife": "My wife",
+    "husband": "My husband",
+    "other": "Family member"
+  },
+  "tabs": {
+    "appointments": "Appointments",
+    "file": "My file",
+    "account": "Account",
+    "booking": "Book"
+  },
+  "status": {
+    "booked": "Booked",
+    "waiting": "Waiting",
+    "inConsult": "With the doctor",
+    "done": "Done",
+    "cancelled": "Cancelled",
+    "noShow": "No-show",
+    "pendingPayment": "Awaiting payment",
+    "needsRebook": "Choose another time"
+  },
+  "login": {
+    "welcome": "Welcome",
+    "subtitle": "Sign in with your phone number to book appointments and follow your medical file",
+    "phone": "Phone number",
+    "phonePlaceholder": "07XXXXXXXXX",
+    "sendCode": "Send verification code",
+    "codeSentTo": "We sent a verification code to {{phone}}",
+    "code": "Verification code",
+    "verify": "Verify and sign in",
+    "changePhone": "Change number",
+    "errors": {
+      "phone": "Enter a valid Iraqi phone number (11 digits starting with 07)",
+      "code": "Enter the 4-digit code"
+    },
+    "register": {
+      "title": "Complete your details",
+      "subtitle": "This is your first time with this number. We need a few details to open your medical file.",
+      "submit": "Create account"
+    },
+    "demoCode": "Test mode, your code: {{code}}"
+  },
+  "appointments": {
+    "title": "My appointments",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "emptyUpcoming": "No upcoming appointments",
+    "emptyUpcomingDesc": "Book your first appointment with one of our doctors",
+    "emptyPast": "No past appointments",
+    "newBooking": "New booking",
+    "cancel": "Cancel appointment",
+    "reschedule": "Reschedule",
+    "visitType": {
+      "new": "New visit",
+      "followUp": "Follow-up"
+    },
+    "paid": "Paid {{amount}}",
+    "lockedNote": "Cancelling or changing is not possible less than {{hours}} before the appointment",
+    "cancelTitle": "Cancel the appointment?",
+    "cancelMsg": "Your appointment with {{doctor}} on {{date}} will be cancelled. Your payment is refunded when you cancel within the allowed period.",
+    "keep": "Keep it",
+    "rescheduledTitle": "Your appointment was changed",
+    "pay": "Complete payment",
+    "payNote": "This time is held for you until {{time}}. Pay the {{amount}} deposit to confirm it.",
+    "rebookNote": "This time is no longer available. Choose another one.",
+    "doctorGone": "This doctor is not available now. Cancel and book with another doctor."
+  },
+  "file": {
+    "title": "My medical file",
+    "forWho": "File of",
+    "visits": "Visits",
+    "prescriptions": "Prescriptions",
+    "labs": "Lab tests",
+    "noVisits": "No recorded visits",
+    "noPrescriptions": "No prescriptions",
+    "noLabs": "No lab tests",
+    "diagnosis": "Diagnosis",
+    "rx": {
+      "valid": "Valid until {{date}}",
+      "expired": "Expired",
+      "issued": "Issued {{date}}",
+      "dose": "Dose",
+      "qty": "Qty",
+      "hint": "A prescription is dispensed once, from the complex pharmacy.",
+      "dispensed": "Dispensed {{date}}"
+    },
+    "lab": {
+      "pending": "In progress",
+      "ready": "Result ready",
+      "value": "Result",
+      "normalRange": "Normal range",
+      "normal": "Normal",
+      "high": "High",
+      "low": "Low",
+      "attachment": "Attached file",
+      "requestedAt": "Requested {{date}}",
+      "open": "Open file"
+    }
+  },
+  "account": {
+    "title": "Account",
+    "family": "Family members",
+    "familyDesc": "You can book for yourself or a family member from the same account",
+    "addMember": "Add member",
+    "settings": "Settings",
+    "language": "Language",
+    "notifications": "Notifications",
+    "notificationsDesc": "Show instant alerts while using the site",
+    "contact": "Contact the complex",
+    "location": "Holy Karbala",
+    "logout": "Sign out",
+    "remove": "Remove",
+    "removeTitle": "Remove {{name}}?",
+    "removeMsg": "They disappear from your account, but their medical file stays safe at the clinic.",
+    "deleteAccount": "Delete account",
+    "deleteTitle": "Delete your account?",
+    "deleteMsg": "Your account will be deleted from the app. Your medical file stays safe at the clinic and is never erased.",
+    "deleteConfirm": "Delete account",
+    "removedToast": "Removed"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications"
+  },
+  "booking": {
+    "title": "Book an appointment",
+    "step": "Step {{n}} of {{total}}",
+    "steps": {
+      "who": "Who is it for?",
+      "doctor": "Choose the doctor",
+      "when": "Choose day and time",
+      "review": "Review your booking"
+    },
+    "whoDesc": "Choose the patient",
+    "doctorDesc": "Doctors available now",
+    "fee": "Fee {{amount}}",
+    "day": "Day",
+    "slots": "Available times",
+    "noSlots": "No available times on this day",
+    "noDays": "This doctor has no working hours in the coming period",
+    "pickDay": "Pick a day first",
+    "summary": "Booking summary",
+    "patient": "Patient",
+    "type": "Visit type",
+    "total": "Full consultation fee",
+    "deposit": "Deposit due now",
+    "rest": "The rest is paid at the complex",
+    "payOnline": "Pay the deposit online",
+    "payOnlineDesc": "Booking is confirmed right away",
+    "payClinic": "I will pay at the complex",
+    "payClinicDesc": "The slot is held and you pay the deposit on arrival",
+    "policy": "You can cancel at least {{hours}} before the appointment for a refund. No-shows are recorded.",
+    "blocked": "Because of repeated no-shows, the deposit must be paid online to confirm the booking.",
+    "confirm": "Confirm booking",
+    "doneTitle": "Your appointment is booked",
+    "doneDesc": "When you arrive, check in at reception.",
+    "viewAppointments": "View my appointments",
+    "slotGone": "This time was just taken. Go back and choose another."
+  },
+  "family": {
+    "title": "Add a family member",
+    "subtitle": "A separate medical file will be opened for them, linked to your account",
+    "name": "Full name",
+    "namePlaceholder": "First, father and grandfather name",
+    "relation": "Relationship",
+    "gender": "Gender",
+    "birth": "Date of birth",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "save": "Add",
+    "errors": {
+      "name": "Enter the full name (at least 3 characters)",
+      "relation": "Choose the relationship",
+      "gender": "Choose the gender",
+      "birth": "Enter a valid date of birth"
+    },
+    "addedToast": "Member added"
+  },
+  "actions": {
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "offline": {
+    "title": "No internet connection",
+    "desc": "Check your network connection.",
+    "back": "Back online"
+  },
+  "queue": {
+    "yourTurn": "Your turn: {{n}}",
+    "ahead": "{{count}} patients ahead of you",
+    "aheadOne": "1 patient ahead of you",
+    "next": "You are next",
+    "inConsult": "You are with the doctor now",
+    "waitApprox": "About {{min}} min wait",
+    "notArrived": "When you arrive, reception will check you in and you will join the queue",
+    "done": "Consultation finished"
+  },
+  "errors": {
+    "network": "Cannot reach the server",
+    "unknown": "Something went wrong, try again"
+  }
+}
