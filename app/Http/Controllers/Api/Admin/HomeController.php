@@ -8,6 +8,7 @@ use App\Models\Patient;
 use App\Models\Setting;
 use App\Services\QueueService;
 use App\Services\RevenueService;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
 
 class HomeController extends Controller
@@ -32,9 +33,12 @@ class HomeController extends Controller
             ];
         });
 
+        $stats = collect(['patients', 'booked', 'waiting', 'expected', 'collected'])
+            ->mapWithKeys(fn ($key) => [$key => $rows->sum($key)])
+            ->put('pharmacy', array_sum($revenue->pharmacyByDay(CarbonImmutable::today(), CarbonImmutable::today())));
+
         return $this->ok([
-            'stats' => collect(['patients', 'booked', 'waiting', 'expected', 'collected'])
-                ->mapWithKeys(fn ($key) => [$key => $rows->sum($key)]),
+            'stats' => $stats,
             'rows' => $rows,
             'noShowPatients' => Patient::where('no_show_count', '>=', 2)
                 ->where(fn ($q) => $q->whereNull('last_no_show_at')

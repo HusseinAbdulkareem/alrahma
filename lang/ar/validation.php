@@ -51,6 +51,7 @@ return [
         'period' => 'الفترة',
         'usdRate' => 'سعر الدولار',
         'settlementPeriod' => 'مدة صرف مستحقات الأطباء',
+        'reminderHours' => 'التذكير بالموعد قبل (ساعة)',
         'bookingAheadDays' => 'مدة الحجز المسبق',
         'cancelWindowHours' => 'مهلة الإلغاء',
         'noShowLimit' => 'حد الغياب',

@@ -11,12 +11,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-#[Fillable(['patient_id', 'doctor_id', 'date', 'time', 'visit_type', 'status', 'deposit_forfeited'])]
+#[Fillable(['patient_id', 'doctor_id', 'date', 'time', 'visit_type', 'status', 'deposit_forfeited', 'reminded_at'])]
 class Appointment extends Model
 {
     protected function casts(): array
     {
-        return ['date' => 'date:Y-m-d', 'visit_type' => VisitType::class, 'status' => AppointmentStatus::class, 'deposit_forfeited' => 'boolean'];
+        return ['date' => 'date:Y-m-d', 'visit_type' => VisitType::class, 'status' => AppointmentStatus::class, 'deposit_forfeited' => 'boolean', 'reminded_at' => 'datetime'];
     }
 
     public function patient(): BelongsTo

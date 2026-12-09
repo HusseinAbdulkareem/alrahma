@@ -24,4 +24,8 @@ return [
     'prescriptionChanged' => ['title' => 'عُدّلت وصفة', 'body' => ':patient من :doctor'],
     'prescriptionCancelled' => ['title' => 'أُلغيت وصفة', 'body' => ':patient من :doctor'],
     'mustRebook' => ['title' => 'اختر موعداً آخر', 'body' => ':patient: لم يعد موعدك مع :doctor يوم :date الساعة :time متاحاً'],
+    'appointmentReminder' => ['title' => 'تذكير بموعدك', 'body' => ':patient: موعدك مع :doctor يوم :date الساعة :time'],
+    'medicineLow' => ['title' => 'مخزون دواء قليل', 'body' => ':drug: بقي :stock فقط'],
+    'medicineOut' => ['title' => 'نفد دواء', 'body' => ':drug نفد من المخزون'],
+    'medicineDigest' => ['title' => 'تنبيه المخزون والصلاحية', 'body' => 'قليل أو نافد: :low، ينتهي قريباً: :expiring، منتهي الصلاحية: :expired'],
 ];

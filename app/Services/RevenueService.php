@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Invoice;
+use App\Models\PrescriptionDispense;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -21,6 +22,15 @@ class RevenueService
         return Invoice::with(self::RELATIONS)->where(fn ($q) => $q
             ->whereHas('appointment', fn ($a) => $a->whereBetween('date', $range))
             ->orWhereHas('labRequest', fn ($l) => $l->whereBetween('requested_at', [$range[0].' 00:00:00', $range[1].' 23:59:59'])));
+    }
+
+    public function pharmacyByDay(CarbonImmutable $from, CarbonImmutable $to): array
+    {
+        return PrescriptionDispense::whereBetween('dispensed_at', [$from->startOfDay(), $to->endOfDay()])
+            ->get()
+            ->groupBy(fn ($d) => $d->dispensed_at->format('Y-m-d'))
+            ->map(fn ($rows) => (int) $rows->sum('total'))
+            ->all();
     }
 
     public function amounts(Invoice $invoice): array
@@ -43,7 +53,7 @@ class RevenueService
 
         $points = [];
         for ($d = $from; $d->lte($today); $d = $monthly ? $d->addMonth() : $d->addDay()) {
-            $points[$d->format($format)] = ['date' => $d->format($format), 'expected' => 0, 'collected' => 0];
+            $points[$d->format($format)] = ['date' => $d->format($format), 'expected' => 0, 'collected' => 0, 'pharmacy' => 0];
         }
 
         foreach ($this->between($from, $today)->get() as $invoice) {
@@ -53,8 +63,12 @@ class RevenueService
             $points[$key]['collected'] += $amounts['collected'];
         }
 
+        foreach ($this->pharmacyByDay($from, $today) as $day => $total) {
+            $points[$monthly ? substr($day, 0, 7) : $day]['pharmacy'] += $total;
+        }
+
         return array_values(array_filter($points, fn ($p) => $monthly
-            || $p['expected'] || $p['collected']
+            || $p['expected'] || $p['collected'] || $p['pharmacy']
             || ! CarbonImmutable::parse($p['date'])->isFriday()));
     }
 }

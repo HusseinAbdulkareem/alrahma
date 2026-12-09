@@ -18,12 +18,14 @@ class ReportController extends Controller
         $series = $revenue->series($data['period'] ?? '7');
         $expected = array_sum(array_column($series, 'expected'));
         $collected = array_sum(array_column($series, 'collected'));
+        $pharmacy = array_sum(array_column($series, 'pharmacy'));
 
         return $this->ok([
             'series' => $series,
             'expected' => $expected,
             'collected' => $collected,
             'uncollected' => $expected - $collected,
+            'pharmacy' => $pharmacy,
         ]);
     }
 

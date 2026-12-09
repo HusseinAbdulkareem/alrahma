@@ -9,6 +9,7 @@ return [
         'depositAmount' => 5000,
         'prescriptionValidityDays' => 30,
         'settlementPeriod' => 'monthly',
+        'reminderHours' => 2,
         'usdRate' => 0,
     ],
 

@@ -22,6 +22,7 @@ class SettingsController extends Controller
             'depositAmount' => 'sometimes|required|integer|between:0,1000000',
             'prescriptionValidityDays' => 'sometimes|required|integer|between:1,365',
             'settlementPeriod' => ['sometimes', 'required', Rule::in(SettlementPeriod::TYPES)],
+            'reminderHours' => 'sometimes|required|integer|between:0,48',
             'usdRate' => 'sometimes|required|integer|between:1,100000',
         ]);
 

@@ -24,4 +24,8 @@ return [
     'prescriptionChanged' => ['title' => 'Prescription changed', 'body' => ':patient from :doctor'],
     'prescriptionCancelled' => ['title' => 'Prescription cancelled', 'body' => ':patient from :doctor'],
     'mustRebook' => ['title' => 'Please pick another time', 'body' => ':patient: your appointment with :doctor on :date at :time is no longer available'],
+    'appointmentReminder' => ['title' => 'Appointment reminder', 'body' => ':patient: your appointment with :doctor is on :date at :time'],
+    'medicineLow' => ['title' => 'Low drug stock', 'body' => ':drug: only :stock left'],
+    'medicineOut' => ['title' => 'Drug out of stock', 'body' => ':drug is out of stock'],
+    'medicineDigest' => ['title' => 'Stock and expiry alert', 'body' => 'Low or out: :low, expiring soon: :expiring, expired: :expired'],
 ];

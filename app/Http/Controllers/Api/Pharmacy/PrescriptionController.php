@@ -129,7 +129,7 @@ class PrescriptionController extends Controller
             foreach ($lines as [$item, $qty, $price, $medicine]) {
                 $dispense->lines()->create(['prescription_item_id' => $item->id, 'qty' => $qty, 'unit_price' => $price]);
                 $item->update(['dispensed_qty' => (int) $item->dispensed_qty + $qty, 'unit_price' => $price]);
-                $medicine?->decrement('stock', $qty);
+                $medicine?->withdraw($qty);
             }
 
             if ($close || $fresh->items->every(fn ($i) => $i->remaining() === 0)) {

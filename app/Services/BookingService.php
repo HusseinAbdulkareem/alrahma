@@ -137,6 +137,7 @@ class BookingService
 
             $appointment->update([
                 'date' => $date, 'time' => $time, 'visit_type' => $type, 'status' => AppointmentStatus::Booked,
+                'reminded_at' => null,
             ]);
             $appointment->ticket()->delete();
 
