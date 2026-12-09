@@ -1,9 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { CalendarX2, Plus } from "lucide-react";
+import { CalendarX2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import AppointmentCard from "@/components/domain/AppointmentCard";
 import ConfirmDialog from "@/components/shared/ConfirmDialog";
@@ -29,17 +27,7 @@ export default function AppointmentsPage() {
 
   return (
     <>
-      <PageHeader
-        title={t("appointments.title")}
-        action={
-          <Button asChild>
-            <Link href="/booking">
-              <Plus />
-              {t("appointments.newBooking")}
-            </Link>
-          </Button>
-        }
-      />
+      <PageHeader title={t("appointments.title")} />
 
       <QueryState queries={a.query}>
         {() => (

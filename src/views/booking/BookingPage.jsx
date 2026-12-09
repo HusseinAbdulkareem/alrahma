@@ -129,9 +129,11 @@ function Wizard({ family, doctors, policies, appointments, reschedule }) {
       )}
 
       <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] -mx-4 flex gap-2 border-t bg-background px-4 py-3">
-        <Button variant="outline" onClick={b.prev} disabled={b.step === b.firstStep}>
-          {t("common.back")}
-        </Button>
+        {b.step !== b.firstStep && (
+          <Button variant="outline" onClick={b.prev}>
+            {t("common.back")}
+          </Button>
+        )}
         {last ? (
           <Button className="flex-1" onClick={b.confirm} disabled={!b.time || b.pending}>
             {t("booking.confirm")}

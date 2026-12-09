@@ -14,6 +14,7 @@ const WEEKDAYS_SHORT = {
 };
 
 const lang = () => (i18n.language === "en" ? "en" : "ar");
+export const monthNames = () => MONTHS[lang()];
 const pad = (n) => String(n).padStart(2, "0");
 
 export const parseISO = (iso) =>

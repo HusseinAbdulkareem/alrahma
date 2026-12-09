@@ -14,7 +14,9 @@ export default function PrescriptionCard({ rx }) {
     ? t("file.rx.dispensed", { date: formatDate(rx.dispensedAt) })
     : expired
       ? t("file.rx.expired")
-      : t("file.rx.valid", { date: formatDate(rx.validUntil) });
+      : rx.partial
+        ? t("file.rx.partial", { date: formatDate(rx.validUntil) })
+        : t("file.rx.valid", { date: formatDate(rx.validUntil) });
   return (
     <Card className="space-y-3 p-4 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -22,7 +24,7 @@ export default function PrescriptionCard({ rx }) {
           <p className="font-bold">{rx.doctor}</p>
           <p className="text-sm text-muted-foreground">{t("file.rx.issued", { date: formatDate(rx.issuedAt) })}</p>
         </div>
-        <StatusBadge tone={dispensed ? "done" : expired ? "danger" : "success"}>{badge}</StatusBadge>
+        <StatusBadge tone={dispensed ? "done" : expired ? "danger" : rx.partial ? "waiting" : "success"}>{badge}</StatusBadge>
       </div>
       <ul className="space-y-2">
         {rx.items.map((item, index) => (
@@ -34,6 +36,7 @@ export default function PrescriptionCard({ rx }) {
               </p>
               <p className="text-sm text-muted-foreground">
                 {t("file.rx.dose")}: {item.dose} · {t("file.rx.qty")}: {item.qty}
+                {(rx.partial || dispensed) && ` · ${t("file.rx.given")}: ${item.dispensedQty}`}
               </p>
             </div>
           </li>

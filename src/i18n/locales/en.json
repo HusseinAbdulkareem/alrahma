@@ -85,7 +85,6 @@
     "emptyUpcoming": "No upcoming appointments",
     "emptyUpcomingDesc": "Book your first appointment with one of our doctors",
     "emptyPast": "No past appointments",
-    "newBooking": "New booking",
     "cancel": "Cancel appointment",
     "reschedule": "Reschedule",
     "visitType": {
@@ -119,8 +118,10 @@
       "issued": "Issued {{date}}",
       "dose": "Dose",
       "qty": "Qty",
-      "hint": "A prescription is dispensed once, from the complex pharmacy.",
-      "dispensed": "Dispensed {{date}}"
+      "hint": "A prescription is dispensed at the complex pharmacy; anything not in stock can be collected later before it expires.",
+      "dispensed": "Dispensed {{date}}",
+      "partial": "Partly dispensed · rest until {{date}}",
+      "given": "Dispensed"
     },
     "lab": {
       "pending": "In progress",
