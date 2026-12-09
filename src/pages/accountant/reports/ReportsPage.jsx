@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Banknote, Hourglass, Receipt } from "lucide-react";
+import { Banknote, Hourglass, Pill, Receipt } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import PageHeader from "@/components/shared/PageHeader";
 import QueryState from "@/components/shared/QueryState";
@@ -36,10 +36,11 @@ export default function ReportsPage() {
         <TabsContent value="revenue">
           <QueryState query={page.revenue}>
             <div className="space-y-4">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
                 <StatCard icon={Receipt} label={t("reports.stats.expected")} value={formatIQD(totals?.expected ?? 0)} />
                 <StatCard icon={Banknote} label={t("reports.stats.collected")} value={formatIQD(totals?.collected ?? 0)} />
                 <StatCard icon={Hourglass} label={t("reports.stats.uncollected")} value={formatIQD(totals?.uncollected ?? 0)} />
+                <StatCard icon={Pill} label={t("reports.stats.pharmacy")} value={formatIQD(totals?.pharmacy ?? 0)} />
               </div>
 
               <RevenueChart

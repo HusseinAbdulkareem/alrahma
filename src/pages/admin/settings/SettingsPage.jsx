@@ -64,6 +64,13 @@ function SettingsForm({ policies }) {
         />
         <PolicyField
           {...field}
+          name="reminderHours"
+          label={t("settings.reminder.label")}
+          unit={t("settings.units.hour")}
+          hint={t("settings.reminder.hint")}
+        />
+        <PolicyField
+          {...field}
           name="noShowLimit"
           label={t("settings.noShow.limitLabel")}
           unit={t("settings.units.times")}

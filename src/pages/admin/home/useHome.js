@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useApi } from "@/lib/query";
 import { REVENUE_PERIODS, labelSeries } from "@/lib/revenue";
 
-const NO_STATS = { patients: 0, booked: 0, waiting: 0, expected: 0, collected: 0 };
+const NO_STATS = { patients: 0, booked: 0, waiting: 0, expected: 0, collected: 0, pharmacy: 0 };
 
 export function useHome() {
   const [revenuePeriod, setRevenuePeriod] = useState(REVENUE_PERIODS[0].value);

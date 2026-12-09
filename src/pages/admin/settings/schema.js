@@ -21,6 +21,7 @@ const whole = (labelKey, min, max) => {
 export const policiesSchema = z.object({
   bookingAheadDays: whole("bookingAheadDays", 1, 90),
   cancelWindowHours: whole("cancelWindowHours", 0, 72),
+  reminderHours: whole("reminderHours", 0, 48),
   noShowLimit: whole("noShowLimit", 1, 10),
   noShowBlockDays: whole("noShowBlockDays", 1, 365),
   depositAmount: whole("depositAmount", 0, 1000000),

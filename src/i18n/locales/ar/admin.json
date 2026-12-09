@@ -7,7 +7,8 @@
       "booked": "مواعيد محجوزة",
       "waiting": "في الطابور الآن",
       "collected": "المدفوع فعلًا",
-      "outOf": "من أصل {{amount}}"
+      "outOf": "من أصل {{amount}}",
+      "pharmacy": "مبيعات الصيدلية اليوم"
     },
     "byDoctor": {
       "title": "اليوم حسب الطبيب",
@@ -409,7 +410,8 @@
       "noShowBlockDays": "مدة التقييد",
       "depositAmount": "مبلغ المقدم",
       "prescriptionValidityDays": "صلاحية الوصفة",
-      "usdRate": "سعر الدولار"
+      "usdRate": "سعر الدولار",
+      "reminderHours": "التذكير بالموعد"
     },
     "usd": {
       "title": "سعر الدولار",
@@ -432,6 +434,10 @@
       "appointments": "المواعيد والحجز",
       "money": "الدفع والأموال",
       "prescriptions": "الوصفات"
+    },
+    "reminder": {
+      "label": "التذكير بالموعد",
+      "hint": "قبل الموعد بكم ساعة يصل المريض تذكير على حسابه. اكتب 0 لإيقاف التذكير."
     }
   }
 }

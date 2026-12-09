@@ -23,12 +23,13 @@ export default function RevenueTable({ rows, isMonthly }) {
             <TableHead className="text-start">{t("reports.table.expected")}</TableHead>
             <TableHead className="text-start">{t("reports.table.collected")}</TableHead>
             <TableHead className="text-start">{t("reports.table.uncollected")}</TableHead>
+            <TableHead className="text-start">{t("reports.table.pharmacy")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {rows.length === 0 && (
             <EmptyState
-              colSpan={5}
+              colSpan={6}
               title={t("reports.table.emptyTitle")}
               description={t("reports.table.emptyDesc")}
             />
@@ -45,6 +46,9 @@ export default function RevenueTable({ rows, isMonthly }) {
               </TableCell>
               <TableCell className="whitespace-nowrap text-sm">
                 {formatIQD(row.expected - row.collected)}
+              </TableCell>
+              <TableCell className="whitespace-nowrap text-sm">
+                {formatIQD(row.pharmacy ?? 0)}
               </TableCell>
             </TableRow>
           ))}

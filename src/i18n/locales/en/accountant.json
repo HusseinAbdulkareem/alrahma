@@ -102,7 +102,8 @@
     "stats": {
       "expected": "Expected revenue",
       "collected": "Actually collected",
-      "uncollected": "Uncollected"
+      "uncollected": "Uncollected",
+      "pharmacy": "Pharmacy sales"
     },
     "table": {
       "expected": "Expected",
@@ -111,7 +112,8 @@
       "emptyTitle": "No data",
       "emptyDesc": "There is no revenue in this period.",
       "month": "Month",
-      "day": "Day"
+      "day": "Day",
+      "pharmacy": "Pharmacy sales"
     },
     "tabs": {
       "revenue": "Revenue",

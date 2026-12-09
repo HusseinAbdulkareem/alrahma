@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { CalendarCheck, Users, Wallet, Hourglass } from "lucide-react";
+import { CalendarCheck, Pill, Users, Wallet, Hourglass } from "lucide-react";
 import PageHeader from "@/components/shared/PageHeader";
 import QueryState from "@/components/shared/QueryState";
 import StatCard from "@/components/shared/StatCard";
@@ -34,7 +34,7 @@ export default function HomePage() {
 
       <QueryState query={query}>
         <div className="space-y-4">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
             <StatCard icon={Users} label={t("home.stats.patients")} value={stats.patients} />
             <StatCard
               icon={CalendarCheck}
@@ -52,6 +52,7 @@ export default function HomePage() {
               value={formatIQD(stats.collected)}
               hint={t("home.stats.outOf", { amount: formatIQD(stats.expected) })}
             />
+            <StatCard icon={Pill} label={t("home.stats.pharmacy")} value={formatIQD(stats.pharmacy)} />
           </div>
 
           <QueryState query={revenue}>

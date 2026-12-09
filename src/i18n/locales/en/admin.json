@@ -7,7 +7,8 @@
       "booked": "Booked appointments",
       "waiting": "In the queue now",
       "collected": "Actually collected",
-      "outOf": "Out of {{amount}}"
+      "outOf": "Out of {{amount}}",
+      "pharmacy": "Pharmacy sales today"
     },
     "byDoctor": {
       "title": "Today by doctor",
@@ -406,7 +407,8 @@
       "noShowBlockDays": "Restriction period",
       "depositAmount": "Advance amount",
       "prescriptionValidityDays": "Prescription validity",
-      "usdRate": "Dollar rate"
+      "usdRate": "Dollar rate",
+      "reminderHours": "Appointment reminder"
     },
     "usd": {
       "title": "Dollar rate",
@@ -429,6 +431,10 @@
       "appointments": "Appointments",
       "money": "Payments & money",
       "prescriptions": "Prescriptions"
+    },
+    "reminder": {
+      "label": "Appointment reminder",
+      "hint": "How many hours before the appointment the patient gets a reminder on their account. Use 0 to turn it off."
     }
   }
 }
