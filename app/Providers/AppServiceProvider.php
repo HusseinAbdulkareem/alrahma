@@ -20,8 +20,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        DevCommands::artisan('serve --host=0.0.0.0 --port=8000', 'api');
         DevCommands::artisan('reverb:start', 'reverb');
         DevCommands::artisan('schedule:work', 'schedule');
-        DevCommands::only('reverb', 'schedule', 'queue');
+        DevCommands::only('api', 'reverb', 'schedule', 'queue');
     }
 }

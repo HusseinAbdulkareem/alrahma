@@ -15,7 +15,7 @@ class NotificationController extends Controller
 
         return $this->ok([
             'channel' => $user->receivesBroadcastNotificationsOn(),
-            'socket' => $this->socket(),
+            'socket' => $this->socket($request),
             'unread' => $user->unreadNotifications()->count(),
             'items' => $user->notifications()->limit(50)->get()->map(fn ($n) => [
                 'id' => $n->id,
@@ -28,7 +28,7 @@ class NotificationController extends Controller
         ]);
     }
 
-    private function socket(): ?array
+    private function socket(Request $request): ?array
     {
         $reverb = config('broadcasting.connections.reverb');
 
@@ -36,9 +36,11 @@ class NotificationController extends Controller
             return null;
         }
 
+        $host = $reverb['options']['host'];
+
         return [
             'key' => $reverb['key'],
-            'host' => $reverb['options']['host'],
+            'host' => in_array($host, ['localhost', '127.0.0.1'], true) ? $request->getHost() : $host,
             'port' => (int) $reverb['options']['port'],
             'tls' => $reverb['options']['useTLS'],
         ];
