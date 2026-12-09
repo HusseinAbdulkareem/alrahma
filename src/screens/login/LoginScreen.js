@@ -9,7 +9,6 @@ import Chip from "@/components/ui/Chip";
 import BirthDateInput from "@/components/ui/BirthDateInput";
 import { useLogin } from "./useLogin";
 
-// الأرقام تُكتب من اليسار دائمًا حتى بالواجهة العربية
 const ltrInput = { textAlign: "left", writingDirection: "ltr" };
 
 export default function LoginScreen() {

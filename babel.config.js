@@ -1,4 +1,3 @@
-// نحدد babel-preset-expo من نسخة expo المثبتة داخل المشروع، حتى لا ينلقط preset قديم من مجلد أعلى
 const expoPreset = require.resolve("babel-preset-expo", {
   paths: [require.resolve("expo/package.json")],
 });

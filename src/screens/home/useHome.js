@@ -12,7 +12,6 @@ export function useHome() {
     const active = sortAsc(mine.filter((a) => isActive(a, tickets)));
     const todayList = sortAsc(mine.filter((a) => a.date === TODAY && a.status !== "cancelled"));
     const next = active.find((a) => a.date > TODAY) ?? null;
-    // النتائج تظهر للمريض فقط بعد اعتمادها من المختبر
     const results = labRequests
       .filter((l) => ids.includes(l.patientId) && l.status === "confirmed")
       .sort((a, b) => b.requestedAt.localeCompare(a.requestedAt))

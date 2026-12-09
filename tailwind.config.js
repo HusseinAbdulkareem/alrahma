@@ -4,7 +4,6 @@ module.exports = {
   presets: [require("nativewind/preset")],
   theme: {
     extend: {
-      // نفس هوية الموقع (الأزرق 60% / الكحلي 30% / الأحمر 10%)
       colors: {
         background: "#F6F9FD",
         foreground: "#141C34",
@@ -20,7 +19,6 @@ module.exports = {
         border: "#D6DFF0",
         input: "#95A2BB",
       },
-      // الخط Cairo: كل وزن بعائلة خط مستقلة لأن RN ما يختار الوزن من الاسم
       fontFamily: {
         cairo: ["Cairo_400Regular"],
         "cairo-medium": ["Cairo_600SemiBold"],

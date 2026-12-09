@@ -11,7 +11,6 @@ export function useFile() {
   const data = useMemo(() => {
     const sortDesc = (a, b) => (b.date ?? b.issuedAt ?? b.requestedAt).localeCompare(a.date ?? a.issuedAt ?? a.requestedAt);
     return {
-      // ملاحظات الطبيب الداخلية ما تظهر للمريض: نعرض التشخيص فقط
       visits: visits
         .filter((v) => v.patientId === patientId)
         .sort(sortDesc)

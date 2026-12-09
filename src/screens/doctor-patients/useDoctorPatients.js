@@ -3,7 +3,6 @@ import { useRouter } from "expo-router";
 import { ageOf, allPatients } from "@/data";
 import { useApp } from "@/lib/store";
 
-// مرضى الطبيب: من تعامل وياهم بكشف أو بموعد اليوم (الملف الطبي للمجمع كله)
 export function useDoctorPatients() {
   const router = useRouter();
   const { doctor, visits, tickets, appointments } = useApp();

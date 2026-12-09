@@ -1,7 +1,6 @@
 import { Pressable, View } from "react-native";
 import { cn } from "@/lib/cn";
 
-// بطاقة مسطحة بحد رفيع (بدون ظلال ثقيلة)
 export default function Card({ className, onPress, children, ...props }) {
   const base = "rounded-2xl border border-border bg-card p-4";
   if (onPress) {

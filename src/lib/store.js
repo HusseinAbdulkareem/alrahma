@@ -25,26 +25,21 @@ const DIR_KEY = "alrahma.dir";
 
 const norm = (s) => s.trim().replace(/\s+/g, " ");
 
-// نفس الشخص = نفس الاسم وتاريخ الميلاد (ما نسمح بملفين لنفس الشخص)
 const sameAs = (a, b) => norm(a.name) === norm(b.name) && a.birthDate === b.birthDate;
 
-// حالة التطبيق (لحد ما يجهز الباك إند): الحسابات والعائلة واللغة والمواعيد والإشعارات
 export function AppProvider({ children }) {
-  // الحسابات حسب رقم الهاتف: كل حساب فيه أفراده (أنا + العائلة)
   const [accounts, setAccounts] = useState({ [demoHolder.phone]: initialPeople });
-  const [phone, setPhone] = useState(null); // الحساب المسجَّل دخوله
+  const [phone, setPhone] = useState(null);
   const [lang, setLangState] = useState("ar");
   const [appointments, setAppointments] = useState(allAppointments);
   const [notifications, setNotifications] = useState(notificationsSeed);
   const [notifyOn, setNotifyOn] = useState(true);
-  // سجلات المجمع: يكتبها الطبيب ويشوفها المريض بملفه
   const [tickets, setTickets] = useState(seedTickets);
   const [visits, setVisits] = useState(seedVisits);
   const [prescriptions, setPrescriptions] = useState(seedPrescriptions);
   const [labRequests, setLabRequests] = useState(seedLabRequests);
 
   const signedIn = phone !== null;
-  // نفس التطبيق للمريض وللطبيب: الدور يتحدد برقم الهاتف
   const doctor = phone ? doctorByPhone(phone) ?? null : null;
   const role = !signedIn ? null : doctor ? "doctor" : "patient";
   const people = useMemo(() => (phone ? accounts[phone] ?? [] : []), [accounts, phone]);
@@ -55,7 +50,6 @@ export function AppProvider({ children }) {
   );
 
   useEffect(() => {
-    // اللغة المحفوظة (أو العربية افتراضيًا) لازم يطابقها اتجاه الواجهة
     (async () => {
       const saved = await AsyncStorage.getItem(LANG_KEY);
       const next = saved ?? "ar";
@@ -67,7 +61,6 @@ export function AppProvider({ children }) {
       if (needRTL === I18nManager.isRTL) return;
       I18nManager.allowRTL(needRTL);
       I18nManager.forceRTL(needRTL);
-      // نعيد التحميل مرة وحدة بس لهذا الاتجاه (حتى ما ندخل بحلقة إذا ما انطبق)
       const tried = await AsyncStorage.getItem(DIR_KEY);
       if (tried === String(needRTL)) return;
       await AsyncStorage.setItem(DIR_KEY, String(needRTL));
@@ -79,17 +72,15 @@ export function AppProvider({ children }) {
     await i18n.changeLanguage(next);
     setLangState(next);
     AsyncStorage.setItem(LANG_KEY, next).catch(() => {});
-    // اتجاه الواجهة يتغير بعد إعادة تشغيل التطبيق
     const needRTL = next === "ar";
     if (needRTL !== I18nManager.isRTL) {
       I18nManager.allowRTL(needRTL);
       I18nManager.forceRTL(needRTL);
-      return true; // يحتاج إعادة تشغيل
+      return true;
     }
     return false;
   }, []);
 
-  // ── الحساب ────────────────────────────────────────────────
   const hasAccount = useCallback((number) => number in accounts || !!doctorByPhone(number), [accounts]);
 
   const signIn = useCallback(
@@ -108,13 +99,11 @@ export function AppProvider({ children }) {
     return Math.max(...ids) + 1;
   }, [accounts]);
 
-  // هل الشخص مسجّل بالمجمع مسبقًا (ملف موجود)؟
   const existsAtClinic = useCallback(
     (person) => [...allPatients, ...Object.values(accounts).flat()].some((p) => sameAs(p, person)),
     [accounts],
   );
 
-  // تسجيل حساب جديد: المريض نفسه هو أول فرد
   const register = useCallback(
     ({ phone: number, name, gender, birthDate }) => {
       if (existsAtClinic({ name, birthDate })) return { error: "duplicate" };
@@ -126,7 +115,6 @@ export function AppProvider({ children }) {
     [existsAtClinic, nextPatientId],
   );
 
-  // حذف الحساب: يختفي من التطبيق، أما الملف الطبي فيبقى عند المجمع (بيانات المرضى ما تنمسح)
   const deleteAccount = useCallback(() => {
     setAccounts((prev) => {
       const { [phone]: _removed, ...rest } = prev;
@@ -135,7 +123,6 @@ export function AppProvider({ children }) {
     setPhone(null);
   }, [phone]);
 
-  // ── العائلة ───────────────────────────────────────────────
   const addFamilyMember = useCallback(
     ({ name, gender, birthDate, relation }) => {
       if (existsAtClinic({ name, birthDate })) return { error: "duplicate" };
@@ -155,18 +142,15 @@ export function AppProvider({ children }) {
     [appointments, phone],
   );
 
-  // الشخص من أفراد الحساب، وإذا انحذف نرجع لسجل المجمع (حتى تبقى مواعيده القديمة تنعرض)
   const patientById = useCallback(
     (id) => people.find((p) => p.id === id) ?? allPatients.find((p) => p.id === id),
     [people],
   );
 
-  // ── شغل الطبيب: الكشف ─────────────────────────────────────
   const startConsult = useCallback((ticketId) => {
     setTickets((prev) => prev.map((t) => (t.id === ticketId ? { ...t, status: "inConsult" } : t)));
   }, []);
 
-  // ينهي الكشف: يسجّل الزيارة، وينشئ الوصفة وطلبات التحاليل إذا انكتبت
   const finishConsult = useCallback(
     (ticketId, { diagnosis, notes, items, testIds }) => {
       const ticket = tickets.find((t) => t.id === ticketId);
@@ -208,7 +192,6 @@ export function AppProvider({ children }) {
     [tickets, appointments],
   );
 
-  // ── المواعيد والإشعارات ───────────────────────────────────
   const addAppointment = useCallback((appointment) => {
     setAppointments((prev) => [
       ...prev,
@@ -226,7 +209,6 @@ export function AppProvider({ children }) {
     setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })));
   }, []);
 
-  // الإشعارات التجريبية تخص الحساب التجريبي فقط
   const myNotifications = useMemo(
     () => (phone === demoHolder.phone ? notifications : []),
     [phone, notifications],

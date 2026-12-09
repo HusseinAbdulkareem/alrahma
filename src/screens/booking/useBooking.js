@@ -11,7 +11,6 @@ export function useBooking() {
   const { appointments, addAppointment, cancelAppointment, family, holder, patientById } = useApp();
   const old = reschedule ? appointments.find((a) => String(a.id) === String(reschedule)) : null;
 
-  // عند تغيير الموعد: الشخص والطبيب محددين ونبدأ من اختيار الوقت
   const [step, setStep] = useState(old ? 2 : 0);
   const [patientId, setPatientId] = useState(old?.patientId ?? holder.id);
   const [doctorId, setDoctorId] = useState(old?.doctorId ?? null);
@@ -25,7 +24,6 @@ export function useBooking() {
   const visitType = doctor ? visitTypeFor(patientId, doctorId) : "new";
   const mustPayOnline = patient.noShowCount >= policies.noShowLimit;
 
-  // الأيام والأوقات المتاحة تُحسب من الدوام ناقص المحجوز (نستثني موعدنا القديم عند التغيير)
   const others = useMemo(() => appointments.filter((a) => a.id !== old?.id), [appointments, old]);
   const days = useMemo(
     () => (doctor ? availableDays({ doctor, visitType, appointments: others }) : []),

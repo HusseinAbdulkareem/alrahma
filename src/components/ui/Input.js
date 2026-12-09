@@ -2,10 +2,8 @@ import { I18nManager, StyleSheet, TextInput, View } from "react-native";
 import Text from "@/components/ui/Text";
 import { cn } from "@/lib/cn";
 
-// المحاذاة تتبع اتجاه الواجهة (RN ما يحاذي النص العربي لليمين تلقائيًا بالإدخال)
 const align = { textAlign: I18nManager.isRTL ? "right" : "left" };
 
-// لوحات المفاتيح العربية تكتب أرقامًا هندية (١٢٣): نحوّلها لأرقام إنجليزية بحقول الأرقام حتى يمر التحقق
 const NUMERIC_KEYBOARDS = ["phone-pad", "number-pad", "numeric", "decimal-pad"];
 const toWesternDigits = (s) =>
   s.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));

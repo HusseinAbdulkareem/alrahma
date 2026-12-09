@@ -1,7 +1,6 @@
 import { z } from "zod";
 import i18n from "@/i18n";
 
-// رسائل الأخطاء تُقرأ وقت التحقق حتى تتبع اللغة الحالية
 export const phoneSchema = () =>
   z.string().regex(/^07\d{9}$/, { message: i18n.t("login.errors.phone") });
 

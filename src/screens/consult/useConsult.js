@@ -55,7 +55,6 @@ export function useConsult() {
     const { data, errors: found } = validateConsult(form);
     if (!data) {
       setErrors(found);
-      // التشخيص أول حقل بالأعلى: نرجّع الصفحة له حتى يشوف الطبيب الخطأ
       if (found.diagnosis) scrollRef.current?.scrollTo({ y: 0, animated: true });
       return;
     }

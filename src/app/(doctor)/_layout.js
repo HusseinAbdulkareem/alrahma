@@ -3,7 +3,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import { ClipboardList, UsersRound, UserRound } from "lucide-react-native";
 
-// تبويبات الطبيب: اليوم (الطابور) / مرضاي / الحساب
 export default function DoctorTabsLayout() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();

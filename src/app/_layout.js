@@ -16,10 +16,8 @@ import {
 import { AppProvider, useApp } from "@/lib/store";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
-// تحذير من مكتبة خارجية (مو من كودنا)
 LogBox.ignoreLogs(["ImageBackground is deprecated"]);
 
-// الشاشات المحمية: تنفصل فورًا عند تسجيل الخروج أو حذف الحساب وترجع لصفحة الدخول
 function RootStack() {
   const { signedIn, role } = useApp();
   return (

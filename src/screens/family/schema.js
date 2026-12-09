@@ -4,10 +4,8 @@ import { TODAY } from "@/data";
 
 export const RELATIONS = ["son", "daughter", "mother", "father", "wife", "husband", "other"];
 
-// الصلة تحدد الجنس تلقائيًا، وما عدا "فرد آخر" نسأل عن الجنس
 export const GENDER_OF = { son: "male", father: "male", husband: "male", daughter: "female", mother: "female", wife: "female" };
 
-// يوم/شهر/سنة → تاريخ ISO، أو null إذا التاريخ غير صحيح أو بالمستقبل
 export function toISO({ day, month, year }) {
   const d = Number(day);
   const m = Number(month);
@@ -19,7 +17,6 @@ export function toISO({ day, month, year }) {
   return iso > TODAY ? null : iso;
 }
 
-// رسائل الأخطاء تُقرأ وقت التحقق حتى تتبع اللغة الحالية
 const base = () => ({
   name: z.string().trim().min(3, { message: i18n.t("family.errors.name") }),
   gender: z.enum(["male", "female"], { message: i18n.t("family.errors.gender") }),
@@ -31,7 +28,6 @@ export const memberSchema = () =>
 
 export const registerSchema = () => z.object(base());
 
-// يرجع { data } أو { errors } بأول رسالة لكل حقل
 export function validate(schema, input) {
   const result = schema.safeParse(input);
   if (result.success) return { data: result.data, errors: {} };

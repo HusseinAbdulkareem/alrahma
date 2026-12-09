@@ -10,14 +10,11 @@ const EMPTY_BIRTH = { day: "", month: "", year: "" };
 export function useLogin() {
   const { t } = useTranslation();
   const { signIn, hasAccount, register } = useApp();
-  // الدمي داتا: رقم الحساب التجريبي
   const [phone, setPhone] = useState(accountHolder.phone);
   const [code, setCode] = useState("");
-  // phone → code → (register إذا الرقم جديد)
   const [step, setStep] = useState("phone");
   const [error, setError] = useState(null);
 
-  // بيانات التسجيل لأول مرة
   const [name, setName] = useState("");
   const [gender, setGender] = useState(null);
   const [birth, setBirth] = useState(EMPTY_BIRTH);
@@ -33,8 +30,6 @@ export function useLogin() {
     const err = firstError(codeSchema().safeParse(code));
     setError(err);
     if (err) return;
-    // رقم مسجَّل → ندخل، وإذا جديد نكمل بياناته أول مرة
-    // الدخول يتم تلقائيًا عبر الشاشات المحمية
     if (!(hasAccount(phone) && signIn(phone))) setStep("register");
   };
 

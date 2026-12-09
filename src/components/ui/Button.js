@@ -10,7 +10,6 @@ const VARIANTS = {
   ghost: { box: "bg-transparent", text: "text-primary", spin: "#1F4FB7" },
 };
 
-// ارتفاع الزر 52 (نفس هوية المريض)
 export default function Button({
   title,
   onPress,

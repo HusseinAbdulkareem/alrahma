@@ -4,7 +4,6 @@ import { ageOf, doctorById, policies, serviceById } from "@/data";
 import { addDays } from "@/lib/dates";
 import { useApp } from "@/lib/store";
 
-// ملف المريض من جهة الطبيب: يشوف كل الكشوفات (حتى من أطباء ثانيين) وملاحظاته الداخلية
 export function usePatientFile() {
   const router = useRouter();
   const { id } = useLocalSearchParams();

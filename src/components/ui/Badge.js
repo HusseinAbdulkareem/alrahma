@@ -2,7 +2,6 @@ import { View } from "react-native";
 import Text from "@/components/ui/Text";
 import { cn } from "@/lib/cn";
 
-// ألوان حالات الموعد (ثابتة بكل التطبيق)
 const TONES = {
   booked: { box: "bg-primary/10", text: "text-primary" },
   waiting: { box: "bg-warning/15", text: "text-warning" },

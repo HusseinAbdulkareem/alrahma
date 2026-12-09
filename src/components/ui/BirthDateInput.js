@@ -5,7 +5,6 @@ import Text from "@/components/ui/Text";
 
 const center = { textAlign: "center" };
 
-// تاريخ الميلاد: يوم / شهر / سنة بثلاث خانات رقمية (أسهل لكبار السن من منتقي التاريخ)
 export default function BirthDateInput({ label, value, onChange, error }) {
   const { t } = useTranslation();
   const set = (key) => (text) => onChange({ ...value, [key]: text.replace(/\D/g, "") });

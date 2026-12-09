@@ -2,7 +2,6 @@ import { Pressable, View } from "react-native";
 import Text from "@/components/ui/Text";
 import { cn } from "@/lib/cn";
 
-// تبويب مقسّم (القادمة / السابقة ...)
 export default function Segmented({ options, value, onChange }) {
   return (
     <View className="flex-row rounded-xl bg-muted p-1">

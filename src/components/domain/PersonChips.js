@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import Chip from "@/components/ui/Chip";
 import { useApp } from "@/lib/store";
 
-// اختيار الشخص (أنا / أفراد العائلة)
 export default function PersonChips({ value, onChange, withAll = false }) {
   const { t } = useTranslation();
   const { family } = useApp();

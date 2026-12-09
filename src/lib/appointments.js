@@ -9,7 +9,6 @@ import {
 } from "@/data";
 import { addDays, dayCodeOf, fromMinutes, parseISO, toMinutes } from "@/lib/dates";
 
-// حالة العرض: حالة التذكرة (طابور اليوم) إن وجدت وإلا حالة الحجز
 export function displayStatus(appt, tickets) {
   if (appt.status === "cancelled") return "cancelled";
   const ticket = tickets.find((t) => t.appointmentId === appt.id);
@@ -25,7 +24,6 @@ const byDateTime = (a, b) => (a.date + a.time).localeCompare(b.date + b.time);
 export const sortAsc = (list) => [...list].sort(byDateTime);
 export const sortDesc = (list) => [...list].sort((a, b) => byDateTime(b, a));
 
-// الساعات المتبقية على الموعد (للقفل قبل الموعد بوقت قصير)
 export function hoursUntil(appt) {
   const [h, m] = appt.time.split(":").map(Number);
   const at = parseISO(appt.date);
@@ -39,7 +37,6 @@ export function hoursUntil(appt) {
 export const canModify = (appt, tickets) =>
   displayStatus(appt, tickets) === "booked" && hoursUntil(appt) >= policies.cancelWindowHours;
 
-// موقعك بالطابور وكم قبلك (الطابور لكل طبيب)
 export function queueInfo(appt, appointments, tickets) {
   const status = displayStatus(appt, tickets);
   if (status === "inConsult") return { kind: "inConsult" };
@@ -55,11 +52,9 @@ export function queueInfo(appt, appointments, tickets) {
   return { kind: "waiting", position: ahead + 1, ahead, waitMin: ahead * doctor.followUpMinutes };
 }
 
-// نوع الزيارة: كشف جديد إذا ما سبق وراجع هذا الطبيب
 export const visitTypeFor = (patientId, doctorId) =>
   visits.some((v) => v.patientId === patientId && v.doctorId === doctorId) ? "followUp" : "new";
 
-// الأوقات الفاضية ليوم معين عند طبيب (بدون تداخل مع المحجوز)
 export function slotsFor({ doctor, date, visitType, appointments }) {
   const dur = visitMinutes(doctor, visitType);
   const taken = appointments
@@ -82,7 +77,6 @@ export function slotsFor({ doctor, date, visitType, appointments }) {
   return result;
 }
 
-// الأيام المتاحة للحجز (حسب مدة الحجز المسبق بالسياسة)
 export function availableDays({ doctor, visitType, appointments }) {
   const days = [];
   for (let i = 0; i <= policies.bookingAheadDays; i++) {

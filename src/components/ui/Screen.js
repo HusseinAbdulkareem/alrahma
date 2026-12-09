@@ -3,7 +3,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Text from "@/components/ui/Text";
 import { cn } from "@/lib/cn";
 
-// هيكل الصفحة: عنوان كبير + محتوى يسكرول
 export default function Screen({ title, subtitle, right, children, contentClassName, tabBarSpace = true, scrollRef }) {
   const insets = useSafeAreaInsets();
   return (

@@ -5,7 +5,6 @@ import { useApp } from "@/lib/store";
 
 const ORDER = { inConsult: 0, waiting: 1, booked: 2, done: 3 };
 
-// طابور الطبيب اليوم: من تذاكر المجمع ومواعيدها (الغائب ما يظهر)
 export function useDoctorQueue() {
   const router = useRouter();
   const { doctor, tickets, appointments, patientById, startConsult } = useApp();
@@ -37,7 +36,6 @@ export function useDoctorQueue() {
   const count = (status) => rows.filter((r) => r.status === status).length;
   const hasActive = rows.some((r) => r.status === "inConsult");
 
-  // يبدأ الكشف (واحد بس بنفس الوقت) ويفتح شاشة الكشف
   const start = (row) => {
     if (row.status === "waiting") startConsult(row.id);
     router.push(`/consult/${row.id}`);

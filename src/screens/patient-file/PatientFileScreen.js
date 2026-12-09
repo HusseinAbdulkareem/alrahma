@@ -65,7 +65,6 @@ function RxCard({ rx }) {
   );
 }
 
-// النتيجة تظهر فقط بعد اعتماد المختبر (نفس قاعدة المريض)
 function LabCard({ lab }) {
   const { t } = useTranslation();
   const cfg = lab.test.result;

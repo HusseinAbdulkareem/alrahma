@@ -3,7 +3,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import { CalendarDays, FolderHeart, House, UserRound } from "lucide-react-native";
 
-// 4 تبويبات سفلية: الرئيسية / المواعيد / الملف / الحساب
 export default function TabsLayout() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();

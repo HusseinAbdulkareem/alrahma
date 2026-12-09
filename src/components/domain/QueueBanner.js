@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { CheckCircle2, Clock, Hourglass, Stethoscope } from "lucide-react-native";
 import Text from "@/components/ui/Text";
 
-// شريط حالة الطابور داخل بطاقة موعد اليوم
 export default function QueueBanner({ info }) {
   const { t } = useTranslation();
 

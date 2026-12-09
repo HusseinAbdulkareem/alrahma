@@ -15,11 +15,9 @@ export function useAddFamily() {
 
   const set = (key) => (value) => {
     setForm((prev) => ({ ...prev, [key]: value }));
-    // نمسح الخطأ بس للحقل الي ينعدل
     setErrors((prev) => ({ ...prev, [key === "birth" ? "birthDate" : key]: undefined }));
   };
 
-  // الصلة تحدد الجنس، إلا "فرد آخر" نخلي المستخدم يختار
   const needsGender = form.relation === "other";
   const gender = GENDER_OF[form.relation] ?? form.gender;
 

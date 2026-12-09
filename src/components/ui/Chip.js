@@ -2,7 +2,6 @@ import { Pressable } from "react-native";
 import Text from "@/components/ui/Text";
 import { cn } from "@/lib/cn";
 
-// شريحة اختيار (الأشخاص / الأيام / الأوقات)
 export default function Chip({ label, selected, onPress, disabled, className, textClassName }) {
   return (
     <Pressable
