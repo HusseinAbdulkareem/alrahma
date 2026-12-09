@@ -2,7 +2,7 @@ import axios from "axios";
 import i18n from "@/i18n";
 
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/",
+  baseURL: import.meta.env.VITE_API_BASE_URL || `${window.location.protocol}//${window.location.hostname}:8000/api/`,
   headers: { Accept: "application/json" },
   timeout: 20000,
 });
