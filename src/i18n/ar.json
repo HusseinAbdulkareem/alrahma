@@ -300,8 +300,8 @@
     },
     "file": {
       "rxNo": "وصفة رقم {{id}}",
-      "dispensed": "صُرفت",
-      "notDispensed": "لم تُصرف"
+      "dispensed": "صرفت",
+      "notDispensed": "لم تصرف"
     }
   }
 }
