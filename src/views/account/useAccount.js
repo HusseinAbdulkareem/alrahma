@@ -16,7 +16,7 @@ export function useAccount() {
   const { notifyOn } = useStore();
   const query = useFamily();
   const { run, pending } = useAction();
-  const [form, setForm] = useState(null); // null = نافذة الإضافة مسدودة
+  const [form, setForm] = useState(null);
   const [errors, setErrors] = useState({});
   const [removing, setRemoving] = useState(null);
   const [deleting, setDeleting] = useState(false);
@@ -58,7 +58,6 @@ export function useAccount() {
 
   const deleteAccount = () => run({ method: "DELETE", path: "patient/account", done: clearSession });
 
-  // يُلغى الرمز في الخادم، ويُمسح من المتصفح حتى لو تعذّر الاتصال
   const signOut = () => api("auth/logout", { method: "POST" }).finally(clearSession).catch(() => {});
 
   return {

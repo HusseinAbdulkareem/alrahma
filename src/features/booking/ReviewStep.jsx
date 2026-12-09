@@ -23,7 +23,7 @@ export default function ReviewStep({
   onPayMode,
   mustPayOnline,
   policies,
-  showPayment, // عند تغيير الموعد يبقى المدفوع كما هو
+  showPayment,
   showModes,
 }) {
   const { t } = useTranslation();

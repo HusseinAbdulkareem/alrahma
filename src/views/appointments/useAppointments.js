@@ -11,7 +11,6 @@ export function useAppointments() {
   const { run } = useAction();
   const [target, setTarget] = useState(null);
 
-  // يوم الموعد يتغيّر الدور فيه باستمرار
   const query = useApi("patient/appointments", undefined, {
     refetchInterval: (q) => (q.state.data?.some((a) => a.date === today() && isUpcoming(a)) ? 30000 : false),
   });
@@ -31,7 +30,6 @@ export function useAppointments() {
     past: sortDesc(all.filter((a) => !isUpcoming(a))),
     cancelWindowHours: policies?.cancelWindowHours,
     relationOf: (patientId) => family.find((p) => p.patientId === patientId)?.relation,
-    // طبيب أُوقف: لا يمكن تغيير الوقت عنده، بل الإلغاء ثم الحجز مع غيره
     doctorGone: (appt) => !!doctors && !doctors.some((d) => d.id === appt.doctorId),
     target,
     askCancel: setTarget,

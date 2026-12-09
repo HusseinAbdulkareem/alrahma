@@ -14,7 +14,6 @@ export function useLogin() {
   const { token } = useStore();
   const { run, pending } = useAction();
 
-  // phone → code → (register إذا الرقم جديد)
   const [step, setStep] = useState("phone");
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");

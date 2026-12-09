@@ -12,7 +12,6 @@ import { formatDate, formatIQD, formatTime, today, weekdayName } from "@/lib/dat
 
 const QUEUE = ["booked", "waiting", "inConsult", "done"];
 
-// actions: للمواعيد القادمة فقط { onCancel, onReschedule, cancelWindowHours, doctorGone }
 export default function AppointmentCard({ appt, relation, actions }) {
   const { t } = useTranslation();
   const { status } = appt;

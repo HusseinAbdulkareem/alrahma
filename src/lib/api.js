@@ -1,7 +1,6 @@
 import i18n from "@/i18n";
 import { clearSession, getToken } from "@/lib/store";
 
-// عنوان الـ API. دون متغير البيئة: الجهاز نفسه الذي فُتح منه الموقع على المنفذ 8000
 const base = () =>
   process.env.NEXT_PUBLIC_API_BASE_URL ||
   `${window.location.protocol}//${window.location.hostname}:8000/api/`;
@@ -13,7 +12,6 @@ export class ApiError extends Error {
   }
 }
 
-// يعيد الرد كما هو { success, data, message }، أو Blob للملفات
 export async function api(path, { method = "GET", body, params, blob = false } = {}) {
   const url = new URL(path, base());
   for (const [key, value] of Object.entries(params ?? {})) {
@@ -40,7 +38,6 @@ export async function api(path, { method = "GET", body, params, blob = false } =
 
   if (response.ok) return blob ? response.blob() : response.json();
 
-  // انتهت الجلسة أو أُلغيت من الخادم
   if (response.status === 401 && token) clearSession();
   const error = await response.json().catch(() => null);
   throw new ApiError(error?.message || i18n.t("errors.unknown"), response.status);

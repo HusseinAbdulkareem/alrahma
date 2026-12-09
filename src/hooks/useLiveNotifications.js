@@ -8,13 +8,10 @@ import { useApi } from "@/lib/query";
 import { listen } from "@/lib/socket";
 import { useStore } from "@/lib/store";
 
-// قائمة الإشعارات من الـ API، وتصل الجديدة فورًا عبر WebSocket
 export function useNotificationFeed() {
-  // التحديث الدوري احتياط عند توقف خادم WebSocket
   return useApi("notifications", undefined, { refetchInterval: 60000 });
 }
 
-// يُستدعى مرة واحدة في هيكل الموقع
 export function useLiveNotifications() {
   const queryClient = useQueryClient();
   const { notifyOn } = useStore();
@@ -33,7 +30,6 @@ export function useLiveNotifications() {
           description: english ? event.bodyEn : event.body,
         });
       }
-      // الإشعار يعني أن شيئًا تغيّر: تُحدَّث الشاشة المفتوحة
       queryClient.invalidateQueries();
     });
   }, [channel, socket, notifyOn, queryClient]);

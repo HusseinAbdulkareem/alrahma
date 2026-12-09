@@ -41,7 +41,6 @@ export default function BookingPage({ reschedule }) {
 
 function Wizard({ family, doctors, policies, appointments, reschedule }) {
   const { t } = useTranslation();
-  // موعد التغيير يُثبَّت أول مرة: من مواعيد الحساب وما زال قابلًا للتعديل
   const [old] = useState(() =>
     appointments?.find((a) => String(a.id) === reschedule && a.canModify && a.status !== "pendingPayment"),
   );

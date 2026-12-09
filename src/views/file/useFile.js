@@ -10,7 +10,6 @@ export function useFile() {
   const [lab, setLab] = useState(null);
 
   const patientId = selected ?? family.find((p) => p.relation === "self")?.patientId;
-  // دون إبقاء السابق: لا يظهر ملف فرد تحت اسم فرد آخر
   const query = useApi(`patient/file/${patientId}`, undefined, { enabled: !!patientId });
 
   return {
@@ -23,7 +22,6 @@ export function useFile() {
       setSelected(id);
       setLab(null);
     },
-    // ملاحظات الطبيب الداخلية لا يرسلها الخادم أصلًا
     visits: query.data?.visits ?? [],
     prescriptions: query.data?.prescriptions ?? [],
     labs: query.data?.labs ?? [],

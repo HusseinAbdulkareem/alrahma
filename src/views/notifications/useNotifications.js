@@ -9,7 +9,6 @@ export function useNotifications() {
   const { run } = useAction();
   const unread = query.data?.unread ?? 0;
 
-  // فتح الصفحة يعني أنه رآها، بعد لحظة حتى يلاحظ الجديد
   useEffect(() => {
     if (!unread) return undefined;
     const id = setTimeout(() => run({ path: "notifications/read-all" }), 1500);

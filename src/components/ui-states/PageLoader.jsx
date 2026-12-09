@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 
-// شاشة تحميل بهوية المجمع: شعار نابض + شريط تقدم + نص
 export default function PageLoader({ fullScreen = false }) {
   const { t } = useTranslation();
   return (

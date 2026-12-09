@@ -3,7 +3,6 @@
 import { CheckCircle2, Clock, Hourglass, Stethoscope } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-// حالة الطابور داخل بطاقة موعد اليوم. queue: دورك كما يحسبه الخادم
 export default function QueueBanner({ status, queue: info }) {
   const { t } = useTranslation();
 

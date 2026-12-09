@@ -2,7 +2,6 @@
 
 import { useSyncExternalStore } from "react";
 
-// ما يُحفظ في المتصفح فقط: رمز الدخول واللغة وتفضيل التنبيهات. البيانات كلها من الخادم
 const KEY = "alrahma-portal.v2";
 
 const seed = () => ({ token: null, lang: "ar", notifyOn: true });
@@ -26,7 +25,6 @@ function setState(changes) {
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
   } catch {
-    /* التخزين غير متاح: نكمل بالذاكرة */
   }
   listeners.forEach((listener) => listener());
 }
@@ -36,7 +34,6 @@ const subscribe = (listener) => {
   return () => listeners.delete(listener);
 };
 
-// null على السيرفر وقبل قراءة التخزين
 export const useStore = () => useSyncExternalStore(subscribe, getSnapshot, () => null);
 
 export const getToken = () => getSnapshot().token;

@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import EmptyCard from "@/components/shared/EmptyCard";
 import PageLoader from "@/components/ui-states/PageLoader";
 
-// يعرض التحميل أو الخطأ إلى أن تصل البيانات. children دالة حتى لا تُقرأ البيانات قبل وصولها
 export default function QueryState({ queries, children }) {
   const { t } = useTranslation();
   const list = [queries].flat();

@@ -9,7 +9,6 @@ import DirectionBridge from "@/components/layout/DirectionBridge";
 import PageLoader from "@/components/ui-states/PageLoader";
 import { useStore } from "@/lib/store";
 
-// ذاكرة بيانات لكل جلسة: لا يرى حسابٌ ما بقي من حساب آخر
 function Session({ children }) {
   const [client] = useState(
     () => new QueryClient({ defaultOptions: { queries: { retry: 1, staleTime: 15000 } } }),

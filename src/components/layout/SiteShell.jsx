@@ -13,7 +13,6 @@ export default function SiteShell({ children }) {
   const router = useRouter();
   const { token } = useStore();
 
-  // بدون تسجيل دخول نرجع لصفحة الدخول
   useEffect(() => {
     if (!token) router.replace("/login");
   }, [token, router]);

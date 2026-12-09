@@ -8,7 +8,6 @@ import StatusBadge from "@/components/shared/StatusBadge";
 import { formatDate } from "@/lib/dates";
 import { openFile } from "@/lib/query";
 
-// result: { value, fileName, kind, unit, min, max } وحدود المعدل الطبيعي اختيارية
 function Result({ result, onOpenFile }) {
   const { t } = useTranslation();
   const { value, fileName, kind, unit, min, max } = result;

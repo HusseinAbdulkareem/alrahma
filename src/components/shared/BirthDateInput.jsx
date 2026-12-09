@@ -14,7 +14,6 @@ const OLDEST_YEAR = 1920;
 
 function Pick({ id, label, value, onChange, children }) {
   const { i18n } = useTranslation();
-  // dir صريح لأن Select يحمل نسخة خاصة من react-direction فلا يرى DirectionBridge
   return (
     <Select dir={i18n.dir()} value={value} onValueChange={onChange}>
       <SelectTrigger id={id} aria-label={label} className="h-11 text-base">

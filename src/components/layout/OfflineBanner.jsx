@@ -6,7 +6,6 @@ import { WifiOff } from "lucide-react";
 import { toast } from "sonner";
 import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 
-// ينبّه الموظف لما ينقطع الإنترنت (الشغل يستمر والبيانات تبقى على الجهاز)
 export default function OfflineBanner() {
   const { t } = useTranslation();
   const online = useOnlineStatus();

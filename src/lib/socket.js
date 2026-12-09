@@ -1,7 +1,5 @@
 import { api } from "@/lib/api";
 
-// عميل صغير لبروتوكول Pusher الذي يتحدثه Reverb، دون مكتبات إضافية.
-// يعيد دالة لإغلاق الاتصال
 export function listen({ key, host, port, tls }, channel, onEvent) {
   const name = `private-${channel}`;
   let socket;
@@ -39,7 +37,6 @@ export function listen({ key, host, port, tls }, channel, onEvent) {
       }
     };
 
-    // انقطاع الخادم: إعادة المحاولة بفواصل تتباعد حتى نصف دقيقة
     current.onclose = () => {
       if (closed) return;
       timer = setTimeout(connect, delay);

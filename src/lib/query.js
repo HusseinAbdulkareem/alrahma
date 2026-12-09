@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
 
-// قراءة من الـ API. اللغة جزء من المفتاح لأن الخادم يعيد نصوصًا مترجمة
 export function useApi(path, params, options) {
   const { i18n } = useTranslation();
   return useQuery({
@@ -15,7 +14,6 @@ export function useApi(path, params, options) {
   });
 }
 
-// أي عملية حفظ: تعرض رسالة الخادم وتحدّث البيانات المعروضة
 export function useAction() {
   const queryClient = useQueryClient();
   const mutation = useMutation({
@@ -25,7 +23,6 @@ export function useAction() {
       done?.(response.data);
       return queryClient.invalidateQueries();
     },
-    // قد يكون الرفض بسبب تغيّر البيانات (وقت حُجز للتو مثلًا) فتُحدَّث أيضًا
     onError: (error, { failed }) => {
       if (failed) failed(error);
       else toast.error(error.message);
@@ -40,9 +37,7 @@ export const usePolicies = () => useApi("policies").data;
 export const useDoctors = () => useApi("doctors");
 export const useFamily = () => useApi("patient/family");
 
-// ملف محمي بالرمز: يُنزَّل بالطلب ثم يُفتح في تبويب جديد
 export async function openFile(path) {
-  // يُفتح التبويب قبل الانتظار حتى لا يحجبه المتصفح
   const tab = window.open("", "_blank");
   try {
     const link = URL.createObjectURL(await api(path, { blob: true }));

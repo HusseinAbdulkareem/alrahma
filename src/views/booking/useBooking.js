@@ -5,7 +5,6 @@ import { useAction, useApi } from "@/lib/query";
 
 export const STEPS = ["who", "doctor", "when", "review"];
 
-// old: الموعد المراد تغييره (يبقى المريض والطبيب كما هما)
 export function useBooking({ family, doctors, policies, old }) {
   const { run, pending } = useAction();
   const holder = family.find((p) => p.relation === "self") ?? family[0];
@@ -21,7 +20,6 @@ export function useBooking({ family, doctors, policies, old }) {
   const patient = family.find((p) => p.patientId === patientId);
   const doctor = doctors.find((d) => d.id === doctorId);
 
-  // الأيام والأوقات ونوع الزيارة يحسبها الخادم
   const availability = useApi(
     `patient/doctors/${doctorId}/availability`,
     { patientId, appointmentId: old?.id },
@@ -29,10 +27,8 @@ export function useBooking({ family, doctors, policies, old }) {
   );
   const days = availability.data?.days ?? [];
   const slots = days.find((d) => d.date === date)?.slots ?? [];
-  // وقت حُجز أثناء الاختيار لا يبقى محددًا
   const freeTime = slots.includes(time) ? time : null;
 
-  // كثير الغياب لا يحجز دون دفع. ومقدّم صفر يعني لا شيء يُختار
   const mustPayOnline = patient.noShowCount >= policies.noShowLimit;
   const hasDeposit = policies.depositAmount > 0;
   const effectivePay = mustPayOnline ? "online" : hasDeposit ? payMode : "clinic";
@@ -50,7 +46,6 @@ export function useBooking({ family, doctors, policies, old }) {
             path: "patient/appointments",
             body: { patientId, doctorId, date, time, payMode: effectivePay },
             done: (appointment) => {
-              // صفحة الدفع على الخادم، وبعدها يعود المراجع إلى الموقع
               if (appointment.paymentUrl) window.location.assign(appointment.paymentUrl);
               else setDone(appointment);
             },

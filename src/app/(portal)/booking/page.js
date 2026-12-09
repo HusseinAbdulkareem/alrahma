@@ -6,7 +6,6 @@ import BookingPage from "@/views/booking/BookingPage";
 
 function Booking() {
   const reschedule = useSearchParams().get("reschedule");
-  // المفتاح يصفّر خطوات الحجز لما نتنقل بين حجز جديد وتغيير موعد
   return <BookingPage key={reschedule ?? "new"} reschedule={reschedule} />;
 }
 

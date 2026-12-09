@@ -51,7 +51,6 @@ export function formatTime(hhmm) {
   return `${h12}:${m} ${suffix}`;
 }
 
-// "قبل 5 دقائق"، "أمس"، ... من وقت بصيغة Y-m-dTH:i
 export function timeAgo(at) {
   const format = new Intl.RelativeTimeFormat(lang() === "ar" ? "ar-IQ-u-nu-latn" : "en", { numeric: "auto" });
   const minutes = Math.min(0, Math.round((new Date(at) - Date.now()) / 60000));

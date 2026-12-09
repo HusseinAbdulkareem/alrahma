@@ -2,7 +2,6 @@ import { today } from "@/lib/dates";
 
 const ACTIVE = ["pendingPayment", "booked", "waiting", "inConsult"];
 
-// needsRebook يبقى ظاهرًا حتى يختار المراجع وقتًا آخر أو يلغي
 export const isUpcoming = (appt) =>
   appt.status === "needsRebook" || (ACTIVE.includes(appt.status) && appt.date >= today());
 

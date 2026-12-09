@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-// اختيار واحد من أزرار (بديل القائمة المنسدلة للخيارات القليلة)
 export default function ChoiceGroup({ options, value, onChange, className, itemClassName }) {
   return (
     <div className={cn("flex flex-wrap gap-2", className)}>
