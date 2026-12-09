@@ -1,32 +1,36 @@
 import { useState } from "react";
 import { useAction, useApi } from "@/lib/query";
-import { months } from "./schema";
+import { periodLabel } from "./schema";
 
 export function useSettlements() {
-  // الشهر المنتهي أولًا لأنه الذي يُصرف
-  const [month, setMonth] = useState(months[1].value);
+  // الفترة الحالية أولًا (يحددها الـ API حسب مدة الصرف)، والصرف لا يتاح إلا بعد انتهائها
+  const [chosen, setPeriod] = useState(null);
   const [payTarget, setPayTarget] = useState(null);
-  const query = useApi("settlements", { month }, { list: true });
+  const query = useApi("settlements", { period: chosen ?? undefined }, { list: true });
+  const period = chosen ?? query.data?.period ?? "";
+  const periods = (query.data?.periods ?? []).map((p) => ({ value: p.key, label: periodLabel(p) }));
   const { run, pending } = useAction();
 
   // ── تسجيل صرف المستحق ─────────────────────────
   const markPaid = () => {
-    run({ url: "settlements/pay", body: { doctorId: payTarget.doctorId, month: payTarget.month } });
+    run({ url: "settlements/pay", body: { doctorId: payTarget.doctorId, period: payTarget.period } });
     setPayTarget(null);
   };
 
   return {
-    month,
-    setMonth,
-    months,
+    period,
+    setPeriod,
+    periods,
     query,
     rows: query.data?.rows ?? [],
     totals: query.data?.totals,
     canPay: query.data?.canPay ?? false,
+    payableFrom: query.data?.payableFrom,
+    daysLeft: query.data?.daysLeft ?? 0,
     pending,
 
     payTarget,
-    confirmPay: (row) => setPayTarget({ ...row, month: query.data.month }),
+    confirmPay: (row) => setPayTarget({ ...row, period: query.data.period }),
     cancelPay: () => setPayTarget(null),
     markPaid,
   };

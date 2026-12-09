@@ -39,7 +39,9 @@
       "emptyTitle": "No patients",
       "emptyDesc": "There are no appointments or patients in the queue.",
       "noAppointment": "No appointment",
-      "undo": "Undo"
+      "undo": "Undo",
+      "labsPending_one": "1 test pending",
+      "labsPending_other": "{{count}} tests pending"
     },
     "walkInForm": {
       "patient": "Patient",
@@ -201,13 +203,7 @@
       "emptyTitle": "No patients",
       "emptyDesc": "Try another name or number, or register a new patient.",
       "edit": "Edit",
-      "noShows": "No-shows: {{count}}",
-      "unlink": "Unlink web account"
-    },
-    "unlink": {
-      "title": "Unlink web account",
-      "confirm": "Unlink",
-      "description": "Use this if {{patient}}'s phone number now belongs to someone else. The web account is deleted and the family files are detached; medical files are kept."
+      "noShows": "No-shows: {{count}}"
     }
   }
 }

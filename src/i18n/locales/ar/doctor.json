@@ -70,7 +70,9 @@
       "dispensedQty": "المصروف {{qty}}",
       "openResult": "عرض الملف",
       "cancelLab": "إلغاء الطلب",
-      "cancelLabDesc": "هل تريد إلغاء طلب {{test}}؟ يُحذف سعره من فاتورة المريض."
+      "cancelLabDesc": "هل تريد إلغاء طلب {{test}}؟ يُحذف سعره من فاتورة المريض.",
+      "newPrescription": "وصفة جديدة",
+      "issue": "إصدار الوصفة"
     }
   },
   "consult": {
@@ -92,11 +94,16 @@
     "removeTest": "حذف التحليل",
     "finish": "إنهاء الكشف",
     "later": "إغلاق (أكمل لاحقًا)",
-    "exam": "الفحص والتشخيص"
+    "exam": "الفحص والتشخيص",
+    "pickDrug": "اختر الدواء",
+    "searchDrug": "ابحث باسم الدواء",
+    "noDrugsInPharmacy": "لا توجد أدوية في الصيدلية حاليًا",
+    "noDrugMatch": "لا يوجد دواء بهذا الاسم",
+    "inStock": "متوفر {{count}}"
   },
   "validation": {
     "diagnosis": "التشخيص مطلوب (3 أحرف على الأقل)",
-    "drugName": "اكتب اسم الدواء",
+    "drugName": "اختر الدواء من القائمة",
     "qty": "اكتب الكمية",
     "qtyInteger": "يجب أن تكون الكمية رقمًا صحيحًا",
     "qtyPositive": "يجب أن تكون الكمية أكبر من صفر",
@@ -106,5 +113,34 @@
   "toast": {
     "toPharmacy": "أُرسلت الوصفة ({{count}} دواء) إلى الصيدلية",
     "toLab": "أُرسل طلب {{count}} تحليل إلى المختبر"
+  },
+  "account": {
+    "title": "حساباتي",
+    "subtitle": "كشفياتك المقبوضة وحصتك منها لكل فترة صرف",
+    "period": "الفترة",
+    "stats": {
+      "collected": "إجمالي الكشفيات",
+      "clinic": "حصة المجمع",
+      "due": "مستحقاتك",
+      "status": "حالة الصرف",
+      "paidOn": "صرفت بتاريخ {{date}}",
+      "pending": "بانتظار الصرف",
+      "open": "يُصرف في {{date}} ({{left}})",
+      "daysLeft_one": "بعد يوم واحد",
+      "daysLeft_two": "بعد يومين",
+      "daysLeft_few": "بعد {{count}} أيام",
+      "daysLeft_many": "بعد {{count}} يومًا",
+      "daysLeft_other": "بعد {{count}} يوم"
+    },
+    "table": {
+      "date": "التاريخ",
+      "patient": "المريض",
+      "fee": "سعر الكشفية",
+      "collected": "المقبوض",
+      "share": "حصتك",
+      "unpaid": "غير مدفوع",
+      "emptyTitle": "لا توجد كشوفات",
+      "emptyDesc": "لا توجد كشوفات لك في هذه الفترة."
+    }
   }
 }

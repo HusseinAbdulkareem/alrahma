@@ -24,7 +24,12 @@ function Actions({ row, onEnter, onConfirm, onCancel }) {
   if (row.status === "pending") {
     return (
       <div className="flex flex-wrap gap-1">
-        <Button size="sm" onClick={() => onEnter(row)}>
+        <Button
+          size="sm"
+          disabled={!row.paid}
+          title={row.paid ? undefined : t("requests.table.unpaidHint")}
+          onClick={() => onEnter(row)}
+        >
           <ClipboardEdit className="h-4 w-4 me-1" />
           {t("requests.table.enter")}
         </Button>
@@ -131,9 +136,16 @@ export default function RequestsTable({ rows, pager, onEnter, onConfirm, onCance
                   )}
                 </TableCell>
                 <TableCell>
-                  <Badge className={`whitespace-nowrap ${status.className}`}>
-                    {status.label}
-                  </Badge>
+                  <div className="flex flex-col items-start gap-1">
+                    <Badge className={`whitespace-nowrap ${status.className}`}>
+                      {status.label}
+                    </Badge>
+                    {row.status === "pending" && !row.paid && (
+                      <Badge className="whitespace-nowrap bg-warning/15 text-warning">
+                        {t("requests.table.unpaid")}
+                      </Badge>
+                    )}
+                  </div>
                 </TableCell>
                 <TableCell>
                   <Actions row={row} onEnter={onEnter} onConfirm={onConfirm} onCancel={onCancel} />

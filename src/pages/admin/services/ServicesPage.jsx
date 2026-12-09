@@ -15,6 +15,7 @@ export default function ServicesPage() {
     pending,
     services,
     usdRateMissing,
+    usdRate,
     formOpen,
     editTarget,
     openAdd,
@@ -53,6 +54,7 @@ export default function ServicesPage() {
         service={editTarget}
         pending={pending}
         usdRateMissing={usdRateMissing}
+        usdRate={usdRate}
         onClose={closeForm}
         onSubmit={saveService}
       />

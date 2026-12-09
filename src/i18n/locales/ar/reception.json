@@ -39,7 +39,12 @@
       "emptyTitle": "لا يوجد مراجعون",
       "emptyDesc": "لا توجد مواعيد أو مراجعون في الطابور.",
       "noAppointment": "بدون موعد",
-      "undo": "تراجع"
+      "undo": "تراجع",
+      "labsPending_one": "تحليل مطلوب",
+      "labsPending_two": "تحليلان مطلوبان",
+      "labsPending_few": "{{count}} تحاليل مطلوبة",
+      "labsPending_many": "{{count}} تحليلاً مطلوباً",
+      "labsPending_other": "{{count}} تحليل مطلوب"
     },
     "walkInForm": {
       "patient": "المريض",
@@ -201,13 +206,7 @@
       "emptyTitle": "لا يوجد مرضى",
       "emptyDesc": "جرّب اسمًا أو رقمًا آخر، أو سجّل مريضًا جديدًا.",
       "edit": "تعديل",
-      "noShows": "مرات الغياب: {{count}}",
-      "unlink": "فك حساب الموقع"
-    },
-    "unlink": {
-      "title": "فك حساب الموقع",
-      "confirm": "فك الحساب",
-      "description": "يُستعمل إذا انتقل رقم هاتف {{patient}} إلى شخص آخر. يُحذف حساب الموقع وتُفصل عنه ملفات العائلة، وتبقى الملفات الطبية."
+      "noShows": "مرات الغياب: {{count}}"
     }
   }
 }

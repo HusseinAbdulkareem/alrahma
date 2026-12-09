@@ -3,7 +3,6 @@ import { UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import PageHeader from "@/components/shared/PageHeader";
-import ConfirmDialog from "@/components/shared/ConfirmDialog";
 import QueryState from "@/components/shared/QueryState";
 import PatientsTable from "@/features/reception/patients/PatientsTable";
 import PatientFormModal from "@/features/reception/patients/PatientFormModal";
@@ -39,7 +38,6 @@ export default function PatientsPage() {
           patients={page.patients}
           pager={page.pager}
           onEdit={page.openEdit}
-          onUnlink={page.confirmUnlink}
         />
       </QueryState>
 
@@ -49,15 +47,6 @@ export default function PatientsPage() {
         pending={page.pending}
         onClose={page.closeForm}
         onSubmit={page.savePatient}
-      />
-
-      <ConfirmDialog
-        open={!!page.unlinkTarget}
-        title={t("patients.unlink.title")}
-        description={t("patients.unlink.description", { patient: page.unlinkTarget?.name ?? "" })}
-        confirmLabel={t("patients.unlink.confirm")}
-        onConfirm={page.unlink}
-        onCancel={page.cancelUnlink}
       />
     </div>
   );

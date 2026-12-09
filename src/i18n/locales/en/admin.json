@@ -96,8 +96,9 @@
     "validation": {
       "timeRequired": "{{label}} is required",
       "day": "Choose the day",
+      "daysRequired": "Choose at least one day",
       "order": "End time must be after start time",
-      "overlap": "Overlaps with another shift on the same day"
+      "overlap": "Overlaps with another shift on: {{days}}"
     },
     "fields": {
       "from": "Start time",
@@ -115,6 +116,7 @@
     },
     "form": {
       "day": "Day",
+      "days": "Days",
       "pickDay": "Choose the day",
       "from": "From",
       "to": "To",
@@ -187,6 +189,7 @@
       "unit": "Unit",
       "min": "Normal minimum",
       "max": "Normal maximum",
+      "usdEquals": "Equals {{iqd}} IQD (1 USD = {{rate}} IQD per settings)",
       "noUsdRate": "The dollar rate is not set yet. Set it in Settings so this service can be added to invoices."
     },
     "table": {
@@ -211,8 +214,7 @@
   },
   "settlements": {
     "title": "Doctor payouts",
-    "subtitle": "Monthly calculation: the doctor's consultation fees minus the complex's share",
-    "month": "Month",
+    "subtitle": "The doctor's consultation fees minus the complex's share, paid on the schedule set in Settings",
     "stats": {
       "total": "Total consultation fees",
       "clinic": "Clinic share",
@@ -232,14 +234,18 @@
       "status": "Status",
       "action": "Action",
       "emptyTitle": "No data",
-      "emptyDesc": "No visits this month.",
+      "emptyDesc": "No visits in this period.",
       "paid": "Paid out",
       "pending": "Awaiting payout",
       "record": "Record payout",
       "paidOn": "Paid on {{date}}",
       "unpaidVisits": "{{number}} not paid yet"
     },
-    "notEnded": "Dues are paid after the month ends."
+    "notEnded": "This period is not over yet. Payout opens on {{date}} ({{left}}).",
+    "period": "Period",
+    "daysLeft_one": "in {{count}} day",
+    "daysLeft_other": "in {{count}} days",
+    "payIn": "Payable {{left}}"
   },
   "staff": {
     "roles": {
@@ -268,6 +274,8 @@
     },
     "total": "Total: {{count}}",
     "form": {
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
       "name": "Staff name",
       "phone": "Phone number",
       "role": "Role",
@@ -405,6 +413,22 @@
       "description": "Used to convert dollar-priced services to dinars when added to an invoice. Visible to everyone.",
       "label": "Price of one dollar",
       "hint": "Changing the rate does not change past invoices."
+    },
+    "settlement": {
+      "title": "Doctor payouts",
+      "description": "How often doctors' dues are paid. Fees are calculated per period and paid after it ends.",
+      "label": "How often doctors are paid",
+      "hint": "Change it only at the start of a new period.",
+      "options": {
+        "weekly": "Weekly (Saturday to Friday)",
+        "biweekly": "Twice a month (1–15 and 16–end)",
+        "monthly": "Monthly"
+      }
+    },
+    "groups": {
+      "appointments": "Appointments",
+      "money": "Payments & money",
+      "prescriptions": "Prescriptions"
     }
   }
 }

@@ -37,7 +37,10 @@
     "labRequests": "طلبات التحاليل",
     "prescriptions": "الوصفات",
     "doctorQueue": "طابور الكشف",
-    "doctorPatients": "ملفات المرضى"
+    "doctorPatients": "ملفات المرضى",
+    "doctorAccount": "حساباتي",
+    "pharmacyAccounts": "حسابات الصيدلية",
+    "medicines": "الأدوية"
   },
   "actions": {
     "confirm": "تأكيد",

@@ -12,19 +12,21 @@ import StatCard from "@/components/shared/StatCard";
 import ConfirmDialog from "@/components/shared/ConfirmDialog";
 import QueryState from "@/components/shared/QueryState";
 import SettlementsTable from "@/features/admin/settlements/SettlementsTable";
-import { formatIQD } from "@/lib/utils";
+import { formatDate, formatIQD } from "@/lib/utils";
 import { useSettlements } from "./useSettlements";
 
 export default function SettlementsPage() {
   const { t } = useTranslation("admin");
   const {
-    month,
-    setMonth,
-    months,
+    period,
+    setPeriod,
+    periods,
     query,
     rows,
     totals,
     canPay,
+    payableFrom,
+    daysLeft,
     pending,
     payTarget,
     confirmPay,
@@ -38,12 +40,12 @@ export default function SettlementsPage() {
         title={t("settlements.title")}
         subtitle={t("settlements.subtitle")}
         action={
-          <Select value={month} onValueChange={setMonth}>
-            <SelectTrigger className="w-48" aria-label={t("settlements.month")}>
+          <Select value={period} onValueChange={setPeriod}>
+            <SelectTrigger className="w-64" aria-label={t("settlements.period")}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {months.map((m) => (
+              {periods.map((m) => (
                 <SelectItem key={m.value} value={m.value}>
                   {m.label}
                 </SelectItem>
@@ -79,10 +81,12 @@ export default function SettlementsPage() {
           </div>
 
           {!canPay && (
-            <p className="text-sm text-muted-foreground">{t("settlements.notEnded")}</p>
+            <p className="text-sm text-muted-foreground">
+              {t("settlements.notEnded", { date: payableFrom ? formatDate(payableFrom) : "", left: t("settlements.daysLeft", { count: daysLeft }) })}
+            </p>
           )}
 
-          <SettlementsTable rows={rows} canPay={canPay} pending={pending} onPay={confirmPay} />
+          <SettlementsTable rows={rows} canPay={canPay} daysLeft={daysLeft} pending={pending} onPay={confirmPay} />
         </div>
       </QueryState>
 

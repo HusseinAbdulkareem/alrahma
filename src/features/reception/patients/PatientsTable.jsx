@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Pencil, Unlink } from "lucide-react";
+import { Pencil } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,7 +22,7 @@ const formatBirthDate = (iso) => {
   return `${day}/${month}/${year}`;
 };
 
-export default function PatientsTable({ patients, pager, onEdit, onUnlink }) {
+export default function PatientsTable({ patients, pager, onEdit }) {
   const { t } = useTranslation("reception");
   return (
     <Card className="overflow-hidden">
@@ -72,18 +72,6 @@ export default function PatientsTable({ patients, pager, onEdit, onUnlink }) {
                 >
                   <Pencil className="h-4 w-4" />
                 </Button>
-                {patient.hasAccount && (
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="text-destructive hover:text-destructive"
-                    aria-label={t("patients.table.unlink")}
-                    title={t("patients.table.unlink")}
-                    onClick={() => onUnlink(patient)}
-                  >
-                    <Unlink className="h-4 w-4" />
-                  </Button>
-                )}
               </TableCell>
             </TableRow>
           ))}

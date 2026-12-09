@@ -74,7 +74,7 @@ export default function PrescriptionsTable({ rows, pager, onOpen }) {
                   </Badge>
                 </TableCell>
                 <TableCell>
-                  {row.status === "ready" ? (
+                  {row.status === "ready" || row.status === "partial" ? (
                     <Button size="sm" onClick={() => onOpen(row)}>
                       <Pill className="h-4 w-4 me-1" />
                       {t("prescriptions.table.dispense")}

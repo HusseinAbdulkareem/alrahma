@@ -116,7 +116,7 @@ export default function InvoicesTable({ rows, onReceive, onRefund, onDiscount, o
                         <Percent className="h-4 w-4" />
                       </Button>
                     )}
-                    {row.paid > 0 && (
+                    {row.refundable > 0 && (
                       <Button
                         size="sm"
                         variant="ghost"

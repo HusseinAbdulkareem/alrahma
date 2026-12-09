@@ -7,7 +7,6 @@ export function usePatients() {
   const [page, setPage] = useState(1);
   const [formOpen, setFormOpen] = useState(false);
   const [editTarget, setEditTarget] = useState(null); // null = إضافة
-  const [unlinkTarget, setUnlinkTarget] = useState(null);
   const term = useDebounced(search.trim());
   const { run, pending } = useAction();
 
@@ -43,13 +42,5 @@ export function usePatients() {
         body: data,
         done: () => setFormOpen(false),
       }),
-
-    unlinkTarget,
-    confirmUnlink: setUnlinkTarget,
-    cancelUnlink: () => setUnlinkTarget(null),
-    unlink: () => {
-      run({ method: "delete", url: `reception/patients/${unlinkTarget.id}/account` });
-      setUnlinkTarget(null);
-    },
   };
 }

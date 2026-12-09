@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { CheckCircle2, Clock, Pill } from "lucide-react";
+import { CheckCircle2, Clock, Pill, PillBottle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -52,8 +52,9 @@ export default function PrescriptionsPage() {
       />
 
       <QueryState query={page.query}>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatCard icon={Pill} label={t("prescriptions.stats.ready")} value={page.stats?.ready} />
+        <StatCard icon={PillBottle} label={t("prescriptions.stats.partial")} value={page.stats?.partial} />
         <StatCard icon={CheckCircle2} label={t("prescriptions.stats.dispensed")} value={page.stats?.dispensed} />
         <StatCard icon={Clock} label={t("prescriptions.stats.expired")} value={page.stats?.expired} />
       </div>
@@ -66,6 +67,7 @@ export default function PrescriptionsPage() {
         pending={page.pending}
         onClose={page.closePrescription}
         onSubmit={page.dispense}
+        onRevert={page.revert}
       />
     </div>
   );

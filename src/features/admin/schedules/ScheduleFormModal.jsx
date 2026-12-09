@@ -16,13 +16,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 import FormField from "@/components/shared/FormField";
 import { days, validateSchedule } from "@/pages/admin/schedules/schema";
 
 function ScheduleForm({ schedule, others, pending, onClose, onSubmit }) {
   const { t } = useTranslation("admin");
   const [form, setForm] = useState(
-    schedule ?? { day: "", from: "", to: "" },
+    schedule ?? { days: [], from: "", to: "" },
   );
   const [errors, setErrors] = useState({});
 
@@ -30,6 +31,14 @@ function ScheduleForm({ schedule, others, pending, onClose, onSubmit }) {
     setForm((prev) => ({ ...prev, [field]: value }));
     setErrors((prev) => ({ ...prev, [field]: undefined }));
   };
+
+  const toggleDay = (value) =>
+    setField(
+      "days",
+      form.days.includes(value)
+        ? form.days.filter((d) => d !== value)
+        : [...form.days, value],
+    );
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -40,20 +49,46 @@ function ScheduleForm({ schedule, others, pending, onClose, onSubmit }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <FormField label={t("schedules.form.day")} htmlFor="day" error={errors.day}>
-        <Select value={form.day} onValueChange={(v) => setField("day", v)}>
-          <SelectTrigger id="day">
-            <SelectValue placeholder={t("schedules.form.pickDay")} />
-          </SelectTrigger>
-          <SelectContent>
-            {days.map((d) => (
-              <SelectItem key={d.value} value={d.value}>
-                {d.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </FormField>
+      {schedule ? (
+        <FormField label={t("schedules.form.day")} htmlFor="day" error={errors.day}>
+          <Select value={form.day} onValueChange={(v) => setField("day", v)}>
+            <SelectTrigger id="day">
+              <SelectValue placeholder={t("schedules.form.pickDay")} />
+            </SelectTrigger>
+            <SelectContent>
+              {days.map((d) => (
+                <SelectItem key={d.value} value={d.value}>
+                  {d.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </FormField>
+      ) : (
+        <FormField label={t("schedules.form.days")} error={errors.days}>
+          <div role="group" aria-label={t("schedules.form.days")} className="flex flex-wrap gap-2">
+            {days.map((d) => {
+              const on = form.days.includes(d.value);
+              return (
+                <button
+                  key={d.value}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => toggleDay(d.value)}
+                  className={cn(
+                    "h-9 rounded-md border px-3 text-sm transition-colors",
+                    on
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-input bg-background hover:bg-accent",
+                  )}
+                >
+                  {d.label}
+                </button>
+              );
+            })}
+          </div>
+        </FormField>
+      )}
 
       <div className="grid grid-cols-2 gap-3">
         <FormField label={t("schedules.form.from")} htmlFor="from" error={errors.from}>

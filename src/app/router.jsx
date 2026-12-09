@@ -8,6 +8,7 @@ import {
   HandCoins,
   Home,
   ListOrdered,
+  Package,
   Pill,
   ScrollText,
   Settings,
@@ -27,6 +28,9 @@ const SchedulesPage = lazy(
   () => import("@/pages/admin/schedules/SchedulesPage"),
 );
 const ServicesPage = lazy(() => import("@/pages/admin/services/ServicesPage"));
+const PharmacyAccountsPage = lazy(
+  () => import("@/pages/accountant/pharmacy/PharmacyAccountsPage"),
+);
 const SettlementsPage = lazy(
   () => import("@/pages/admin/settlements/SettlementsPage"),
 );
@@ -49,6 +53,9 @@ const DoctorQueuePage = lazy(
   () => import("@/pages/doctor/queue/DoctorQueuePage"),
 );
 
+const DoctorAccountPage = lazy(
+  () => import("@/pages/doctor/account/DoctorAccountPage"),
+);
 const DoctorPatientsPage = lazy(
   () => import("@/pages/doctor/patients/DoctorPatientsPage"),
 );
@@ -67,6 +74,7 @@ const LabRequestsPage = lazy(
 );
 
 // الصيدلية
+const MedicinesPage = lazy(() => import("@/pages/pharmacy/medicines/MedicinesPage"));
 const PrescriptionsPage = lazy(
   () => import("@/pages/pharmacy/prescriptions/PrescriptionsPage"),
 );
@@ -101,6 +109,12 @@ const useHandleRoutes = () => {
         component: SettlementsPage,
         icon: HandCoins,
         name: t("nav.settlements"),
+      },
+      {
+        path: "/pharmacy-accounts",
+        component: PharmacyAccountsPage,
+        icon: Pill,
+        name: t("nav.pharmacyAccounts"),
       },
       {
         path: "/staff",
@@ -161,6 +175,12 @@ const useHandleRoutes = () => {
         icon: Users,
         name: t("nav.doctorPatients"),
       },
+      {
+        path: "/account",
+        component: DoctorAccountPage,
+        icon: HandCoins,
+        name: t("nav.doctorAccount"),
+      },
     ];
   }
 
@@ -172,6 +192,12 @@ const useHandleRoutes = () => {
         component: SettlementsPage,
         icon: HandCoins,
         name: t("nav.settlements"),
+      },
+      {
+        path: "/pharmacy-accounts",
+        component: PharmacyAccountsPage,
+        icon: Pill,
+        name: t("nav.pharmacyAccounts"),
       },
       {
         path: "/reports",
@@ -196,6 +222,7 @@ const useHandleRoutes = () => {
   if (userType === "pharmacy") {
     return [
       { path: "/", component: PrescriptionsPage, icon: Pill, name: t("nav.prescriptions") },
+      { path: "/medicines", component: MedicinesPage, icon: Package, name: t("nav.medicines") },
     ];
   }
 

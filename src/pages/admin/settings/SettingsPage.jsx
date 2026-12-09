@@ -1,9 +1,17 @@
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import PageHeader from "@/components/shared/PageHeader";
 import QueryState from "@/components/shared/QueryState";
 import PolicySection from "@/features/admin/settings/PolicySection";
 import PolicyField from "@/features/admin/settings/PolicyField";
+import PolicyRow from "@/features/admin/settings/PolicyRow";
 import { useApi } from "@/lib/query";
 import { useSettings } from "./useSettings";
 
@@ -24,7 +32,7 @@ function SettingsForm({ policies }) {
   const field = { form, errors, onChange: setField };
 
   return (
-    <form onSubmit={save} className="space-y-4">
+    <form onSubmit={save} className="mx-auto max-w-3xl space-y-4">
       <PageHeader
         title={t("settings.title")}
         subtitle={t("settings.subtitle")}
@@ -40,10 +48,7 @@ function SettingsForm({ policies }) {
         }
       />
 
-      <PolicySection
-        title={t("settings.booking.title")}
-        description={t("settings.booking.description")}
-      >
+      <PolicySection title={t("settings.groups.appointments")}>
         <PolicyField
           {...field}
           name="bookingAheadDays"
@@ -51,12 +56,6 @@ function SettingsForm({ policies }) {
           unit={t("settings.units.day")}
           hint={t("settings.booking.hint")}
         />
-      </PolicySection>
-
-      <PolicySection
-        title={t("settings.cancel.title")}
-        description={t("settings.cancel.description")}
-      >
         <PolicyField
           {...field}
           name="cancelWindowHours"
@@ -64,12 +63,6 @@ function SettingsForm({ policies }) {
           unit={t("settings.units.hour")}
           hint={t("settings.cancel.hint")}
         />
-      </PolicySection>
-
-      <PolicySection
-        title={t("settings.noShow.title")}
-        description={t("settings.noShow.description")}
-      >
         <PolicyField
           {...field}
           name="noShowLimit"
@@ -86,10 +79,7 @@ function SettingsForm({ policies }) {
         />
       </PolicySection>
 
-      <PolicySection
-        title={t("settings.deposit.title")}
-        description={t("settings.deposit.description")}
-      >
+      <PolicySection title={t("settings.groups.money")}>
         <PolicyField
           {...field}
           name="depositAmount"
@@ -97,31 +87,41 @@ function SettingsForm({ policies }) {
           unit={t("settings.units.iqd")}
           hint={t("settings.deposit.hint")}
         />
-      </PolicySection>
-
-      <PolicySection
-        title={t("settings.prescriptions.title")}
-        description={t("settings.prescriptions.description")}
-      >
-        <PolicyField
-          {...field}
-          name="prescriptionValidityDays"
-          label={t("settings.prescriptions.label")}
-          unit={t("settings.units.day")}
-          hint={t("settings.prescriptions.hint")}
-        />
-      </PolicySection>
-
-      <PolicySection
-        title={t("settings.usd.title")}
-        description={t("settings.usd.description")}
-      >
         <PolicyField
           {...field}
           name="usdRate"
           label={t("settings.usd.label")}
           unit={t("settings.units.iqd")}
           hint={t("settings.usd.hint")}
+        />
+        <PolicyRow
+          label={t("settings.settlement.label")}
+          hint={t("settings.settlement.hint")}
+          htmlFor="settlementPeriod"
+          error={errors.settlementPeriod}
+        >
+          <Select value={form.settlementPeriod} onValueChange={(v) => setField("settlementPeriod", v)}>
+            <SelectTrigger id="settlementPeriod">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {["weekly", "biweekly", "monthly"].map((value) => (
+                <SelectItem key={value} value={value}>
+                  {t(`settings.settlement.options.${value}`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </PolicyRow>
+      </PolicySection>
+
+      <PolicySection title={t("settings.groups.prescriptions")}>
+        <PolicyField
+          {...field}
+          name="prescriptionValidityDays"
+          label={t("settings.prescriptions.label")}
+          unit={t("settings.units.day")}
+          hint={t("settings.prescriptions.hint")}
         />
       </PolicySection>
     </form>

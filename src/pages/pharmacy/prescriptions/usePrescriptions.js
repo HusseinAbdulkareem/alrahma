@@ -38,10 +38,20 @@ export function usePrescriptions() {
     target,
     openPrescription: setTarget,
     closePrescription: () => setTarget(null),
-    dispense: (quantities) =>
+    // تصحيح خطأ الصرف: تُلغى آخر دفعة بسبب مكتوب ويعود المخزون
+    revert: (dispenseId, reason) =>
+      run({
+        url: `pharmacy/prescriptions/${target.id}/dispenses/${dispenseId}/revert`,
+        body: { reason },
+        done: () => setTarget(null),
+      }),
+    dispense: ({ quantities, prices, close }) =>
       run({
         url: `pharmacy/prescriptions/${target.id}/dispense`,
-        body: { items: Object.entries(quantities).map(([id, qty]) => ({ id: Number(id), qty })) },
+        body: {
+          items: Object.entries(quantities).map(([id, qty]) => ({ id: Number(id), qty, price: prices[id] })),
+          close,
+        },
         done: () => setTarget(null),
       }),
   };

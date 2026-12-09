@@ -26,6 +26,7 @@ export const policiesSchema = z.object({
   depositAmount: whole("depositAmount", 0, 1000000),
   prescriptionValidityDays: whole("prescriptionValidityDays", 1, 365),
   usdRate: whole("usdRate", 1, 100000),
+  settlementPeriod: z.enum(["weekly", "biweekly", "monthly"]),
 });
 
 // سعر الدولار يبقى فارغًا حتى يحدده المدير أول مرة، وبعدها لا يُمسح

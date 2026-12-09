@@ -37,7 +37,10 @@
     "labRequests": "Lab requests",
     "prescriptions": "Prescriptions",
     "doctorQueue": "Consultation queue",
-    "doctorPatients": "Patient files"
+    "doctorPatients": "Patient files",
+    "doctorAccount": "My account",
+    "pharmacyAccounts": "Pharmacy accounts",
+    "medicines": "Medicines"
   },
   "actions": {
     "confirm": "Confirm",

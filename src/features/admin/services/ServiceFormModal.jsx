@@ -39,7 +39,7 @@ const emptyForm = {
   resultMax: "",
 };
 
-function ServiceForm({ service, pending, usdRateMissing, onClose, onSubmit }) {
+function ServiceForm({ service, pending, usdRateMissing, usdRate, onClose, onSubmit }) {
   const { t } = useTranslation("admin");
   const [form, setForm] = useState(
     service
@@ -58,6 +58,20 @@ function ServiceForm({ service, pending, usdRateMissing, onClose, onSubmit }) {
   const setField = (field, value) => {
     setForm((prev) => ({ ...prev, [field]: value }));
     setErrors((prev) => ({ ...prev, [field]: undefined }));
+  };
+
+  // عند تبديل العملة يُحوَّل السعر المكتوب بسعر الدولار من الإعدادات حتى لا يبقى الرقم نفسه بعملة أخرى
+  const changeCurrency = (currency) => {
+    const price = Number(form.price);
+    if (!usdRate || !price || currency === form.currency) {
+      setField("currency", currency);
+      return;
+    }
+    const converted = currency === "USD"
+      ? Math.max(1, Math.round(price / usdRate))
+      : price * usdRate;
+    setForm((prev) => ({ ...prev, currency, price: String(converted) }));
+    setErrors((prev) => ({ ...prev, currency: undefined, price: undefined }));
   };
 
   const handleSubmit = (e) => {
@@ -106,7 +120,7 @@ function ServiceForm({ service, pending, usdRateMissing, onClose, onSubmit }) {
         <FormField label={t("services.form.currency")} htmlFor="currency" error={errors.currency}>
           <Select
             value={form.currency}
-            onValueChange={(value) => setField("currency", value)}
+            onValueChange={changeCurrency}
           >
             <SelectTrigger id="currency">
               <SelectValue />
@@ -121,6 +135,14 @@ function ServiceForm({ service, pending, usdRateMissing, onClose, onSubmit }) {
           </Select>
         </FormField>
       </div>
+      {form.currency === "USD" && usdRate > 0 && Number(form.price) > 0 && (
+        <p className="text-sm text-muted-foreground">
+          {t("services.form.usdEquals", {
+            iqd: (Number(form.price) * usdRate).toLocaleString("en-US"),
+            rate: usdRate.toLocaleString("en-US"),
+          })}
+        </p>
+      )}
       {form.currency === "USD" && usdRateMissing && (
         <p className="text-sm text-warning">{t("services.form.noUsdRate")}</p>
       )}
@@ -194,7 +216,7 @@ function ServiceForm({ service, pending, usdRateMissing, onClose, onSubmit }) {
   );
 }
 
-export default function ServiceFormModal({ open, service, pending, usdRateMissing, onClose, onSubmit }) {
+export default function ServiceFormModal({ open, service, pending, usdRateMissing, usdRate, onClose, onSubmit }) {
   const { t } = useTranslation("admin");
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
@@ -206,6 +228,7 @@ export default function ServiceFormModal({ open, service, pending, usdRateMissin
           service={service}
           pending={pending}
           usdRateMissing={usdRateMissing}
+          usdRate={usdRate}
           onClose={onClose}
           onSubmit={onSubmit}
         />

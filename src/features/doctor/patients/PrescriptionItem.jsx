@@ -13,7 +13,7 @@ import { statuses } from "@/pages/pharmacy/prescriptions/schema";
 function EditForm({ prescription, onClose }) {
   const { t } = useTranslation("doctor");
   const [items, setItems] = useState(() =>
-    prescription.items.map((i) => ({ ...emptyItem(), name: i.name, dose: i.dose ?? "", qty: String(i.qty) })),
+    prescription.items.map((i) => ({ ...emptyItem(), medicineId: i.medicineId ?? null, name: i.name, dose: i.dose ?? "", qty: String(i.qty) })),
   );
   const [errors, setErrors] = useState({});
   const { run, pending } = useAction();
@@ -91,7 +91,7 @@ export default function PrescriptionItem({ prescription }) {
                 {[
                   item.dose,
                   t("patients.file.qty", { qty: item.qty }),
-                  prescription.status === "dispensed" && t("patients.file.dispensedQty", { qty: item.dispensedQty }),
+                  (prescription.status === "dispensed" || prescription.status === "partial") && t("patients.file.dispensedQty", { qty: item.dispensedQty }),
                 ]
                   .filter(Boolean)
                   .join(" · ")}

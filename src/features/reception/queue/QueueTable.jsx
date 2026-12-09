@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { LogIn, Undo2, UserX } from "lucide-react";
+import { FlaskConical, LogIn, Undo2, UserX } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -120,9 +120,17 @@ export default function QueueTable({
                   {row.time ? formatTime(row.time) : t("queue.table.noAppointment")}
                 </TableCell>
                 <TableCell>
-                  <Badge className={`whitespace-nowrap ${status.className}`}>
-                    {status.label}
-                  </Badge>
+                  <div className="flex flex-col items-start gap-1">
+                    <Badge className={`whitespace-nowrap ${status.className}`}>
+                      {status.label}
+                    </Badge>
+                    {row.labsPending > 0 && (
+                      <Badge className="gap-1 whitespace-nowrap bg-warning/15 text-warning">
+                        <FlaskConical className="h-3 w-3" />
+                        {t("queue.table.labsPending", { count: row.labsPending })}
+                      </Badge>
+                    )}
+                  </div>
                 </TableCell>
                 <TableCell>
                   <Payment row={row} />

@@ -42,6 +42,7 @@ export function useServices() {
     services: query.data ?? [],
     // دون سعر الدولار لا تُضاف الخدمة المسعّرة بالدولار إلى فاتورة
     usdRateMissing: policies?.usdRate === 0,
+    usdRate: policies?.usdRate ?? 0,
 
     // Add / Edit
     formOpen,

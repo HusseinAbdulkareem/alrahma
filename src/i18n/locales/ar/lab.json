@@ -60,8 +60,10 @@
       "abnormal": "خارج المعدل",
       "edited": "معدّلة",
       "age": "{{age}} سنة",
-      "normal": "الطبيعي \u2066{{min}} - {{max}} {{unit}}\u2069",
-      "cancel": "إلغاء"
+      "normal": "الطبيعي ⁦{{min}} - {{max}} {{unit}}⁩",
+      "cancel": "إلغاء",
+      "unpaid": "بانتظار الدفع",
+      "unpaidHint": "يدفع المريض عند المحاسبة أولاً"
     },
     "gender": {
       "male": "ذكر",

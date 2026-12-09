@@ -1,8 +1,11 @@
+import i18n from "@/i18n";
 import { z } from "zod";
 import { msg, toErrors } from "@/lib/validation";
 
 const itemSchema = z.object({
-  name: z.string().trim().min(2, msg("doctor:validation.drugName")),
+  // الدواء يُختار من كتالوج الصيدلية، فلا يُكتب
+  medicineId: z.number({ error: () => i18n.t("doctor:validation.drugName") }).int(),
+  name: z.string(),
   dose: z.string().trim(),
   qty: z
     .string()
@@ -31,7 +34,7 @@ const visitSchema = z.object({
 });
 
 // صف الدواء الفارغ بالكامل يُتجاهل (لا يُعد خطأ)
-const filled = (items) => items.filter((i) => i.name.trim() || i.dose.trim() || i.qty);
+const filled = (items) => items.filter((i) => i.medicineId || i.dose.trim() || i.qty);
 
 const validate = (schema, value) => {
   const result = schema.safeParse(value);
@@ -61,7 +64,7 @@ export function validateVisit(form) {
   return { data: null, errors: toErrors(result.error.issues) };
 }
 
-export const emptyItem = () => ({ key: crypto.randomUUID(), name: "", dose: "", qty: "" });
+export const emptyItem = () => ({ key: crypto.randomUUID(), medicineId: null, name: "", dose: "", qty: "" });
 export const emptyConsultation = () => ({
   complaint: "",
   diagnosis: "",

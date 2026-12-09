@@ -14,6 +14,7 @@ import Section from "@/components/shared/Section";
 import VisitItem from "@/features/doctor/patients/VisitItem";
 import PrescriptionItem from "@/features/doctor/patients/PrescriptionItem";
 import LabItem from "@/features/doctor/patients/LabItem";
+import NewPrescription from "@/features/doctor/patients/NewPrescription";
 import { useApi } from "@/lib/query";
 
 function Empty({ children }) {
@@ -41,6 +42,7 @@ function FileBody({ patientId }) {
         </Section>
 
         <Section icon={Pill} title={t("patients.file.prescriptions")}>
+          <NewPrescription patientId={patientId} />
           {prescriptions.length === 0 ? (
             <Empty>{t("patients.file.noPrescriptions")}</Empty>
           ) : (

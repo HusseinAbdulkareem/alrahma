@@ -70,7 +70,9 @@
       "dispensedQty": "Dispensed {{qty}}",
       "openResult": "Open file",
       "cancelLab": "Cancel request",
-      "cancelLabDesc": "Cancel the {{test}} request? Its price is removed from the patient's invoice."
+      "cancelLabDesc": "Cancel the {{test}} request? Its price is removed from the patient's invoice.",
+      "newPrescription": "New prescription",
+      "issue": "Issue prescription"
     }
   },
   "consult": {
@@ -92,11 +94,16 @@
     "removeTest": "Remove test",
     "finish": "Finish consultation",
     "later": "Close (continue later)",
-    "exam": "Examination & diagnosis"
+    "exam": "Examination & diagnosis",
+    "pickDrug": "Pick a drug",
+    "searchDrug": "Search by drug name",
+    "noDrugsInPharmacy": "The pharmacy has no drugs right now",
+    "noDrugMatch": "No drug with this name",
+    "inStock": "{{count}} in stock"
   },
   "validation": {
     "diagnosis": "Diagnosis is required (at least 3 characters)",
-    "drugName": "Enter the medicine name",
+    "drugName": "Pick the drug from the list",
     "qty": "Enter the quantity",
     "qtyInteger": "The quantity must be a whole number",
     "qtyPositive": "The quantity must be greater than zero",
@@ -106,5 +113,31 @@
   "toast": {
     "toPharmacy": "Prescription ({{count}} medicines) sent to the pharmacy",
     "toLab": "{{count}} test request(s) sent to the lab"
+  },
+  "account": {
+    "title": "My account",
+    "subtitle": "Your collected consultation fees and your share per payout period",
+    "period": "Period",
+    "stats": {
+      "collected": "Total fees",
+      "clinic": "Complex share",
+      "due": "Your dues",
+      "status": "Payout status",
+      "paidOn": "Paid on {{date}}",
+      "pending": "Awaiting payout",
+      "open": "Payout on {{date}} ({{left}})",
+      "daysLeft_one": "in {{count}} day",
+      "daysLeft_other": "in {{count}} days"
+    },
+    "table": {
+      "date": "Date",
+      "patient": "Patient",
+      "fee": "Fee",
+      "collected": "Collected",
+      "share": "Your share",
+      "unpaid": "Unpaid",
+      "emptyTitle": "No visits",
+      "emptyDesc": "You have no visits in this period."
+    }
   }
 }

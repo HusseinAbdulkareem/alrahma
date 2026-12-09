@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import MedicineSelect from "@/features/doctor/shared/MedicineSelect";
 import NumberInput from "@/components/shared/NumberInput";
 import { emptyItem } from "@/pages/doctor/queue/schema";
 
@@ -32,14 +33,14 @@ export default function DrugRows({ items, errors, onChange }) {
           className="grid grid-cols-[1fr_2.25rem] items-start gap-2 sm:grid-cols-[2fr_2fr_6rem_2.25rem]"
         >
           <div className="space-y-1">
-            <Input
-              aria-label={t("consult.drugName")}
-              placeholder={t("consult.drugName")}
-              maxLength={150}
-              value={item.name}
-              onChange={(e) => setItem(item.key, "name", e.target.value)}
+            <MedicineSelect
+              value={item.medicineId}
+              name={item.name}
+              invalid={!!errors[`items.${index}.medicineId`]}
+              taken={items.map((i) => i.medicineId).filter(Boolean)}
+              onPick={(m) => onChange(items.map((i) => (i.key === item.key ? { ...i, medicineId: m.id, name: m.name } : i)))}
             />
-            {error(index, "name")}
+            {error(index, "medicineId")}
           </div>
           {/* يظهر زر الحذف إذا كان هناك أكثر من دواء، وإلا يبقى مكانه فارغاً حتى لا يختل الصف */}
           {items.length > 1 ? (

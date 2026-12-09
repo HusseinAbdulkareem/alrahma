@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -37,6 +38,7 @@ function StaffForm({ member, pending, onClose, onSubmit }) {
     member ? { ...member, password: "" } : emptyForm,
   );
   const [errors, setErrors] = useState({});
+  const [showPassword, setShowPassword] = useState(false);
 
   const setField = (field, value) => {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -92,16 +94,27 @@ function StaffForm({ member, pending, onClose, onSubmit }) {
         htmlFor="password"
         error={errors.password}
       >
-        <Input
-          id="password"
-          type="password"
-          dir="ltr"
-          className="text-start"
-          autoComplete="new-password"
-          placeholder={isEdit ? t("staff.form.keepPassword") : ""}
-          value={form.password}
-          onChange={(e) => setField("password", e.target.value)}
-        />
+        <div className="relative">
+          <Input
+            id="password"
+            type={showPassword ? "text" : "password"}
+            dir="ltr"
+            className="text-start pr-10"
+            autoComplete="new-password"
+            placeholder={isEdit ? t("staff.form.keepPassword") : ""}
+            value={form.password}
+            onChange={(e) => setField("password", e.target.value)}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((v) => !v)}
+            aria-label={showPassword ? t("staff.form.hidePassword") : t("staff.form.showPassword")}
+            aria-pressed={showPassword}
+            className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-muted-foreground hover:text-foreground"
+          >
+            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          </button>
+        </div>
       </FormField>
 
       <Label className="flex cursor-pointer items-center gap-2">

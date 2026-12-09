@@ -61,7 +61,9 @@
       "edited": "Edited",
       "age": "{{age}} years",
       "normal": "Normal {{min}} - {{max}} {{unit}}",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "unpaid": "Awaiting payment",
+      "unpaidHint": "The patient must pay at accounting first"
     },
     "gender": {
       "male": "Male",

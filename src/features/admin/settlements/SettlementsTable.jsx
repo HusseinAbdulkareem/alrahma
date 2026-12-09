@@ -14,7 +14,7 @@ import EmptyState from "@/components/ui-states/EmptyState";
 import { formatDate, formatIQD } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 
-export default function SettlementsTable({ rows, canPay, pending, onPay }) {
+export default function SettlementsTable({ rows, canPay, daysLeft = 0, pending, onPay }) {
   const { t } = useTranslation("admin");
   return (
     <Card className="overflow-hidden">
@@ -77,15 +77,22 @@ export default function SettlementsTable({ rows, canPay, pending, onPay }) {
                     {t("settlements.table.paidOn", { date: formatDate(row.paidAt) })}
                   </span>
                 ) : (
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    disabled={!canPay || pending}
-                    onClick={() => onPay(row)}
-                  >
-                    <CheckCircle2 className="h-4 w-4 me-1" />
-                    {t("settlements.table.record")}
-                  </Button>
+                  <div className="flex flex-col items-start gap-1">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      disabled={!canPay || pending}
+                      onClick={() => onPay(row)}
+                    >
+                      <CheckCircle2 className="h-4 w-4 me-1" />
+                      {t("settlements.table.record")}
+                    </Button>
+                    {!canPay && (
+                      <span className="whitespace-nowrap text-xs text-muted-foreground">
+                        {t("settlements.payIn", { left: t("settlements.daysLeft", { count: daysLeft }) })}
+                      </span>
+                    )}
+                  </div>
                 )}
               </TableCell>
             </TableRow>

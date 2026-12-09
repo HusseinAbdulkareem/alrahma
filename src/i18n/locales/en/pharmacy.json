@@ -5,13 +5,16 @@
       "qty": "Enter the quantity",
       "integer": "The quantity must be a whole number",
       "negative": "The quantity cannot be negative",
-      "atLeastOne": "You must dispense at least one medicine"
+      "atLeastOne": "You must dispense at least one medicine",
+      "price": "Enter the unit price (IQD)",
+      "stock": "Not enough stock, {{qty}} available"
     },
     "status": {
       "ready": "Ready to dispense",
       "dispensed": "Dispensed",
       "expired": "Expired",
-      "cancelled": "Cancelled"
+      "cancelled": "Cancelled",
+      "partial": "Partly dispensed"
     },
     "title": "Prescriptions",
     "subtitle": "Receive prescriptions and record the dispensed medicines",
@@ -22,7 +25,8 @@
     "stats": {
       "ready": "Ready to dispense",
       "dispensed": "Dispensed",
-      "expired": "Expired"
+      "expired": "Expired",
+      "partial": "Partly dispensed"
     },
     "table": {
       "number": "Prescription no.",
@@ -52,10 +56,82 @@
       "qtyLabel": "Quantity dispensed of {{name}}",
       "dispensedOf": "Dispensed {{done}} of {{qty}}",
       "requiredQty": "Requested quantity {{qty}}",
-      "dispensedNote": "Dispensed on {{date}} by {{by}}. A prescription can be dispensed only once.",
+      "dispensedNote": "Closed on {{date}} by {{by}}.",
       "title": "Prescription no. {{id}} · {{status}}",
-      "hint": ". Enter the quantity actually dispensed of each medicine. A prescription can be dispensed only once.",
-      "cancelledNote": "The doctor cancelled this prescription; do not dispense it."
+      "hint": ". Enter the quantity and unit price of what you dispense now. The rest can be dispensed later.",
+      "cancelledNote": "The doctor cancelled this prescription; do not dispense it.",
+      "qty": "Qty",
+      "unitPrice": "Unit price",
+      "priceLabel": "Unit price of {{name}}",
+      "total": "Amount due from the patient",
+      "lineTotal": "{{price}} each = {{total}}",
+      "inStock": "{{qty}} in stock",
+      "remainingOf": "{{remaining}} left of {{qty}}, dispensing:",
+      "batchTotal": "This batch total",
+      "pastTitle": "Previous batches",
+      "closeLabel": "Close the prescription without dispensing the rest",
+      "closeOff": "If unchecked, the prescription stays open and the patient can collect the rest before it expires.",
+      "closeOn": "The prescription will be closed and the rest will not be dispensed.",
+      "revert": "Correct",
+      "revertReason": "Reason for reverting the batch",
+      "revertPlaceholder": "e.g. wrong quantity",
+      "revertNote": "This batch is reverted and the drugs return to stock; then dispense the prescription again correctly.",
+      "revertConfirm": "Revert batch",
+      "reasonRequired": "Enter the reason"
+    }
+  },
+  "medicines": {
+    "title": "Medicines",
+    "subtitle": "Pharmacy catalog: price, stock and expiry date. Doctors pick prescription drugs from here",
+    "search": "Search by drug name",
+    "statusLabel": "Status",
+    "allStatuses": "All statuses",
+    "add": "Add drug",
+    "stats": {
+      "total": "Drugs",
+      "low": "Low or out of stock",
+      "expiring": "Expiring soon",
+      "expired": "Expired"
+    },
+    "status": {
+      "ok": "In stock",
+      "low": "Low stock",
+      "out": "Out of stock",
+      "expiring": "Expiring soon",
+      "expired": "Expired",
+      "inactive": "Inactive"
+    },
+    "table": {
+      "name": "Drug",
+      "price": "Unit price",
+      "stock": "Stock",
+      "expiresAt": "Expiry date",
+      "status": "Status",
+      "actions": "Actions",
+      "edit": "Edit",
+      "deactivate": "Deactivate",
+      "activate": "Activate",
+      "emptyTitle": "No drugs",
+      "emptyDesc": "Add the pharmacy's drugs so doctors can pick them."
+    },
+    "form": {
+      "addTitle": "Add drug",
+      "editTitle": "Edit drug",
+      "name": "Drug name",
+      "namePlaceholder": "e.g. Amoxicillin 500 mg",
+      "price": "Unit price (IQD)",
+      "stock": "Stock quantity",
+      "expiresAt": "Expiry date",
+      "save": "Save",
+      "cancel": "Cancel"
+    },
+    "validation": {
+      "name": "Enter the drug name",
+      "price": "Enter the unit price",
+      "stock": "Enter the quantity",
+      "integer": "Enter a whole number",
+      "negative": "Cannot be below zero",
+      "expiresAt": "Pick the expiry date"
     }
   }
 }
