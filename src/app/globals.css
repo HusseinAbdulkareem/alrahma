@@ -1,22 +1,28 @@
 @import "tailwindcss";
 
-/* ألوان مأخوذة من alrahma-client (globals.css) حتى تطابق التطبيق */
-@theme {
-  --color-background: hsl(218 67% 98%);
-  --color-foreground: hsl(225 45% 14%);
-  --color-card: hsl(0 0% 100%);
-  --color-primary: hsl(221 71% 42%);
-  --color-primary-soft: hsl(221 71% 95%);
-  --color-secondary: hsl(225 65% 22%);
-  --color-muted: hsl(218 60% 95%);
-  --color-muted-foreground: hsl(220 22% 45%);
-  --color-accent: hsl(218 60% 94%);
-  --color-highlight: hsl(354 68% 46%);
-  --color-highlight-soft: hsl(354 68% 96%);
-  --color-success: hsl(152 72% 24%);
-  --color-success-soft: hsl(152 50% 94%);
-  --color-warning: hsl(32 92% 26%);
-  --color-border: hsl(220 47% 89%);
+/*
+ * ألوان الموقع الثلاثة (مأخوذة من الشعار).
+ * غيّر هذه القيم الثلاث فقط، وكل الدرجات الأخرى تُشتق منها تلقائيًا.
+ */
+:root {
+  --brand-primary: #1f4fb7;   /* أساسي: أزرق الحمامة — الأزرار والروابط والأيقونات */
+  --brand-secondary: #13255c; /* ثانوي: كحلي النص — العناوين والأقسام الداكنة */
+  --brand-accent: #c52637;    /* تجميلي: أحمر الهلال — لمسات وزخارف قليلة */
+}
+
+@theme inline {
+  --color-primary: var(--brand-primary);
+  --color-primary-soft: color-mix(in oklab, var(--brand-primary) 9%, white);
+  --color-secondary: var(--brand-secondary);
+  --color-accent: var(--brand-accent);
+  --color-accent-soft: color-mix(in oklab, var(--brand-accent) 9%, white);
+
+  /* درجات محايدة مشتقة من الألوان نفسها */
+  --color-background: color-mix(in oklab, var(--brand-primary) 3%, white);
+  --color-foreground: var(--brand-secondary);
+  --color-muted: color-mix(in oklab, var(--brand-primary) 6%, white);
+  --color-muted-foreground: color-mix(in oklab, var(--brand-secondary) 72%, white);
+  --color-border: color-mix(in oklab, var(--brand-primary) 14%, white);
 
   --font-sans: var(--font-cairo), system-ui, sans-serif;
 

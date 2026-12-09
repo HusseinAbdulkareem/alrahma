@@ -46,12 +46,12 @@ export function Hero({ t }) {
     <section className="relative overflow-hidden pb-20 pt-10 sm:pt-16">
       {/* زخرفة الخلفية */}
       <div className="pointer-events-none absolute -top-40 end-[-10rem] size-[34rem] rounded-full bg-primary/10 blur-3xl" />
-      <div className="pointer-events-none absolute bottom-0 start-[-8rem] size-80 rounded-full bg-highlight/10 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 start-[-8rem] size-80 rounded-full bg-accent/10 blur-3xl" />
 
       <Container className="relative grid items-center gap-14 lg:grid-cols-2">
         <div>
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border bg-white px-4 py-1.5 text-sm font-semibold text-muted-foreground">
-            <Icon name="pin" className="size-4 text-highlight" />
+            <Icon name="pin" className="size-4 text-accent" />
             {t.hero.badge}
           </p>
           <h1 className="text-4xl font-black leading-[1.3] text-secondary sm:text-5xl lg:text-[3.4rem]">
@@ -100,7 +100,7 @@ export function Hero({ t }) {
               </div>
             </div>
 
-            <div className="mt-4 flex items-center gap-3 rounded-2xl bg-success-soft px-4 py-3 text-sm font-semibold text-success">
+            <div className="mt-4 flex items-center gap-3 rounded-2xl bg-primary-soft px-4 py-3 text-sm font-semibold text-primary">
               <Icon name="check" className="size-5" strokeWidth={2.4} />
               {c.paid}
             </div>
@@ -116,7 +116,7 @@ export function Hero({ t }) {
 
           {/* إشعار عائم */}
           <div className="absolute -bottom-6 start-[-1rem] flex items-center gap-3 rounded-2xl bg-white p-3 pe-5 shadow-xl sm:start-[-3rem]">
-            <span className="grid size-10 place-items-center rounded-xl bg-highlight-soft text-highlight">
+            <span className="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent">
               <Icon name="bell" className="size-5" />
             </span>
             <p className="text-sm font-bold text-secondary">{c.notify}</p>
@@ -159,7 +159,7 @@ export function Services({ t }) {
             >
               <span
                 className={`mb-6 grid size-14 place-items-center rounded-2xl ${
-                  i === 1 ? "bg-highlight-soft text-highlight" : "bg-primary-soft text-primary"
+                  i === 1 ? "bg-accent-soft text-accent" : "bg-primary-soft text-primary"
                 }`}
               >
                 <Icon name={s.icon} className="size-7" />
@@ -241,7 +241,7 @@ export function Doctors({ t, lang }) {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {doctors.map((d, i) => (
             <article key={i} className="overflow-hidden rounded-[var(--radius-card)] bg-white shadow-sm">
-              <div className="relative grid aspect-[4/3] place-items-center bg-gradient-to-br from-primary-soft to-accent">
+              <div className="relative grid aspect-[4/3] place-items-center bg-gradient-to-br from-primary-soft to-muted">
                 {d.photo ? (
                   <Image src={d.photo} alt={d.name[lang]} fill className="object-cover" sizes="(min-width:1024px) 25vw, 50vw" />
                 ) : (
@@ -291,7 +291,7 @@ export function Faq({ t }) {
 
 function StoreButton({ href, sub, label, apple }) {
   return (
-    <a href={href} className="flex items-center gap-3 rounded-2xl bg-secondary px-5 py-3 text-white transition hover:bg-black">
+    <a href={href} className="flex items-center gap-3 rounded-2xl bg-secondary px-5 py-3 text-white transition hover:bg-primary">
       <svg viewBox="0 0 24 24" className="size-7" fill="currentColor" aria-hidden="true">
         {apple ? (
           <path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1M13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5" />
@@ -314,7 +314,7 @@ export function AppBanner({ t }) {
       <Container>
         <div className="relative overflow-hidden rounded-[2rem] bg-primary px-8 py-14 text-white sm:px-14">
           <div className="pointer-events-none absolute -end-20 -top-20 size-72 rounded-full bg-white/10" />
-          <div className="pointer-events-none absolute -bottom-24 end-40 size-56 rounded-full bg-highlight/30 blur-2xl" />
+          <div className="pointer-events-none absolute -bottom-24 end-40 size-56 rounded-full bg-accent/30 blur-2xl" />
           <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div>
               <h2 className="text-3xl font-extrabold">{a.title}</h2>
