@@ -1,4 +1,3 @@
-// أنواع المستخدمين (الأدوار) المدعومة
 export const USER_TYPES = {
   admin: "المدير",
   doctor: "الطبيب",

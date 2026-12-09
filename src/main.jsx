@@ -9,7 +9,6 @@ import "./styles/globals.css";
 import "./i18n";
 import App from "./app/App.jsx";
 
-// تُعاد المحاولة فقط إذا لم يرد الخادم، لا عند رفض الصلاحية أو الأخطاء
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: { retry: (count, error) => !error.response && count < 2 },

@@ -4,7 +4,6 @@ import { serverPager, useAction, useApi } from "@/lib/query";
 
 const ALL = "all";
 
-// ترى الصيدلية الوصفة فقط: لا تشخيص ولا ملف طبياً. حالة الوصفة وصلاحيتها يحددها الخادم
 export function usePrescriptions() {
   const [filters, setFilters] = useState({ search: "", status: ALL, page: 1 });
   const [target, setTarget] = useState(null);
@@ -38,7 +37,6 @@ export function usePrescriptions() {
     target,
     openPrescription: setTarget,
     closePrescription: () => setTarget(null),
-    // تصحيح خطأ الصرف: تُلغى آخر دفعة بسبب مكتوب ويعود المخزون
     revert: (dispenseId, reason) =>
       run({
         url: `pharmacy/prescriptions/${target.id}/dispenses/${dispenseId}/revert`,

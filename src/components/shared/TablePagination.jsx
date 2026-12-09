@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-// شريط التنقل بين صفحات الجدول (يختفي إذا كانت صفحة واحدة)
 export default function TablePagination({ pager }) {
   const { t } = useTranslation();
   if (pager.pages <= 1) return null;

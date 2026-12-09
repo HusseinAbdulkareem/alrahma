@@ -6,7 +6,7 @@ export function usePatients() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [formOpen, setFormOpen] = useState(false);
-  const [editTarget, setEditTarget] = useState(null); // null = إضافة
+  const [editTarget, setEditTarget] = useState(null);
   const term = useDebounced(search.trim());
   const { run, pending } = useAction();
 
@@ -29,7 +29,6 @@ export function usePatients() {
     },
     pending,
 
-    // إضافة وتعديل فقط: الملف الطبي لا يُحذف
     formOpen,
     editTarget,
     openAdd: () => openForm(null),

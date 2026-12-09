@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { formatTime } from "@/lib/utils";
 
-// day: رد الخادم عن أوقات يوم { hasShift, absent, slots }، أو undefined قبل وصوله
 export default function SlotPicker({
   day,
   hasDoctor,

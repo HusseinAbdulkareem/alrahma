@@ -9,13 +9,10 @@ import { cn, formatDate } from "@/lib/utils";
 
 const locales = { ar, en: enUS };
 
-// "2026-12-02" <-> Date (وقت الظهر حتى لا يتأثر بفرق التوقيت)
 const toDate = (iso) => (iso ? new Date(`${iso}T12:00:00`) : undefined);
 const toIso = (date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
-// منتقي تاريخ من shadcn (Popover + Calendar)، قيمته نص ISO
-// min / max: نص ISO، yearPicker: قوائم السنة والشهر (مثل تاريخ الميلاد)
 export default function DatePicker({
   id,
   value,

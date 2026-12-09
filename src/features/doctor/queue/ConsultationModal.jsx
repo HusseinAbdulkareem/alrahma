@@ -64,7 +64,6 @@ function ConsultationForm({ history, tests, draft, onDraft, pending, onClose, on
     else setErrors(errors);
   };
 
-  // الأحجام عبر style مباشرة: الجسم قابل للتمرير والأزرار ثابتة في الأسفل
   return (
     <form
       onSubmit={handleSubmit}
@@ -195,7 +194,6 @@ export default function ConsultationModal({
   const { t } = useTranslation("doctor");
   return (
     <Dialog open={!!target} onOpenChange={(isOpen) => !isOpen && onClose()}>
-      {/* حجم النافذة عبر style مباشرة: عمود (رأس / جسم قابل للتمرير / أزرار) بارتفاع أقصى 90% من الشاشة */}
       <DialogContent
         style={{
           display: "flex",

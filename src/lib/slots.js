@@ -1,4 +1,3 @@
-// توليد المواعيد الشاغرة من دوام الطبيب ومدة الكشف
 const dayKeys = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 
 const toMinutes = (time) => {
@@ -8,12 +7,9 @@ const toMinutes = (time) => {
 const toTime = (minutes) =>
   `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
 
-// مدة الكشف حسب نوع الزيارة (الكشف الجديد أطول من المراجعة غالباً)
 export const visitMinutes = (doctor, visitType) =>
   visitType === "followUp" ? doctor.followUpMinutes : doctor.newVisitMinutes;
 
-// booked: المواعيد المحجوزة للطبيب في اليوم نفسه [{ time: "09:00", duration: 30 }]
-// يُعد الموعد محجوزاً إذا تداخل مع أي موعد محجوز
 export function buildSlots({ schedules, doctorId, date, duration, booked = [] }) {
   if (!doctorId || !date || !duration) return { hasShift: false, slots: [] };
 

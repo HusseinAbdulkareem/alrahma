@@ -21,7 +21,6 @@ export function useReports() {
     periods: REVENUE_PERIODS,
     revenue,
     series,
-    // الأحدث أولًا بالجدول
     rows: [...series].reverse(),
     isMonthly: series[0]?.date.length === 7,
 

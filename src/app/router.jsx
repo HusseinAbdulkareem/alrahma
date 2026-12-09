@@ -21,7 +21,6 @@ import {
 import { useTranslation } from "react-i18next";
 import { Context } from "@/hooks/Context";
 
-// المدير
 const HomePage = lazy(() => import("@/pages/admin/home/HomePage"));
 const DoctorsPage = lazy(() => import("@/pages/admin/doctors/DoctorsPage"));
 const SchedulesPage = lazy(
@@ -38,7 +37,6 @@ const StaffPage = lazy(() => import("@/pages/admin/staff/StaffPage"));
 const AuditPage = lazy(() => import("@/pages/admin/audit/AuditPage"));
 const SettingsPage = lazy(() => import("@/pages/admin/settings/SettingsPage"));
 
-// الاستقبال
 const QueuePage = lazy(() => import("@/pages/reception/queue/QueuePage"));
 const BookingPage = lazy(() => import("@/pages/reception/booking/BookingPage"));
 const AppointmentsPage = lazy(
@@ -48,7 +46,6 @@ const PatientsPage = lazy(
   () => import("@/pages/reception/patients/PatientsPage"),
 );
 
-// الطبيب
 const DoctorQueuePage = lazy(
   () => import("@/pages/doctor/queue/DoctorQueuePage"),
 );
@@ -60,7 +57,6 @@ const DoctorPatientsPage = lazy(
   () => import("@/pages/doctor/patients/DoctorPatientsPage"),
 );
 
-// المحاسب
 const PaymentsPage = lazy(
   () => import("@/pages/accountant/payments/PaymentsPage"),
 );
@@ -68,12 +64,10 @@ const ReportsPage = lazy(
   () => import("@/pages/accountant/reports/ReportsPage"),
 );
 
-// المختبر
 const LabRequestsPage = lazy(
   () => import("@/pages/lab/requests/LabRequestsPage"),
 );
 
-// الصيدلية
 const MedicinesPage = lazy(() => import("@/pages/pharmacy/medicines/MedicinesPage"));
 const PrescriptionsPage = lazy(
   () => import("@/pages/pharmacy/prescriptions/PrescriptionsPage"),

@@ -30,7 +30,6 @@ export function useAudit() {
     { list: true, enabled: tab === "files" },
   );
 
-  // أي تغيير في التصفية يعيد العرض إلى الصفحة الأولى
   const filter = (set, reset) => (value) => {
     set(value);
     reset(1);

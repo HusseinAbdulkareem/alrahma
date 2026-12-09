@@ -25,7 +25,6 @@ function ResultForm({ request, pending, onClose, onSubmit }) {
   const { kind, unit } = request.test;
   const [form, setForm] = useState({
     value: request.result?.value ?? "",
-    // تعديل نتيجة ملف يعني رفع ملف جديد
     fileName: "",
     file: null,
     reason: "",

@@ -3,7 +3,6 @@ import { z } from "zod";
 import { msg, toErrors } from "@/lib/validation";
 
 const itemSchema = z.object({
-  // الدواء يُختار من كتالوج الصيدلية، فلا يُكتب
   medicineId: z.number({ error: () => i18n.t("doctor:validation.drugName") }).int(),
   name: z.string(),
   dose: z.string().trim(),
@@ -33,7 +32,6 @@ const visitSchema = z.object({
   reason: z.string().trim().min(3, msg("doctor:validation.reason")),
 });
 
-// صف الدواء الفارغ بالكامل يُتجاهل (لا يُعد خطأ)
 const filled = (items) => items.filter((i) => i.medicineId || i.dose.trim() || i.qty);
 
 const validate = (schema, value) => {
@@ -42,7 +40,6 @@ const validate = (schema, value) => {
 
   const errors = {};
   for (const issue of result.error.issues) {
-    // أخطاء صف الدواء: items.<index>.<field>
     const key = issue.path.join(".");
     if (!errors[key]) errors[key] = issue.message;
   }

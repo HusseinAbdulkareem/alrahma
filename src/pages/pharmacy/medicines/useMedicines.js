@@ -6,7 +6,6 @@ const ALL = "all";
 
 export function useMedicines() {
   const [filters, setFilters] = useState({ search: "", status: ALL, page: 1 });
-  // null = مغلقة، {} = دواء جديد، وإلا الدواء المعدَّل
   const [target, setTarget] = useState(null);
   const term = useDebounced(filters.search.trim());
   const { run, pending } = useAction();
@@ -45,7 +44,6 @@ export function useMedicines() {
         body: data,
         done: () => setTarget(null),
       }),
-    // الإيقاف يخفي الدواء عن الأطباء دون حذفه من الوصفات القديمة
     toggleActive: (medicine) =>
       run({
         method: "put",

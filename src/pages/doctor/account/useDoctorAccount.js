@@ -3,7 +3,6 @@ import { useApi } from "@/lib/query";
 import { periodLabel } from "@/pages/admin/settlements/schema";
 
 export function useDoctorAccount() {
-  // الفترة الحالية أولًا، ويحددها الـ API حسب مدة الصرف التي ضبطها المدير
   const [chosen, setPeriod] = useState(null);
   const query = useApi("doctor/account", { period: chosen ?? undefined });
 

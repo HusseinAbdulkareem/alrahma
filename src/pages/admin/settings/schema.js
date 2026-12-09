@@ -29,7 +29,6 @@ export const policiesSchema = z.object({
   settlementPeriod: z.enum(["weekly", "biweekly", "monthly"]),
 });
 
-// سعر الدولار يبقى فارغًا حتى يحدده المدير أول مرة، وبعدها لا يُمسح
 export function validatePolicies(form, rateSet) {
   const skipRate = !rateSet && form.usdRate.trim() === "";
   const schema = skipRate ? policiesSchema.omit({ usdRate: true }) : policiesSchema;

@@ -15,7 +15,6 @@ import TablePagination from "@/components/shared/TablePagination";
 import { usePagination } from "@/hooks/usePagination";
 import { formatDate, formatIQD } from "@/lib/utils";
 
-// فواتير أيام سابقة ما زال عليها مبلغ
 export default function DebtsTable({ data, onReceive }) {
   const { t } = useTranslation("accountant");
   const rows = data?.items ?? [];

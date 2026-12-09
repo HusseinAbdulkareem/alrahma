@@ -10,7 +10,6 @@ export const statuses = {
   noShow: { get label() { return i18n.t("reception:queue.status.noShow"); }, className: "bg-destructive/10 text-destructive" },
 };
 
-// مراجع بدون موعد
 export const walkInSchema = z.object({
   patientId: z.string().min(1, msg("reception:validation.patient")),
   doctorId: z.string().min(1, msg("reception:validation.doctor")),

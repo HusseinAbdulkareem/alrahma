@@ -4,7 +4,6 @@ import { WifiOff } from "lucide-react";
 import { toast } from "sonner";
 import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 
-// ينبّه الموظف عند انقطاع الاتصال بالشبكة
 export default function OfflineBanner() {
   const { t } = useTranslation();
   const online = useOnlineStatus();

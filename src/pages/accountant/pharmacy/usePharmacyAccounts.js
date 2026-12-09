@@ -3,7 +3,6 @@ import { useDebounced } from "@/hooks/useDebounced";
 import { serverPager, useApi } from "@/lib/query";
 import { formatMonth, today } from "@/lib/utils";
 
-// الشهر الحالي وأحد عشر قبله
 export const months = Array.from({ length: 12 }, (_, back) => {
   const [year, month] = today().split("-").map(Number);
   const date = new Date(year, month - 1 - back, 1);

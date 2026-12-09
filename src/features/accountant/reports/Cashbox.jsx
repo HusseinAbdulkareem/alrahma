@@ -83,7 +83,6 @@ function Movements({ items, onPrint }) {
   );
 }
 
-// ما دخل الصندوق وخرج منه فعلًا في يوم محدد (حسب وقت القبض)
 export default function Cashbox({ query, date, onDateChange, onPrint }) {
   const { t } = useTranslation("accountant");
   const data = query.data;

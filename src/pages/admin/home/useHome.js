@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useApi } from "@/lib/query";
 import { REVENUE_PERIODS, labelSeries } from "@/lib/revenue";
 
-// تُعرض عناصر الصفحة بعد وصول البيانات، لكن React يقرأ القيم قبل ذلك
 const NO_STATS = { patients: 0, booked: 0, waiting: 0, expected: 0, collected: 0 };
 
 export function useHome() {

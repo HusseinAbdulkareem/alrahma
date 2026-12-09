@@ -22,7 +22,6 @@ function Actions({ row, hasActive, pending, onStart, onOpen }) {
     return (
       <Tooltip>
         <TooltipTrigger asChild>
-          {/* الزر المعطّل لا يُظهر Tooltip، فيُغلَّف بعنصر span */}
           <span className="inline-block" tabIndex={hasActive ? 0 : undefined}>
             <Button size="sm" disabled={hasActive || pending} onClick={() => onStart(row)}>
               <Play className="h-4 w-4 me-1" />

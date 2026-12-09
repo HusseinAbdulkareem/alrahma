@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import PageLoader from "@/components/ui-states/PageLoader";
 import { errorMessage } from "@/lib/axios";
 
-// يعرض التحميل أو الخطأ إلى أن تصل البيانات
 export default function QueryState({ query, children }) {
   const { t } = useTranslation();
 

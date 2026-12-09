@@ -17,7 +17,6 @@ export function useBooking() {
   const doctors = useClinicDoctors();
   const { run, pending } = useAction();
 
-  // الأوقات من دوام الطبيب بعد حذف المحجوز، يحسبها الخادم
   const day = useApi(
     `reception/doctors/${form.doctorId}/slots`,
     { date: form.date, visitType: form.visitType },
@@ -28,7 +27,6 @@ export function useBooking() {
     setForm((prev) => ({
       ...prev,
       [field]: value,
-      // تغيير الطبيب أو التاريخ أو نوع الزيارة يلغي الوقت المختار (المدة تتغير)
       ...(["doctorId", "date", "visitType"].includes(field) ? { time: "" } : {}),
     }));
     setErrors((prev) => ({

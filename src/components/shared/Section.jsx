@@ -1,6 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-// بطاقة قسم: عنوان بأيقونة ومحتوى
 export default function Section({ icon, title, children }) {
   const Icon = icon;
   return (

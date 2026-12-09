@@ -12,8 +12,6 @@ export const statuses = {
 export const MAX_FILE_MB = 10;
 export const FILE_ACCEPT = ".pdf,.jpg,.jpeg,.png";
 
-// النتيجة رقم (مثل السكر) أو ملف PDF / صورة (مثل الأشعة)
-// isEdit: تعديل نتيجة مدخلة سابقاً، فالسبب إلزامي ويُحفظ في السجل
 export function validateResult(form, { kind, isEdit }) {
   const schema = z.object({
     value:
@@ -36,7 +34,6 @@ export function validateResult(form, { kind, isEdit }) {
   return { data: null, errors: toErrors(result.error.issues) };
 }
 
-// ── طلب جديد يضيفه المختبر بنفسه (مثل مريض أتى بورقة تحليل) ──
 export const EXTERNAL_DOCTOR = "external";
 
 export const newRequestSchema = z.object({

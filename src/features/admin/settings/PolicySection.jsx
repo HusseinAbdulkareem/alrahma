@@ -1,6 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-// مجموعة إعدادات: كل إعداد سطر واحد
 export default function PolicySection({ title, children }) {
   return (
     <Card>

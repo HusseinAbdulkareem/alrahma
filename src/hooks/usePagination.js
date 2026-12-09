@@ -1,6 +1,5 @@
 import { useState } from "react";
 
-// تقسيم قائمة طويلة إلى صفحات. يعود إلى الصفحة الأولى عند تغيّر عدد النتائج (بحث أو تصفية)
 export function usePagination(items, pageSize = 10) {
   const [state, setState] = useState({ page: 1, size: items.length });
 

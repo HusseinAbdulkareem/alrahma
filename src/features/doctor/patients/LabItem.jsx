@@ -9,7 +9,6 @@ import { formatResult, isAbnormal } from "@/lib/results";
 import { formatDateTime } from "@/lib/utils";
 import { statuses } from "@/pages/lab/requests/schema";
 
-// النتيجة لا تصل إلى هنا إلا بعد اعتماد المختبر
 export default function LabItem({ lab, patientId }) {
   const { t } = useTranslation("doctor");
   const [confirming, setConfirming] = useState(false);

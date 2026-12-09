@@ -6,10 +6,9 @@ export function useServices() {
   const policies = usePolicies();
   const { run, pending } = useAction();
   const [formOpen, setFormOpen] = useState(false);
-  const [editTarget, setEditTarget] = useState(null); // null = إضافة
+  const [editTarget, setEditTarget] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
 
-  // ── إضافة / تعديل ─────────────────────────────
   const openAdd = () => {
     setEditTarget(null);
     setFormOpen(true);
@@ -28,7 +27,6 @@ export function useServices() {
       done: closeForm,
     });
 
-  // ── حذف ───────────────────────────────────────
   const confirmDelete = (service) => setDeleteTarget(service);
   const cancelDelete = () => setDeleteTarget(null);
   const deleteService = () => {
@@ -40,11 +38,9 @@ export function useServices() {
     query,
     pending,
     services: query.data ?? [],
-    // دون سعر الدولار لا تُضاف الخدمة المسعّرة بالدولار إلى فاتورة
     usdRateMissing: policies?.usdRate === 0,
     usdRate: policies?.usdRate ?? 0,
 
-    // Add / Edit
     formOpen,
     editTarget,
     openAdd,
@@ -52,7 +48,6 @@ export function useServices() {
     closeForm,
     saveService,
 
-    // Delete
     deleteTarget,
     confirmDelete,
     cancelDelete,

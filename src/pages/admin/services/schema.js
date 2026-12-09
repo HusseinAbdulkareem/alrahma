@@ -13,13 +13,11 @@ export const currencies = [
   { value: "USD", get label() { return i18n.t("admin:services.currencies.USD"); } },
 ];
 
-// شكل نتيجة التحليل أو الأشعة: رقم يُقارن بالمعدل الطبيعي، أو ملف
 export const resultKinds = [
   { value: "number", get label() { return i18n.t("admin:services.resultKinds.number"); } },
   { value: "file", get label() { return i18n.t("admin:services.resultKinds.file"); } },
 ];
 
-// حدّ المعدل الطبيعي اختياري
 const limit = z
   .string()
   .trim()
@@ -67,7 +65,6 @@ export function validateService(form) {
   const result = serviceSchema.safeParse(form);
   if (result.success) {
     const data = result.data;
-    // الإجراء ليست له نتيجة
     const resultKind = data.category === "procedure" ? null : data.resultKind;
     const number = resultKind === "number";
     return {

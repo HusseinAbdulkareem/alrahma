@@ -15,7 +15,6 @@ import NumberInput from "@/components/shared/NumberInput";
 import { formatIQD } from "@/lib/utils";
 import { validateDiscount } from "@/pages/accountant/payments/schema";
 
-// لا يتجاوز الخصم ما لم يُدفع بعد
 const maxDiscount = (invoice) => invoice.subtotal - invoice.paid;
 
 function DiscountForm({ invoice, pending, onClose, onSubmit }) {

@@ -1,6 +1,5 @@
 import { AlertCircle } from "lucide-react";
 
-// سطر إعداد: الاسم والتوضيح في جهة، والقيمة في الجهة الأخرى
 export default function PolicyRow({ label, hint, htmlFor, error, children }) {
   return (
     <div className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6">

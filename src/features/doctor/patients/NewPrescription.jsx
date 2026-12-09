@@ -6,7 +6,6 @@ import DrugRows from "@/features/doctor/shared/DrugRows";
 import { useAction } from "@/lib/query";
 import { emptyItem, validatePrescription } from "@/pages/doctor/queue/schema";
 
-// وصفة جديدة من ملف المريض، دون الحاجة إلى كشف مفتوح
 export default function NewPrescription({ patientId }) {
   const { t } = useTranslation("doctor");
   const [open, setOpen] = useState(false);

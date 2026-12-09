@@ -25,7 +25,6 @@ const base = {
 
 const passwordRule = z.string().min(8, msg("admin:staff.validation.password"));
 
-// عند الإضافة: كلمة المرور مطلوبة | عند التعديل: اتركها فارغة إن لم ترد تغييرها
 const createSchema = z.object({ ...base, password: passwordRule });
 const editSchema = z.object({
   ...base,

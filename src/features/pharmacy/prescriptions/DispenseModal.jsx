@@ -109,7 +109,6 @@ function PastDispenses({ prescription, pending, onRevert }) {
 
 function DispenseForm({ prescription, pending, onClose, onSubmit, onRevert }) {
   const { t } = useTranslation("pharmacy");
-  // ما بقي منه شيء فقط: الدفعات السابقة صرفت ولا تُعاد
   const items = prescription.items.filter((i) => i.remaining > 0);
   const [form, setForm] = useState(
     Object.fromEntries(
@@ -130,7 +129,6 @@ function DispenseForm({ prescription, pending, onClose, onSubmit, onRevert }) {
     setErrors((prev) => ({ ...prev, [id]: undefined, general: undefined }));
   };
 
-  // المبلغ المطلوب من المريض عن هذه الدفعة يتحدث مع الكمية والسعر
   const total = items.reduce(
     (sum, i) =>
       sum + (Number(form[String(i.id)]) || 0) * (Number(form[`p${i.id}`]) || 0),
@@ -218,7 +216,6 @@ function DispenseForm({ prescription, pending, onClose, onSubmit, onRevert }) {
         <span className="text-base font-bold">{formatIQD(total)}</span>
       </div>
 
-      {/* يظهر لما يبقى دواء دون صرف: تبقى الوصفة مفتوحة للباقي إلا إذا أُنهيت */}
       {items.some((i) => (Number(form[String(i.id)]) || 0) < i.remaining) && (
         <div className="flex items-start gap-2 rounded-md border border-warning/40 bg-warning/10 p-3">
           <Checkbox

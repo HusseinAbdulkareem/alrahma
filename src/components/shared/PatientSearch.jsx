@@ -5,7 +5,6 @@ import { Input } from "@/components/ui/input";
 import { useDebounced } from "@/hooks/useDebounced";
 import { useApi } from "@/lib/query";
 
-// اختيار مريض بالبحث بالاسم أو الهاتف. value: { id, name, phone } أو null
 export default function PatientSearch({ id, endpoint = "reception/patients", value, onChange }) {
   const { t } = useTranslation();
   const [term, setTerm] = useState("");

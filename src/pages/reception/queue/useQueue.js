@@ -11,7 +11,6 @@ export function useQueue() {
   const doctors = useClinicDoctors();
   const { run, pending } = useAction();
 
-  // الترتيب والأدوار والأعداد تأتي من الخادم، ويتجدد الطابور تلقائياً
   const query = useApi(
     "reception/queue",
     doctorFilter === ALL ? undefined : { doctorId: doctorFilter },

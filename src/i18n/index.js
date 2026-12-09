@@ -1,7 +1,6 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
-// تُقرأ كل ملفات الترجمة تلقائياً: locales/<لغة>/<namespace>.json
 const files = import.meta.glob("./locales/*/*.json", {
   eager: true,
   import: "default",
@@ -36,7 +35,6 @@ i18n.use(initReactI18next).init({
   interpolation: { escapeValue: false },
 });
 
-// اتجاه الصفحة ولغتها يتبعان اللغة المختارة
 const applyLanguage = (lng) => {
   const root = document.documentElement;
   root.lang = lng;
@@ -44,7 +42,6 @@ const applyLanguage = (lng) => {
   try {
     localStorage.setItem(STORAGE_KEY, lng);
   } catch {
-    /* التخزين غير متاح: نتابع دونه */
   }
 };
 applyLanguage(i18n.language);

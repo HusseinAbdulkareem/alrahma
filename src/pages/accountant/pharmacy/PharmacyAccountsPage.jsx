@@ -15,7 +15,6 @@ import PharmacySalesTable from "@/features/accountant/pharmacy/PharmacySalesTabl
 import { formatIQD } from "@/lib/utils";
 import { usePharmacyAccounts } from "./usePharmacyAccounts";
 
-// تسجّل الصيدلية مبيعاتها بنفسها عند الصرف، وهذه الصفحة للاطلاع فقط (المحاسب والمدير)
 export default function PharmacyAccountsPage() {
   const { t } = useTranslation("accountant");
   const page = usePharmacyAccounts();

@@ -45,7 +45,6 @@ function PaymentForm({ target, pending, onClose, onSubmit }) {
   const config = modes[target.mode];
   const max = config.max(target.invoice);
   const [form, setForm] = useState({ amount: String(max), note: "" });
-  // الاسترجاع: يُختار ما يُرجَع (الكشفية أو تحليل) بدل كتابة السبب
   const [reason, setReason] = useState("");
   const refundItems = (target.invoice.items ?? []).filter((item) => !item.served).map((item) => ({
     key: item.type === "consultation" ? "consultation" : `service:${item.id}`,

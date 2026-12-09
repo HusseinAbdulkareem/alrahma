@@ -6,7 +6,6 @@ const toForm = (policies) =>
   Object.fromEntries(
     Object.entries(policies).map(([key, value]) => [
       key,
-      // سعر الدولار 0 يعني أنه لم يُحدَّد بعد
       key === "usdRate" && Number(value) === 0 ? "" : String(value),
     ]),
   );
@@ -31,7 +30,6 @@ export function useSettings(policies) {
       setErrors(errors);
       return;
     }
-    // يُرسل ما تغيّر فقط حتى يبقى سجل العمليات واضحًا
     const body = Object.fromEntries(
       Object.entries(data).filter(([key]) => changed.includes(key)),
     );

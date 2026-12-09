@@ -33,7 +33,6 @@ export default function LoginForm({
       <CardContent className="pt-6">
         <form onSubmit={handleSubmit} className="space-y-4">
 
-          {/* اسم المستخدم */}
           <div className="space-y-2">
             <Label htmlFor="username">{t("username")}</Label>
             <div className="relative">
@@ -51,7 +50,6 @@ export default function LoginForm({
             </div>
           </div>
 
-          {/* كلمة المرور */}
           <div className="space-y-2">
             <Label htmlFor="password">{t("password")}</Label>
             <div className="relative">

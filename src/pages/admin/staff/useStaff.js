@@ -5,10 +5,9 @@ export function useStaff() {
   const query = useApi("admin/staff");
   const { run, pending } = useAction();
   const [formOpen, setFormOpen] = useState(false);
-  const [editTarget, setEditTarget] = useState(null); // null = إضافة
+  const [editTarget, setEditTarget] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
 
-  // ── إضافة / تعديل ─────────────────────────────
   const openAdd = () => {
     setEditTarget(null);
     setFormOpen(true);
@@ -27,7 +26,6 @@ export function useStaff() {
       done: closeForm,
     });
 
-  // ── تفعيل / تعطيل سريع ────────────────────────
   const toggleActive = ({ id, name, phone, role, isActive }) =>
     run({
       method: "put",
@@ -35,7 +33,6 @@ export function useStaff() {
       body: { name, phone, role, isActive: !isActive },
     });
 
-  // ── حذف ───────────────────────────────────────
   const confirmDelete = (member) => setDeleteTarget(member);
   const cancelDelete = () => setDeleteTarget(null);
   const deleteStaff = () => {
@@ -48,7 +45,6 @@ export function useStaff() {
     pending,
     staff: query.data ?? [],
 
-    // Add / Edit
     formOpen,
     editTarget,
     openAdd,
@@ -58,7 +54,6 @@ export function useStaff() {
 
     toggleActive,
 
-    // Delete
     deleteTarget,
     confirmDelete,
     cancelDelete,

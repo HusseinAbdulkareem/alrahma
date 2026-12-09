@@ -1,4 +1,3 @@
-// نتيجة التحليل كما يعيدها الخادم: { value, fileName } مع مرجعها { kind, unit, min, max }
 export const formatResult = ({ kind, unit }, result) =>
   kind === "number" ? `${result.value} ${unit ?? ""}`.trim() : result.fileName;
 

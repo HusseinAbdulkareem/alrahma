@@ -70,12 +70,10 @@ function FileBody({ patientId }) {
   );
 }
 
-// patient: ملخص المريض { id, name, gender, age, phone? } أو null
 export default function PatientFileModal({ patient, onClose }) {
   const { t } = useTranslation("doctor");
   return (
     <Dialog open={!!patient} onOpenChange={(isOpen) => !isOpen && onClose()}>
-      {/* هيكل نافذة الكشف نفسه: الجسم قابل للتمرير والزر ثابت في الأسفل */}
       <DialogContent
         style={{
           display: "flex",

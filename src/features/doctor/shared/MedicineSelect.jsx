@@ -7,7 +7,6 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { useApi } from "@/lib/query";
 import { cn } from "@/lib/utils";
 
-// اختيار الدواء من الموجود فعلًا في الصيدلية (فعّال، له مخزون، وغير منتهي الصلاحية)
 export default function MedicineSelect({ value, name, taken = [], invalid, onPick }) {
   const { t } = useTranslation("doctor");
   const [open, setOpen] = useState(false);

@@ -60,7 +60,6 @@ function ServiceForm({ service, pending, usdRateMissing, usdRate, onClose, onSub
     setErrors((prev) => ({ ...prev, [field]: undefined }));
   };
 
-  // عند تبديل العملة يُحوَّل السعر المكتوب بسعر الدولار من الإعدادات حتى لا يبقى الرقم نفسه بعملة أخرى
   const changeCurrency = (currency) => {
     const price = Number(form.price);
     if (!usdRate || !price || currency === form.currency) {

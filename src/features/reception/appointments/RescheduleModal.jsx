@@ -20,7 +20,6 @@ import { validateReschedule } from "@/pages/reception/appointments/schema";
 function RescheduleForm({ appointment, pending, onClose, onSubmit }) {
   const { t } = useTranslation("reception");
   const [form, setForm] = useState({
-    // الموعد المنتظر لإعادة الحجز قد يكون تاريخه قد فات
     date: appointment.date < today() ? today() : appointment.date,
     time: "",
   });
@@ -35,7 +34,6 @@ function RescheduleForm({ appointment, pending, onClose, onSubmit }) {
     setErrors((prev) => ({ ...prev, [field]: undefined, time: undefined }));
   };
 
-  // يُرسل رقم الموعد حتى لا يُحسب وقته الحالي محجوزاً
   const day = useApi(`reception/doctors/${appointment.doctorId}/slots`, {
     date: form.date,
     visitType: appointment.visitType,

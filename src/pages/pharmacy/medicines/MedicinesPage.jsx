@@ -17,7 +17,6 @@ import MedicinesTable from "@/features/pharmacy/medicines/MedicinesTable";
 import { medicineStatuses } from "./schema";
 import { useMedicines } from "./useMedicines";
 
-// كتالوج الأدوية: ما يظهر هنا وهو متوفر وغير منتهٍ هو ما يختاره الطبيب في الوصفة
 export default function MedicinesPage() {
   const { t } = useTranslation("pharmacy");
   const page = useMedicines();

@@ -9,9 +9,6 @@ export const invoiceStatuses = {
   paid: { get label() { return i18n.t("accountant:payments.status.paid"); }, className: "bg-success/15 text-success" },
 };
 
-// ── استلام دفعة / استرجاع ─────────────────────────
-// max: الأعلى المسموح (المتبقي بالاستلام، المدفوع بالاسترجاع)
-// requireNote: سبب الاسترجاع إجباري
 export function validatePayment(form, { max, requireNote }) {
   const schema = z.object({
     amount: z
@@ -33,8 +30,6 @@ export function validatePayment(form, { max, requireNote }) {
   return { data: null, errors: toErrors(result.error.issues) };
 }
 
-// ── الخصم ─────────────────────────────────────────
-// الصفر يلغي الخصم، وعندها لا يلزم سبب
 export function validateDiscount(form, { max }) {
   const schema = z
     .object({

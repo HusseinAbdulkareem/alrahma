@@ -24,11 +24,10 @@ export default defineConfig([
     },
     rules: {
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      'no-empty': ['error', { allowEmptyCatch: true }],
     },
   },
   {
-    // ملفات shadcn/ui والـ Context/Theme تصدّر مكوّناً مع hook أو ثابت في الملف نفسه،
-    // وهذا لا يؤثر إلا في hot reload أثناء التطوير، فيُعطَّل التحذير لهذه الملفات فقط
     files: [
       'src/components/ui/**',
       'src/components/layout/theme-provider.jsx',

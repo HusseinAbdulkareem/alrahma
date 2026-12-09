@@ -11,7 +11,7 @@ export function usePayments() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState(ALL);
   const [discountTarget, setDiscountTarget] = useState(null);
-  const [removeTarget, setRemoveTarget] = useState(null); // { invoice, line }
+  const [removeTarget, setRemoveTarget] = useState(null);
   const payment = useInvoicePayment();
   const { run, pending } = useAction();
   const term = useDebounced(search.trim());
@@ -21,7 +21,6 @@ export function usePayments() {
     { date, search: term || undefined, status: statusFilter === ALL ? undefined : statusFilter },
     { list: true, refetchInterval: 30000 },
   );
-  // مواعيد ملغاة في أي يوم وما زال لأصحابها مبلغ عند المجمع
   const refundsDue = useApi("accountant/refunds-due").data ?? [];
 
   const saveDiscount = ({ amount, reason }) =>

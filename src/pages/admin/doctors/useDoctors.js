@@ -5,10 +5,9 @@ export function useDoctors() {
   const query = useApi("admin/doctors");
   const { run, pending } = useAction();
   const [formOpen, setFormOpen] = useState(false);
-  const [editTarget, setEditTarget] = useState(null); // null = إضافة
+  const [editTarget, setEditTarget] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
 
-  // ── إضافة / تعديل ─────────────────────────────
   const openAdd = () => {
     setEditTarget(null);
     setFormOpen(true);
@@ -27,7 +26,6 @@ export function useDoctors() {
       done: closeForm,
     });
 
-  // ── حذف ───────────────────────────────────────
   const confirmDelete = (doctor) => setDeleteTarget(doctor);
   const cancelDelete = () => setDeleteTarget(null);
   const deleteDoctor = () => {
@@ -40,7 +38,6 @@ export function useDoctors() {
     pending,
     doctors: query.data ?? [],
 
-    // Add / Edit
     formOpen,
     editTarget,
     openAdd,
@@ -48,7 +45,6 @@ export function useDoctors() {
     closeForm,
     saveDoctor,
 
-    // Delete
     deleteTarget,
     confirmDelete,
     cancelDelete,

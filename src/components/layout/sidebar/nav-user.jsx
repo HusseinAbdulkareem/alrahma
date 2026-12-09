@@ -24,7 +24,6 @@ export function NavUser() {
   const { t, i18n } = useTranslation();
   const { user, userType, signOut } = useContext(Context);
 
-  // يُلغى الرمز في الخادم، وإن لم يرد الخادم يتم الخروج على أي حال
   const handleLogout = () => {
     api.post("auth/logout").catch(() => {}).finally(signOut);
   };

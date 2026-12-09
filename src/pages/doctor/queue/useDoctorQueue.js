@@ -8,7 +8,6 @@ export function useDoctorQueue() {
   const { user } = useContext(Context);
   const [consultId, setConsultId] = useState(null);
   const [filePatient, setFilePatient] = useState(null);
-  // ما كُتب في الكشف يبقى في الذاكرة عند إغلاق النافذة للمتابعة لاحقاً
   const drafts = useRef({});
   const { run, pending } = useAction();
 
@@ -26,7 +25,6 @@ export function useDoctorQueue() {
     [consultId],
   );
 
-  // يبدأ الكشف (واحد فقط في الوقت نفسه) ثم يفتح نافذته
   const startConsult = (row) =>
     run({
       url: `doctor/queue/${row.appointmentId}/start`,

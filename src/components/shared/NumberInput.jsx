@@ -16,7 +16,6 @@ const clean = (text, decimal) => {
   return rest.length ? `${integer}.${rest.join("")}` : integer;
 };
 
-// القيمة المخزنة أرقام فقط دون فواصل، والفواصل للعرض فقط
 export default function NumberInput({
   value,
   onValueChange,

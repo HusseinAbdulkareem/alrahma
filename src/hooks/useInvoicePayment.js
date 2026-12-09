@@ -3,9 +3,8 @@ import { toast } from "sonner";
 import { errorMessage } from "@/lib/axios";
 import { get, useAction } from "@/lib/query";
 
-// استلام دفعة أو إرجاع مبلغ على فاتورة، ثم عرض وصل العملية
 export function useInvoicePayment() {
-  const [target, setTarget] = useState(null); // { invoice, mode }
+  const [target, setTarget] = useState(null);
   const [receipt, setReceipt] = useState(null);
   const { run, pending } = useAction();
 

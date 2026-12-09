@@ -2,7 +2,6 @@ import i18n from "@/i18n";
 import { z } from "zod";
 import { msg, toErrors } from "@/lib/validation";
 
-// الأسبوع العراقي يبدأ من السبت
 export const days = [
   { value: "sat", get label() { return i18n.t("admin:days.sat"); } },
   { value: "sun", get label() { return i18n.t("admin:days.sun"); } },
@@ -28,7 +27,6 @@ const orderRule = [
   { path: ["to"], error: () => i18n.t("admin:schedules.validation.order") },
 ];
 
-// تعديل دوام قائم: يوم واحد
 export const scheduleSchema = z
   .object({
     day: z.enum(dayValues, { error: () => i18n.t("admin:schedules.validation.day") }),
@@ -37,7 +35,6 @@ export const scheduleSchema = z
   })
   .refine(...orderRule);
 
-// إضافة دوام: يوم أو أكثر بالوقت نفسه
 export const newSchedulesSchema = z
   .object({
     days: z.array(z.enum(dayValues)).min(1, { error: () => i18n.t("admin:schedules.validation.daysRequired") }),
@@ -46,7 +43,6 @@ export const newSchedulesSchema = z
   })
   .refine(...orderRule);
 
-// others: دوام الطبيب نفسه دون السجل الجاري تعديله
 export function validateSchedule(form, others) {
   const multi = Array.isArray(form.days);
   const result = (multi ? newSchedulesSchema : scheduleSchema).safeParse(form);

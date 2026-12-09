@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { formatDate, formatIQD } from "@/lib/utils";
 
-// مبالغ مدفوعة عن مواعيد أُلغيت وتنتظر الإرجاع. تختفي البطاقة إن لم يوجد شيء
 export default function RefundsDue({ rows, onRefund }) {
   const { t } = useTranslation("accountant");
   if (rows.length === 0) return null;

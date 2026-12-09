@@ -4,7 +4,6 @@ import { serverPager, useAction, useApi } from "@/lib/query";
 
 const ALL = "all";
 
-// يرى المختبر طلب التحليل فقط: لا تشخيص ولا ملف طبياً
 export function useLabRequests() {
   const [filters, setFilters] = useState({ search: "", status: ALL, page: 1 });
   const [resultTarget, setResultTarget] = useState(null);
@@ -27,7 +26,6 @@ export function useLabRequests() {
   const options = useApi("lab/options", undefined, { enabled: newOpen }).data;
   const setFilter = (changes) => setFilters((prev) => ({ ...prev, page: 1, ...changes }));
 
-  // الملف يُرسل مع الطلب نفسه (multipart)
   const saveResult = ({ value, file, reason }) => {
     const body = new FormData();
     if (resultTarget.test.kind === "number") body.append("value", value);
@@ -59,7 +57,6 @@ export function useLabRequests() {
     closeNew: () => setNewOpen(false),
     saveNew: (data) => run({ url: "lab/requests", body: data, done: () => setNewOpen(false) }),
 
-    // بعد التأكيد تظهر للطبيب والمريض
     confirmTarget,
     confirmResult: setConfirmTarget,
     cancelConfirm: () => setConfirmTarget(null),

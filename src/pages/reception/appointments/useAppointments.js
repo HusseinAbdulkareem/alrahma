@@ -15,7 +15,6 @@ export function useAppointments() {
   const policies = usePolicies();
   const { run, pending } = useAction();
 
-  // دون اختيار تاريخ تُعرض القادمة فقط
   const query = useApi(
     "reception/appointments",
     {

@@ -9,7 +9,6 @@ import { useAction } from "@/lib/query";
 import { formatDate, formatDateTime } from "@/lib/utils";
 import { validateVisit } from "@/pages/doctor/queue/schema";
 
-// تصحيح الطبيب لكشفه: السبب إلزامي، والقديم يبقى ظاهراً في السجل
 function CorrectionForm({ visit, onClose }) {
   const { t } = useTranslation("doctor");
   const [form, setForm] = useState({

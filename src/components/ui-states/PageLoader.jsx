@@ -1,7 +1,6 @@
 import { useTranslation } from "react-i18next";
 import logo from "@/assets/logo.png";
 
-// شاشة تحميل بهوية المجمع: شعار نابض وشريط تقدم ونص
 export default function PageLoader({ fullScreen = false }) {
   const { t } = useTranslation();
   return (

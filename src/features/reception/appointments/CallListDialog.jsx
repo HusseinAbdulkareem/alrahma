@@ -11,7 +11,6 @@ import {
 } from "@/components/ui/dialog";
 import { formatTime } from "@/lib/utils";
 
-// بعد تسجيل غياب أو تأخر: من لم يصله الإشعار يتصل به الاستقبال
 export default function CallListDialog({ patients, onClose }) {
   const { t } = useTranslation("reception");
   const sorted = [...(patients ?? [])].sort((a, b) => Number(a.notified) - Number(b.notified));

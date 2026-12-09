@@ -3,7 +3,6 @@ import { USER_TYPES } from "@/app/userTypes";
 
 export const Context = createContext(null);
 
-// الجلسة المحفوظة. دور غير معروف أو بيانات ناقصة = لا توجد جلسة
 const readSession = () => {
   try {
     const token = localStorage.getItem("token");
@@ -17,7 +16,6 @@ const readSession = () => {
 export const ContextProvider = ({ children }) => {
   const [session, setSession] = useState(readSession);
 
-  // يُكتب في التخزين فوراً (لا عبر useEffect) حتى يجد أول طلب بعد الدخول الرمز
   const signIn = useCallback((token, user) => {
     localStorage.setItem("token", token);
     localStorage.setItem("user", JSON.stringify(user));
@@ -32,7 +30,6 @@ export const ContextProvider = ({ children }) => {
 
   useEffect(() => {
     window.addEventListener("auth:expired", signOut);
-    // تسجيل خروج أو دخول من تبويب آخر
     const sync = () => setSession(readSession());
     window.addEventListener("storage", sync);
     return () => {

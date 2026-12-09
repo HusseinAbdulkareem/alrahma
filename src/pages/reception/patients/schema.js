@@ -24,7 +24,6 @@ export const patientSchema = z.object({
     .refine((d) => d <= today(), msg("reception:patients.validation.birthFuture")),
 });
 
-// تكرار الاسم وتاريخ الميلاد يتحقق منه الخادم
 export function validatePatient(form) {
   const result = patientSchema.safeParse(form);
   if (result.success) return { data: result.data, errors: {} };

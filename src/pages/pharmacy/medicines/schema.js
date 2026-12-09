@@ -2,7 +2,6 @@ import i18n from "@/i18n";
 import { z } from "zod";
 import { msg, toErrors } from "@/lib/validation";
 
-// حالة الدواء يحسبها الخادم: صلاحيته ومخزونه
 export const medicineStatuses = {
   ok: { get label() { return i18n.t("pharmacy:medicines.status.ok"); }, className: "bg-success/15 text-success" },
   low: { get label() { return i18n.t("pharmacy:medicines.status.low"); }, className: "bg-warning/15 text-warning" },

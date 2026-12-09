@@ -20,7 +20,6 @@ export default function SettingsPage() {
 
   return (
     <QueryState query={query}>
-      {/* المفتاح يعيد تعبئة النموذج بعد الحفظ */}
       <SettingsForm key={JSON.stringify(query.data)} policies={query.data} />
     </QueryState>
   );

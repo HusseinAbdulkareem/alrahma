@@ -10,10 +10,6 @@ export const statuses = {
   cancelled: { get label() { return i18n.t("pharmacy:prescriptions.status.cancelled"); }, className: "bg-muted text-muted-foreground" },
 };
 
-// ── صرف وصفة ─────────────────────────────────────
-// الصرف قد يكون جزئياً: تُسجَّل الكمية المصروفة الآن لكل دواء بقي منه شيء (قد تكون أقل إن لم يتوفر)
-// ولكل دواء مصروف سعر الوحدة، ومنه تُحسب مبيعات الصيدلية. مفتاح السعر في النموذج: p<id>
-// items: الأدوية التي بقي منها شيء { id, name, remaining }
 export function validateDispense(form, items) {
   const shape = {};
   for (const item of items) {

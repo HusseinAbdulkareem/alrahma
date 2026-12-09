@@ -6,7 +6,6 @@ import MedicineSelect from "@/features/doctor/shared/MedicineSelect";
 import NumberInput from "@/components/shared/NumberInput";
 import { emptyItem } from "@/pages/doctor/queue/schema";
 
-// صفوف الأدوية: تُستعمل في نافذة الكشف وفي تعديل الوصفة
 export default function DrugRows({ items, errors, onChange }) {
   const { t } = useTranslation("doctor");
 
@@ -42,7 +41,6 @@ export default function DrugRows({ items, errors, onChange }) {
             />
             {error(index, "medicineId")}
           </div>
-          {/* يظهر زر الحذف إذا كان هناك أكثر من دواء، وإلا يبقى مكانه فارغاً حتى لا يختل الصف */}
           {items.length > 1 ? (
             <Button
               type="button"
