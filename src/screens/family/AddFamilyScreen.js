@@ -23,7 +23,7 @@ function Field({ label, error, children }) {
 
 export default function AddFamilyScreen() {
   const { t } = useTranslation();
-  const { form, errors, set, needsGender, submit, close } = useAddFamily();
+  const { form, errors, set, needsGender, pending, submit, close } = useAddFamily();
 
   return (
     <KeyboardAvoidingView className="flex-1 bg-background" behavior={Platform.OS === "ios" ? "padding" : undefined}>
@@ -57,7 +57,7 @@ export default function AddFamilyScreen() {
         <BirthDateInput label={t("family.birth")} value={form.birth} onChange={set("birth")} error={errors.birthDate} />
 
         <View className="gap-3 pt-2">
-          <Button title={t("family.save")} onPress={submit} />
+          <Button title={t("family.save")} onPress={submit} loading={pending} />
           <Button variant="outline" title={t("common.cancel")} onPress={close} />
         </View>
       </Screen>

@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { useApp } from "@/lib/store";
-import { GENDER_OF, memberSchema, toISO, validate } from "./schema";
+import { EMPTY_BIRTH, birthToISO, validate } from "@/lib/person-schema";
+import { useAction } from "@/lib/query";
+import { toast } from "@/lib/toast";
+import { GENDER_OF, memberSchema } from "./schema";
 
-const EMPTY = { name: "", relation: null, gender: null, birth: { day: "", month: "", year: "" } };
+const EMPTY = { name: "", relation: null, gender: null, birth: EMPTY_BIRTH };
 
 export function useAddFamily() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { addFamilyMember } = useApp();
+  const { run, pending } = useAction();
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
 
@@ -19,20 +21,25 @@ export function useAddFamily() {
   };
 
   const needsGender = form.relation === "other";
-  const gender = GENDER_OF[form.relation] ?? form.gender;
 
   const submit = () => {
     const { data, errors: found } = validate(memberSchema(), {
       name: form.name,
       relation: form.relation,
-      gender,
-      birthDate: toISO(form.birth),
+      gender: GENDER_OF[form.relation] ?? form.gender,
+      birthDate: birthToISO(form.birth),
     });
     if (!data) return setErrors(found);
-    const result = addFamilyMember(data);
-    if (result.error) return setErrors({ name: t(`family.errors.${result.error}`) });
-    router.back();
+    run({
+      path: "patient/family",
+      body: data,
+      silent: true,
+      done: () => {
+        toast.success(t("family.addedToast"));
+        router.back();
+      },
+    });
   };
 
-  return { form, errors, set, needsGender, submit, close: () => router.back() };
+  return { form, errors, set, needsGender, pending, submit, close: () => router.back() };
 }

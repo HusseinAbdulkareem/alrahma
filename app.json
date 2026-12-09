@@ -33,7 +33,9 @@
           "imageWidth": 180,
           "backgroundColor": "#F6F9FD"
         }
-      ]
+      ],
+      "expo-web-browser",
+      "expo-sharing"
     ],
     "extra": {
       "router": {

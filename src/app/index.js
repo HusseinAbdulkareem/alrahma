@@ -1,8 +1,7 @@
 import { Redirect } from "expo-router";
-import { useApp } from "@/lib/store";
+import { useSession } from "@/lib/session";
 
 export default function Index() {
-  const { signedIn, role } = useApp();
-  if (!signedIn) return <Redirect href="/login" />;
-  return <Redirect href={role === "doctor" ? "/(doctor)" : "/(tabs)"} />;
+  const { token } = useSession();
+  return <Redirect href={token ? "/(tabs)" : "/login"} />;
 }

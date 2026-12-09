@@ -20,7 +20,13 @@
     "time": "Time",
     "price": "Price",
     "none": "None",
-    "all": "All"
+    "all": "All",
+    "yearsOld_zero": "under 1 yr",
+    "yearsOld_one": "1 yr",
+    "yearsOld_other": "{{count}} yrs",
+    "retry": "Try again",
+    "hours_one": "1 hour",
+    "hours_other": "{{count}} hours"
   },
   "gender": {
     "male": "Male",
@@ -48,7 +54,9 @@
     "inConsult": "With the doctor",
     "done": "Done",
     "cancelled": "Cancelled",
-    "noShow": "No-show"
+    "noShow": "No-show",
+    "pendingPayment": "Awaiting payment",
+    "needsRebook": "Choose another time"
   },
   "login": {
     "welcome": "Welcome",
@@ -60,7 +68,6 @@
     "code": "Verification code",
     "verify": "Verify and sign in",
     "changePhone": "Change number",
-    "demoHint": "Demo version: any 4-digit code works.",
     "errors": {
       "phone": "Enter a valid Iraqi phone number (11 digits starting with 07)",
       "code": "Enter the 4-digit code"
@@ -70,7 +77,7 @@
       "subtitle": "This is your first time with this number. We need a few details to open your medical file.",
       "submit": "Create account"
     },
-    "demoDoctorHint": "Demo doctor account: 07701234567"
+    "demoCode": "Test mode, your code: {{code}}"
   },
   "home": {
     "hello": "Hello, {{name}}",
@@ -109,11 +116,16 @@
       "followUp": "Follow-up"
     },
     "paid": "Paid {{amount}}",
-    "lockedNote": "Cancelling or changing is not possible less than {{hours}} hours before the appointment",
+    "lockedNote": "Cancelling or changing is not possible less than {{hours}} before the appointment",
     "cancelTitle": "Cancel the appointment?",
     "cancelMsg": "Your appointment with {{doctor}} on {{date}} will be cancelled. Your payment is refunded when you cancel within the allowed period.",
     "keep": "Keep it",
-    "cancelledToast": "Appointment cancelled"
+    "cancelledToast": "Appointment cancelled",
+    "rescheduledTitle": "Your appointment was changed",
+    "pay": "Complete payment",
+    "payNote": "This time is held for you until {{time}}. Pay the {{amount}} deposit to confirm it.",
+    "rebookNote": "This time is no longer available. Choose another one.",
+    "doctorGone": "This doctor is not available now. Cancel and book with another doctor."
   },
   "file": {
     "title": "My medical file",
@@ -131,7 +143,10 @@
       "issued": "Issued {{date}}",
       "dose": "Dose",
       "qty": "Qty",
-      "hint": "A prescription is dispensed once, from the complex pharmacy."
+      "hint": "A prescription is dispensed at the complex pharmacy; anything not in stock can be collected later before it expires.",
+      "dispensed": "Dispensed {{date}}",
+      "partial": "Partly dispensed · rest until {{date}}",
+      "given": "Dispensed"
     },
     "lab": {
       "pending": "In progress",
@@ -143,7 +158,8 @@
       "low": "Low",
       "attachment": "Attached file",
       "pendingMsg": "The result will appear here once the lab confirms it, and you will get a notification.",
-      "requestedAt": "Requested {{date}}"
+      "requestedAt": "Requested {{date}}",
+      "open": "Open file"
     }
   },
   "account": {
@@ -154,7 +170,7 @@
     "settings": "Settings",
     "language": "Language",
     "notifications": "Notifications",
-    "notificationsDesc": "Appointment reminders, results and queue",
+    "notificationsDesc": "Show instant alerts while using the app",
     "contact": "Contact the complex",
     "location": "Holy Karbala",
     "logout": "Sign out",
@@ -168,21 +184,17 @@
     "deleteAccount": "Delete account",
     "deleteTitle": "Delete your account?",
     "deleteMsg": "Your account will be deleted from the app. Your medical file stays safe at the clinic and is never erased.",
-    "deleteConfirm": "Delete account"
+    "deleteConfirm": "Delete account",
+    "removedToast": "Removed"
   },
   "notifications": {
     "title": "Notifications",
     "empty": "No notifications",
-    "items": {
-      "reminder": "Reminder: your appointment with {{doctor}} is today at {{time}}",
-      "result": "Your {{test}} result is ready",
-      "queue": "Your turn is getting close at {{doctor}}",
-      "changed": "Your appointment with {{doctor}} was changed"
-    },
     "ago": {
+      "now": "Just now",
       "min": "{{n}} min ago",
       "hour": "{{n}} h ago",
-      "day": "Yesterday"
+      "day": "{{n}} d ago"
     }
   },
   "booking": {
@@ -212,13 +224,14 @@
     "payOnlineDesc": "Booking is confirmed right away",
     "payClinic": "I will pay at the complex",
     "payClinicDesc": "The slot is held and you pay the deposit on arrival",
-    "policy": "You can cancel at least {{hours}} hours before the appointment for a refund. No-shows are recorded.",
+    "policy": "You can cancel at least {{hours}} before the appointment for a refund. No-shows are recorded.",
     "blocked": "Because of repeated no-shows, the deposit must be paid online to confirm the booking.",
     "confirm": "Confirm booking",
     "doneTitle": "Your appointment is booked",
-    "doneDesc": "We will remind you before the appointment. When you arrive, check in at reception.",
+    "doneDesc": "When you arrive, check in at reception.",
     "backHome": "Back to home",
-    "viewAppointments": "View my appointments"
+    "viewAppointments": "View my appointments",
+    "slotGone": "This time was just taken. Go back and choose another."
   },
   "family": {
     "title": "Add a family member",
@@ -238,70 +251,16 @@
       "gender": "Choose the gender",
       "birth": "Enter a valid date of birth",
       "duplicate": "This person is already registered at the clinic. Ask reception to link their file to your account."
-    }
+    },
+    "addedToast": "Member added"
   },
-  "doctor": {
-    "tabs": {
-      "today": "Today",
-      "patients": "My patients"
-    },
-    "hello": "Hello, {{name}}",
-    "queueSubtitle": "Today's queue",
-    "stats": {
-      "waiting": "Waiting",
-      "inConsult": "In consult",
-      "done": "Seen"
-    },
-    "empty": "No patients today",
-    "emptyDesc": "Patients appear here once booked or arrived at the clinic.",
-    "status": {
-      "booked": "Not arrived",
-      "waiting": "Waiting",
-      "inConsult": "In consult",
-      "done": "Done"
-    },
-    "arrivedAt": "Arrived at {{time}}",
-    "appointmentAt": "Appointment {{time}}",
-    "start": "Start consult",
-    "continue": "Continue consult",
-    "finishFirst": "Finish the current consult first",
-    "consult": {
-      "history": "Previous visits",
-      "noHistory": "No previous visits",
-      "exam": "Examination",
-      "complaint": "Complaint",
-      "diagnosis": "Diagnosis",
-      "notes": "Internal notes (hidden from the patient)",
-      "prescription": "Prescription",
-      "drugName": "Drug name",
-      "dose": "Dose",
-      "qty": "Quantity",
-      "addDrug": "Add drug",
-      "removeDrug": "Remove drug",
-      "tests": "Order lab tests",
-      "finish": "Finish consult",
-      "later": "Later",
-      "savedTitle": "{{patient}} was seen",
-      "toPharmacy": "Prescription ({{count}} drugs) sent to the pharmacy",
-      "toLab": "{{count}} test(s) sent to the lab",
-      "errors": {
-        "diagnosis": "Enter the diagnosis",
-        "drugName": "Enter the drug name",
-        "qty": "Enter the quantity (whole number)"
-      }
-    },
-    "patients": {
-      "title": "My patients",
-      "count": "{{count}} patients",
-      "search": "Search by name or phone",
-      "empty": "No results",
-      "lastVisit": "Last visit {{date}}",
-      "noVisit": "Not seen yet"
-    },
-    "file": {
-      "rxNo": "Prescription #{{id}}",
-      "dispensed": "Dispensed",
-      "notDispensed": "Not dispensed"
-    }
+  "errors": {
+    "network": "Cannot reach the server",
+    "unknown": "Something went wrong, try again"
+  },
+  "offline": {
+    "title": "No internet connection",
+    "desc": "Check your network connection.",
+    "back": "Back online"
   }
 }

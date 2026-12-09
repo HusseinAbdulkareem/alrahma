@@ -3,10 +3,10 @@ import { useTranslation } from "react-i18next";
 import { CheckCircle2, Clock, Hourglass, Stethoscope } from "lucide-react-native";
 import Text from "@/components/ui/Text";
 
-export default function QueueBanner({ info }) {
+export default function QueueBanner({ status, queue: info }) {
   const { t } = useTranslation();
 
-  if (info.kind === "waiting") {
+  if (status === "waiting" && info) {
     const ahead =
       info.ahead === 0
         ? t("home.queue.next")
@@ -23,13 +23,13 @@ export default function QueueBanner({ info }) {
         </View>
         <Text className="text-[15px] leading-6 text-warning">
           {ahead}
-          {info.waitMin > 0 ? ` · ${t("home.queue.waitApprox", { min: info.waitMin })}` : ""}
+          {info.waitMinutes > 0 ? ` · ${t("home.queue.waitApprox", { min: info.waitMinutes })}` : ""}
         </Text>
       </View>
     );
   }
 
-  if (info.kind === "inConsult") {
+  if (status === "inConsult") {
     return (
       <View className="flex-row items-center gap-2 rounded-xl bg-secondary p-3">
         <Stethoscope size={20} color="#FFFFFF" />
@@ -40,7 +40,7 @@ export default function QueueBanner({ info }) {
     );
   }
 
-  if (info.kind === "done") {
+  if (status === "done") {
     return (
       <View className="flex-row items-center gap-2 rounded-xl bg-success/10 p-3">
         <CheckCircle2 size={20} color="#116940" />
@@ -50,6 +50,8 @@ export default function QueueBanner({ info }) {
       </View>
     );
   }
+
+  if (status !== "booked") return null;
 
   return (
     <View className="flex-row items-start gap-2 rounded-xl bg-primary/10 p-3">

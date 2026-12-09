@@ -10,9 +10,11 @@ import Button from "@/components/ui/Button";
 import Chip from "@/components/ui/Chip";
 import Avatar from "@/components/ui/Avatar";
 import Badge from "@/components/ui/Badge";
-import { policies } from "@/data";
 import { formatDate, formatDayMonth, formatIQD, formatTime, weekdayName, weekdayShort } from "@/lib/dates";
+import QueryState from "@/components/ui/QueryState";
 import { cn } from "@/lib/cn";
+import { useApi, useDoctors, useFamily, usePolicies } from "@/lib/query";
+import { useLocalSearchParams } from "expo-router";
 import { STEPS, useBooking } from "./useBooking";
 
 function Selectable({ selected, onPress, children }) {
@@ -45,11 +47,11 @@ function Row({ label, value, strong }) {
   );
 }
 
-export default function BookingScreen() {
+function BookingFlow({ family, doctors, policies, old }) {
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const b = useBooking();
+  const b = useBooking({ family, doctors, policies, old });
   const Back = I18nManager.isRTL ? ArrowRight : ArrowLeft;
   const exit = () => router.back();
 
@@ -66,10 +68,10 @@ export default function BookingScreen() {
           <Text className="text-center text-[16px] leading-7 text-muted-foreground">{t("booking.doneDesc")}</Text>
         </View>
         <Card className="w-full gap-2">
-          <Row label={t("booking.patient")} value={b.patient.name} />
-          <Row label={t("common.doctor")} value={b.doctor.name} />
-          <Row label={t("common.date")} value={`${weekdayName(b.date)} ${formatDate(b.date)}`} />
-          <Row label={t("common.time")} value={formatTime(b.time)} />
+          <Row label={t("booking.patient")} value={b.done.patientName} />
+          <Row label={t("common.doctor")} value={b.done.doctorName} />
+          <Row label={t("common.date")} value={`${weekdayName(b.done.date)} ${formatDate(b.done.date)}`} />
+          <Row label={t("common.time")} value={formatTime(b.done.time)} />
         </Card>
         <View className="w-full gap-3">
           <Button title={t("booking.viewAppointments")} onPress={() => router.replace("/appointments")} />
@@ -114,10 +116,10 @@ export default function BookingScreen() {
         {b.step === 0 &&
           b.family.map((f) => (
             <Selectable key={f.patientId} selected={b.patientId === f.patientId} onPress={() => b.pickPatient(f.patientId)}>
-              <Avatar name={f.patient.name} size={48} />
+              <Avatar name={f.name} size={48} />
               <View className="flex-1">
                 <Text weight="bold" className="text-[18px] leading-7">
-                  {f.patient.name}
+                  {f.name}
                 </Text>
                 <Text className="text-[14px] text-muted-foreground">{t(`relation.${f.relation}`)}</Text>
               </View>
@@ -142,7 +144,9 @@ export default function BookingScreen() {
 
         {b.step === 2 && (
           <View className="gap-5">
-            {b.days.length === 0 ? (
+            {b.availability.isPending ? (
+              <QueryState queries={b.availability}>{() => null}</QueryState>
+            ) : b.days.length === 0 ? (
               <Text className="text-center text-[16px] text-muted-foreground">{t("booking.noDays")}</Text>
             ) : (
               <>
@@ -209,10 +213,11 @@ export default function BookingScreen() {
               <Row label={t("booking.type")} value={t(`appointments.visitType.${b.visitType}`)} />
               <View className="my-1 h-px bg-border" />
               <Row label={t("booking.total")} value={formatIQD(b.doctor.consultationFee)} />
-              <Row label={t("booking.deposit")} value={formatIQD(policies.depositAmount)} strong />
+              <Row label={t("booking.deposit")} value={formatIQD(b.depositAmount)} strong />
               <Text className="text-[13px] text-muted-foreground">{t("booking.rest")}</Text>
             </Card>
 
+            {b.hasDeposit ? (
             <View className="gap-3">
               <Selectable selected={b.payMode === "online"} onPress={() => b.setPayMode("online")}>
                 <CreditCard size={26} color="#1F4FB7" />
@@ -237,7 +242,8 @@ export default function BookingScreen() {
                 <Badge tone="waiting" label={t("booking.blocked")} className="self-stretch" />
               )}
             </View>
-            <Text className="text-[14px] leading-6 text-muted-foreground">{t("booking.policy", { hours: policies.cancelWindowHours })}</Text>
+            ) : null}
+            <Text className="text-[14px] leading-6 text-muted-foreground">{t("booking.policy", { hours: t("common.hours", { count: b.cancelWindowHours }) })}</Text>
           </View>
         )}
       </ScrollView>
@@ -246,9 +252,25 @@ export default function BookingScreen() {
         {b.step < STEPS.length - 1 ? (
           <Button title={t("common.next")} onPress={b.next} disabled={!b.canNext} />
         ) : (
-          <Button title={t("booking.confirm")} onPress={b.confirm} />
+          <Button title={t("booking.confirm")} onPress={b.confirm} loading={b.pending} />
         )}
       </View>
     </View>
+  );
+}
+
+export default function BookingScreen() {
+  const { reschedule } = useLocalSearchParams();
+  const family = useFamily();
+  const doctors = useDoctors();
+  const policies = useApi("policies");
+  const appointments = useApi("patient/appointments");
+  const queries = [family, doctors, policies, ...(reschedule ? [appointments] : [])];
+  const old = reschedule ? appointments.data?.find((a) => String(a.id) === String(reschedule)) : null;
+
+  return (
+    <QueryState queries={queries}>
+      {() => <BookingFlow family={family.data} doctors={doctors.data} policies={policies.data} old={old} />}
+    </QueryState>
   );
 }

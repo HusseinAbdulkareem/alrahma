@@ -8,7 +8,9 @@ import Section from "@/components/ui/Section";
 import Avatar from "@/components/ui/Avatar";
 import Button from "@/components/ui/Button";
 import Segmented from "@/components/ui/Segmented";
-import { ageOf, doctors } from "@/data";
+import QueryState from "@/components/ui/QueryState";
+import { CLINIC_PHONE } from "@/lib/clinic";
+import { ageOf } from "@/lib/dates";
 import { useAccount } from "./useAccount";
 
 function Row({ icon, title, subtitle, children, onPress }) {
@@ -28,11 +30,14 @@ function Row({ icon, title, subtitle, children, onPress }) {
 
 export default function AccountScreen() {
   const { t } = useTranslation();
-  const { lang, selectLanguage, notifyOn, setNotifyOn, logout, holder, family, addMember, confirmRemove, confirmDelete } = useAccount();
-  const clinicPhone = doctors[0].phone;
+  const { query, lang, selectLanguage, notifyOn, setNotifyOn, logout, holder, family, addMember, confirmRemove, confirmDelete } = useAccount();
+  const clinicPhone = CLINIC_PHONE;
 
   return (
     <Screen title={t("account.title")}>
+      <QueryState queries={query}>
+        {() => (
+          <>
       <Card className="flex-row items-center gap-4">
         <Avatar name={holder.name} size={64} />
         <View className="flex-1">
@@ -49,13 +54,13 @@ export default function AccountScreen() {
         <Text className="-mt-2 text-[14px] leading-6 text-muted-foreground">{t("account.familyDesc")}</Text>
         {family.map((f) => (
           <Card key={f.patientId} className="flex-row items-center gap-3">
-            <Avatar name={f.patient.name} size={44} />
+            <Avatar name={f.name} size={44} />
             <View className="flex-1">
               <Text weight="medium" className="text-[17px] leading-7">
-                {f.patient.name}
+                {f.name}
               </Text>
               <Text className="text-[14px] text-muted-foreground">
-                {t(`relation.${f.relation}`)} · {t(`gender.${f.patient.gender}`)} · {t("common.yearsOld", { age: ageOf(f.patient) })}
+                {t(`relation.${f.relation}`)} · {t(`gender.${f.gender}`)} · {t("common.yearsOld", { age: ageOf(f.birthDate) })}
               </Text>
             </View>
             {f.relation !== "self" ? (
@@ -73,6 +78,9 @@ export default function AccountScreen() {
         ))}
         <Button variant="soft" icon={<UserPlus size={20} color="#1F4FB7" />} title={t("account.addMember")} onPress={addMember} />
       </Section>
+          </>
+        )}
+      </QueryState>
 
       <Section title={t("account.settings")}>
         <Card className="gap-3">

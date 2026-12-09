@@ -10,6 +10,7 @@ import Badge from "@/components/ui/Badge";
 import Chevron from "@/components/ui/Chevron";
 import EmptyState from "@/components/ui/EmptyState";
 import AppointmentCard from "@/components/domain/AppointmentCard";
+import QueryState from "@/components/ui/QueryState";
 import { formatDate } from "@/lib/dates";
 import { useHome } from "./useHome";
 
@@ -29,7 +30,7 @@ function BellButton({ unread, onPress }) {
 export default function HomeScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { name, todayList, next, results, appointments, tickets, unread, patientById } = useHome();
+  const { query, name, todayList, next, results, relationOf, unread } = useHome();
 
   return (
     <Screen
@@ -54,19 +55,22 @@ export default function HomeScreen() {
         <Chevron color="#FFFFFF" />
       </Pressable>
 
+      <QueryState queries={query}>
+        {() => (
+          <>
       <Section title={t("home.todayTitle")}>
         {todayList.length === 0 ? (
           <Card>
             <Text className="text-center text-[16px] text-muted-foreground">{t("home.noToday")}</Text>
           </Card>
         ) : (
-          todayList.map((a) => <AppointmentCard key={a.id} appt={a} appointments={appointments} tickets={tickets} />)
+          todayList.map((a) => <AppointmentCard key={a.id} appt={a} relation={relationOf(a.patientId)} />)
         )}
       </Section>
 
       <Section title={t("home.upcomingTitle")} action={next ? t("common.viewAll") : null} onAction={() => router.push("/appointments")}>
         {next ? (
-          <AppointmentCard appt={next} appointments={appointments} tickets={tickets} />
+          <AppointmentCard appt={next} relation={relationOf(next.patientId)} />
         ) : (
           <EmptyState title={t("home.noUpcoming")} />
         )}
@@ -79,16 +83,16 @@ export default function HomeScreen() {
           </Card>
         ) : (
           results.map((l) => (
-            <Card key={l.id} onPress={() => router.push(`/lab/${l.id}`)} className="flex-row items-center gap-3">
+            <Card key={l.id} onPress={() => router.push(`/lab/${l.patient.patientId}/${l.id}`)} className="flex-row items-center gap-3">
               <View className="size-12 items-center justify-center rounded-xl bg-success/10">
                 <FlaskConical size={24} color="#116940" />
               </View>
               <View className="flex-1 gap-0.5">
                 <Text weight="bold" className="text-[17px] leading-7">
-                  {l.test.name}
+                  {l.testName}
                 </Text>
                 <Text className="text-[14px] leading-6 text-muted-foreground">
-                  {patientById(l.patientId).name} · {formatDate(l.requestedAt)}
+                  {l.patientName} · {formatDate(l.requestedAt)}
                 </Text>
               </View>
               <Badge tone="success" label={t("file.lab.ready")} />
@@ -97,6 +101,9 @@ export default function HomeScreen() {
           ))
         )}
       </Section>
+          </>
+        )}
+      </QueryState>
     </Screen>
   );
 }

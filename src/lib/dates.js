@@ -13,8 +13,6 @@ const WEEKDAYS_SHORT = {
   en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
 };
 
-export const DAY_CODES = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
-
 const lang = () => (i18n.language === "en" ? "en" : "ar");
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -28,11 +26,6 @@ export const addDays = (iso, n) => {
   d.setDate(d.getDate() + n);
   return toISO(d);
 };
-
-export const dayCodeOf = (iso) => DAY_CODES[parseISO(iso).getDay()];
-
-export const toMinutes = (hhmm) => +hhmm.slice(0, 2) * 60 + +hhmm.slice(3, 5);
-export const fromMinutes = (m) => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
 
 export function formatDate(iso) {
   const d = parseISO(iso.slice(0, 10));
@@ -57,3 +50,19 @@ export function formatTime(hhmm) {
 
 export const formatIQD = (n) =>
   `${Number(n).toLocaleString("en-US")} ${i18n.t("currency")}`;
+
+export const today = () => toISO(new Date());
+
+export function ageOf(birthDate) {
+  const [y, m, d] = birthDate.split("-").map(Number);
+  const [ty, tm, td] = today().split("-").map(Number);
+  return ty - y - (tm < m || (tm === m && td < d) ? 1 : 0);
+}
+
+export function timeAgo(at) {
+  const minutes = Math.max(0, Math.round((Date.now() - new Date(at).getTime()) / 60000));
+  if (minutes < 1) return i18n.t("notifications.ago.now");
+  if (minutes < 60) return i18n.t("notifications.ago.min", { n: minutes });
+  if (minutes < 1440) return i18n.t("notifications.ago.hour", { n: Math.round(minutes / 60) });
+  return i18n.t("notifications.ago.day", { n: Math.round(minutes / 1440) });
+}

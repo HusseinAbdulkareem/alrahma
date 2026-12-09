@@ -1,20 +1,19 @@
 import { ScrollView } from "react-native";
 import { useTranslation } from "react-i18next";
 import Chip from "@/components/ui/Chip";
-import { useApp } from "@/lib/store";
+import { useFamily } from "@/lib/query";
 
-export default function PersonChips({ value, onChange, withAll = false }) {
+export default function PersonChips({ value, onChange }) {
   const { t } = useTranslation();
-  const { family } = useApp();
+  const family = useFamily().data ?? [];
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
-      {withAll ? <Chip label={t("common.all")} selected={value === null} onPress={() => onChange(null)} /> : null}
-      {family.map((f) => (
+      {family.map((member) => (
         <Chip
-          key={f.patientId}
-          label={f.relation === "self" ? t("relation.self") : f.patient.name.split(" ")[0]}
-          selected={value === f.patientId}
-          onPress={() => onChange(f.patientId)}
+          key={member.patientId}
+          label={member.relation === "self" ? t("relation.self") : member.name.split(" ")[0]}
+          selected={value === member.patientId}
+          onPress={() => onChange(member.patientId)}
         />
       ))}
     </ScrollView>

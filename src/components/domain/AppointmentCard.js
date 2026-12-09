@@ -1,37 +1,32 @@
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
-import { CalendarDays, Clock, Lock } from "lucide-react-native";
+import { CalendarDays, Clock, CreditCard, Lock, TriangleAlert } from "lucide-react-native";
 import Text from "@/components/ui/Text";
 import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Avatar from "@/components/ui/Avatar";
 import QueueBanner from "@/components/domain/QueueBanner";
-import { TODAY, doctorById, policies } from "@/data";
-import { useApp } from "@/lib/store";
-import { formatDate, formatIQD, formatTime, weekdayName } from "@/lib/dates";
-import { canModify, displayStatus, queueInfo } from "@/lib/appointments";
+import { formatDate, formatIQD, formatTime, today, weekdayName } from "@/lib/dates";
 
-export default function AppointmentCard({ appt, appointments, tickets, withActions = false, onCancel, onReschedule }) {
+const QUEUE = ["booked", "waiting", "inConsult", "done"];
+
+export default function AppointmentCard({ appt, relation, actions }) {
   const { t } = useTranslation();
-  const { family, patientById } = useApp();
-  const doctor = doctorById(appt.doctorId);
-  const patient = patientById(appt.patientId);
-  const relation = family.find((f) => f.patientId === appt.patientId)?.relation;
-  const status = displayStatus(appt, tickets);
-  const isToday = appt.date === TODAY;
-  const showQueue = isToday && status !== "cancelled" && status !== "noShow";
-  const modifiable = canModify(appt, tickets);
+  const { status } = appt;
+  const isToday = appt.date === today();
+  const pending = status === "pendingPayment";
+  const rebook = status === "needsRebook";
 
   return (
     <Card className="gap-3">
       <View className="flex-row items-center gap-3">
-        <Avatar name={doctor.name.replace("د. ", "")} size={48} />
+        <Avatar name={appt.doctorName.replace("د. ", "")} size={48} />
         <View className="flex-1">
           <Text weight="bold" className="text-[18px] leading-7" numberOfLines={1}>
-            {doctor.name}
+            {appt.doctorName}
           </Text>
-          <Text className="text-[15px] leading-6 text-muted-foreground">{doctor.specialty}</Text>
+          <Text className="text-[15px] leading-6 text-muted-foreground">{appt.specialty}</Text>
         </View>
         <Badge tone={status} label={t(`status.${status}`)} />
       </View>
@@ -55,7 +50,7 @@ export default function AppointmentCard({ appt, appointments, tickets, withActio
 
       <View className="flex-row items-center justify-between">
         <Text className="text-[15px] text-muted-foreground">
-          {patient.name}
+          {appt.patientName}
           {relation && relation !== "self" ? ` · ${t(`relation.${relation}`)}` : ""}
         </Text>
         {appt.paid > 0 && status !== "cancelled" ? (
@@ -63,19 +58,51 @@ export default function AppointmentCard({ appt, appointments, tickets, withActio
         ) : null}
       </View>
 
-      {showQueue ? <QueueBanner info={queueInfo(appt, appointments, tickets)} /> : null}
+      {isToday && QUEUE.includes(status) ? <QueueBanner status={status} queue={appt.queue} /> : null}
 
-      {withActions && status === "booked" ? (
-        modifiable ? (
+      {pending ? (
+        <View className="rounded-xl bg-warning/10 p-3">
+          <Text className="text-[14px] leading-6 text-warning">
+            {t("appointments.payNote", { amount: formatIQD(appt.amount), time: formatTime(appt.expiresAt.slice(11)) })}
+          </Text>
+        </View>
+      ) : null}
+
+      {rebook ? (
+        <View className="flex-row items-start gap-2 rounded-xl bg-warning/10 p-3">
+          <TriangleAlert size={16} color="#7F4605" />
+          <Text className="flex-1 text-[14px] leading-6 text-warning">
+            {t(actions?.doctorGone ? "appointments.doctorGone" : "appointments.rebookNote")}
+          </Text>
+        </View>
+      ) : null}
+
+      {actions && pending ? (
+        <View className="flex-row gap-3">
+          <Button className="flex-1" size="md" icon={<CreditCard size={18} color="#FFFFFF" />} title={t("appointments.pay")} onPress={() => actions.onPay(appt)} />
+          <Button className="flex-1" size="md" variant="danger" title={t("appointments.cancel")} onPress={() => actions.onCancel(appt)} />
+        </View>
+      ) : null}
+
+      {actions && (status === "booked" || rebook) ? (
+        appt.canModify ? (
           <View className="flex-row gap-3">
-            <Button className="flex-1" size="md" variant="outline" title={t("appointments.reschedule")} onPress={() => onReschedule(appt)} />
-            <Button className="flex-1" size="md" variant="danger" title={t("appointments.cancel")} onPress={() => onCancel(appt)} />
+            {rebook && actions.doctorGone ? null : (
+              <Button
+                className="flex-1"
+                size="md"
+                variant={rebook ? "primary" : "outline"}
+                title={t("appointments.reschedule")}
+                onPress={() => actions.onReschedule(appt)}
+              />
+            )}
+            <Button className="flex-1" size="md" variant="danger" title={t("appointments.cancel")} onPress={() => actions.onCancel(appt)} />
           </View>
         ) : (
           <View className="flex-row items-start gap-2 rounded-xl bg-muted p-3">
             <Lock size={16} color="#5A6A8C" />
             <Text className="flex-1 text-[14px] leading-6 text-muted-foreground">
-              {t("appointments.lockedNote", { hours: policies.cancelWindowHours })}
+              {t("appointments.lockedNote", { hours: t("common.hours", { count: actions.cancelWindowHours }) })}
             </Text>
           </View>
         )

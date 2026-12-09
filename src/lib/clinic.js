@@ -1,0 +1,1 @@
+export const CLINIC_PHONE = process.env.EXPO_PUBLIC_CLINIC_PHONE || "07711112222";

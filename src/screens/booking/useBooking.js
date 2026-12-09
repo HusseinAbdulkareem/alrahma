@@ -1,94 +1,96 @@
-import { useMemo, useState } from "react";
-import { useLocalSearchParams } from "expo-router";
-import { doctorById, doctors, policies } from "@/data";
-import { availableDays, slotsFor, visitTypeFor } from "@/lib/appointments";
-import { useApp } from "@/lib/store";
+import { useState } from "react";
+import { useRouter } from "expo-router";
+import { pay } from "@/lib/payment";
+import { useAction, useApi } from "@/lib/query";
 
 export const STEPS = ["who", "doctor", "when", "review"];
 
-export function useBooking() {
-  const { reschedule } = useLocalSearchParams();
-  const { appointments, addAppointment, cancelAppointment, family, holder, patientById } = useApp();
-  const old = reschedule ? appointments.find((a) => String(a.id) === String(reschedule)) : null;
-
+export function useBooking({ family, doctors, policies, old }) {
+  const router = useRouter();
+  const { run, pending } = useAction();
+  const holder = family.find((p) => p.relation === "self") ?? family[0];
   const [step, setStep] = useState(old ? 2 : 0);
-  const [patientId, setPatientId] = useState(old?.patientId ?? holder.id);
+  const [patientId, setPatientId] = useState(old?.patientId ?? holder.patientId);
   const [doctorId, setDoctorId] = useState(old?.doctorId ?? null);
   const [date, setDate] = useState(null);
   const [time, setTime] = useState(null);
   const [payMode, setPayMode] = useState("online");
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(null);
 
-  const doctor = doctorId ? doctorById(doctorId) : null;
-  const patient = patientById(patientId);
-  const visitType = doctor ? visitTypeFor(patientId, doctorId) : "new";
+  const patient = family.find((p) => p.patientId === patientId);
+  const doctor = doctors.find((d) => d.id === doctorId);
+
+  const availability = useApi(
+    `patient/doctors/${doctorId}/availability`,
+    { patientId, appointmentId: old?.id },
+    { enabled: !!doctorId && !done },
+  );
+  const days = availability.data?.days ?? [];
+  const slots = days.find((d) => d.date === date)?.slots ?? [];
+  const freeTime = slots.includes(time) ? time : null;
+
   const mustPayOnline = patient.noShowCount >= policies.noShowLimit;
+  const hasDeposit = policies.depositAmount > 0;
+  const effectivePay = mustPayOnline ? "online" : hasDeposit ? payMode : "clinic";
 
-  const others = useMemo(() => appointments.filter((a) => a.id !== old?.id), [appointments, old]);
-  const days = useMemo(
-    () => (doctor ? availableDays({ doctor, visitType, appointments: others }) : []),
-    [doctor, visitType, others],
-  );
-  const slots = useMemo(
-    () => (doctor && date ? slotsFor({ doctor, date, visitType, appointments: others }) : []),
-    [doctor, date, visitType, others],
-  );
-
-  const canNext =
-    (step === 0 && !!patientId) ||
-    (step === 1 && !!doctorId) ||
-    (step === 2 && !!date && !!time) ||
-    step === 3;
-
-  const pickDoctor = (id) => {
-    setDoctorId(id);
+  const resetTime = () => {
     setDate(null);
     setTime(null);
   };
-  const pickPatient = (id) => {
-    setPatientId(id);
-    setDate(null);
-    setTime(null);
-  };
-  const pickDate = (d) => {
-    setDate(d);
-    setTime(null);
-  };
 
-  const next = () => setStep((s) => Math.min(s + 1, STEPS.length - 1));
-  const prev = () => setStep((s) => Math.max(s - 1, 0));
-
-  const effectivePay = mustPayOnline ? "online" : payMode;
-  const confirm = () => {
-    const paid = old ? old.paid : effectivePay === "online" ? policies.depositAmount : 0;
-    if (old) cancelAppointment(old.id);
-    addAppointment({ patientId, doctorId, date, time, visitType, paid });
-    setDone(true);
-  };
+  const confirm = () =>
+    run(
+      old
+        ? { method: "PATCH", path: `patient/appointments/${old.id}`, body: { date, time }, done: setDone }
+        : {
+            path: "patient/appointments",
+            body: { patientId, doctorId, date, time, payMode: effectivePay },
+            done: async (appointment) => {
+              if (!appointment.paymentUrl) return setDone(appointment);
+              await pay(appointment.paymentUrl);
+              router.replace("/appointments");
+            },
+          },
+    );
 
   return {
     isReschedule: !!old,
     step,
-    next,
-    prev,
-    canNext,
-    patientId,
-    pickPatient,
+    next: () => setStep((s) => Math.min(s + 1, STEPS.length - 1)),
+    prev: () => setStep((s) => Math.max(s - 1, 0)),
+    canNext: (step === 0 && !!patientId) || (step === 1 && !!doctor) || (step === 2 && !!freeTime) || step === 3,
     patient,
+    patientId,
+    pickPatient: (id) => {
+      setPatientId(id);
+      resetTime();
+    },
     family,
     doctors,
     doctor,
-    pickDoctor,
-    visitType,
+    doctorId,
+    pickDoctor: (id) => {
+      setDoctorId(id);
+      resetTime();
+    },
+    availability,
+    visitType: availability.data?.visitType ?? "new",
     days,
     date,
-    pickDate,
+    pickDate: (value) => {
+      setDate(value);
+      setTime(null);
+    },
     slots,
     time,
     setTime,
     payMode: effectivePay,
     setPayMode,
     mustPayOnline,
+    hasDeposit,
+    depositAmount: policies.depositAmount,
+    cancelWindowHours: policies.cancelWindowHours,
+    pending,
     confirm,
     done,
   };

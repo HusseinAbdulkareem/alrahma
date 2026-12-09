@@ -28,8 +28,8 @@ export default function Button({
       disabled={off}
       accessibilityRole="button"
       className={cn(
-        "flex-row items-center justify-center gap-2 rounded-xl px-5 active:opacity-80",
-        size === "lg" ? "h-[52px]" : "h-10",
+        "flex-row items-center justify-center gap-2 rounded-xl active:opacity-80",
+        size === "lg" ? "h-[52px] px-5" : "h-10 px-3",
         v.box,
         off && "opacity-50",
         className,
@@ -40,7 +40,7 @@ export default function Button({
       ) : (
         <>
           {icon ? <View>{icon}</View> : null}
-          <Text weight="bold" className={cn(size === "lg" ? "text-[17px]" : "text-[15px]", v.text)}>
+          <Text weight="bold" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} className={cn(size === "lg" ? "text-[17px]" : "text-[15px]", v.text)}>
             {title}
           </Text>
         </>

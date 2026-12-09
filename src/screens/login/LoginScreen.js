@@ -49,11 +49,7 @@ export default function LoginScreen() {
                   style={ltrInput}
                   error={l.error}
                 />
-                <Button title={t("login.sendCode")} onPress={l.sendCode} />
-                <View className="flex-row items-center justify-center gap-2">
-                  <ShieldCheck size={16} color="#5A6A8C" />
-                  <Text className="text-[14px] text-muted-foreground">{t("login.demoDoctorHint")}</Text>
-                </View>
+                <Button title={t("login.sendCode")} onPress={l.sendCode} loading={l.pending} />
               </>
             ) : null}
 
@@ -72,12 +68,14 @@ export default function LoginScreen() {
                   style={{ ...ltrInput, textAlign: "center", fontSize: 24 }}
                   error={l.error}
                 />
-                <Button title={t("login.verify")} onPress={l.verify} />
+                <Button title={t("login.verify")} onPress={l.verify} loading={l.pending} />
                 <Button variant="ghost" title={t("login.changePhone")} onPress={l.changePhone} />
-                <View className="flex-row items-center justify-center gap-2">
-                  <ShieldCheck size={16} color="#5A6A8C" />
-                  <Text className="text-[14px] text-muted-foreground">{t("login.demoHint")}</Text>
-                </View>
+                {l.debugCode ? (
+                  <View className="flex-row items-center justify-center gap-2">
+                    <ShieldCheck size={16} color="#5A6A8C" />
+                    <Text className="text-[14px] text-muted-foreground">{t("login.demoCode", { code: l.debugCode })}</Text>
+                  </View>
+                ) : null}
               </>
             ) : null}
 
@@ -102,7 +100,7 @@ export default function LoginScreen() {
                   {l.errors.gender ? <Text className="text-[14px] leading-6 text-destructive">{l.errors.gender}</Text> : null}
                 </View>
                 <BirthDateInput label={t("family.birth")} value={l.birth} onChange={l.setBirth} error={l.errors.birthDate} />
-                <Button title={t("login.register.submit")} onPress={l.createAccount} />
+                <Button title={t("login.register.submit")} onPress={l.createAccount} loading={l.pending} />
                 <Button variant="ghost" title={t("login.changePhone")} onPress={l.changePhone} />
               </>
             ) : null}

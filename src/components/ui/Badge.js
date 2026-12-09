@@ -9,6 +9,8 @@ const TONES = {
   done: { box: "bg-muted", text: "text-muted-foreground" },
   cancelled: { box: "bg-destructive/10", text: "text-destructive" },
   noShow: { box: "bg-destructive/10", text: "text-destructive" },
+  pendingPayment: { box: "bg-warning/15", text: "text-warning" },
+  needsRebook: { box: "bg-warning/15", text: "text-warning" },
   success: { box: "bg-success/15", text: "text-success" },
   danger: { box: "bg-destructive/10", text: "text-destructive" },
   neutral: { box: "bg-muted", text: "text-muted-foreground" },

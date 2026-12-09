@@ -1,34 +1,29 @@
-import { useMemo, useState } from "react";
-import { doctorById, policies, serviceById } from "@/data";
-import { addDays } from "@/lib/dates";
-import { useApp } from "@/lib/store";
+import { useState } from "react";
+import { useRouter } from "expo-router";
+import { useApi, useFamily } from "@/lib/query";
 
 export function useFile() {
-  const { holder, patientById, visits, prescriptions, labRequests } = useApp();
-  const [patientId, setPatientId] = useState(holder.id);
+  const router = useRouter();
+  const familyQuery = useFamily();
+  const family = familyQuery.data ?? [];
+  const [selected, setSelected] = useState(null);
   const [tab, setTab] = useState("visits");
 
-  const data = useMemo(() => {
-    const sortDesc = (a, b) => (b.date ?? b.issuedAt ?? b.requestedAt).localeCompare(a.date ?? a.issuedAt ?? a.requestedAt);
-    return {
-      visits: visits
-        .filter((v) => v.patientId === patientId)
-        .sort(sortDesc)
-        .map((v) => ({ id: v.id, date: v.date, diagnosis: v.diagnosis, doctor: doctorById(v.doctorId).name })),
-      prescriptions: prescriptions
-        .filter((p) => p.patientId === patientId)
-        .sort(sortDesc)
-        .map((p) => ({
-          ...p,
-          doctor: doctorById(p.doctorId).name,
-          validUntil: addDays(p.issuedAt.slice(0, 10), policies.prescriptionValidityDays),
-        })),
-      labs: labRequests
-        .filter((l) => l.patientId === patientId)
-        .sort(sortDesc)
-        .map((l) => ({ ...l, test: serviceById(l.serviceId), doctor: doctorById(l.doctorId).name })),
-    };
-  }, [patientId, visits, prescriptions, labRequests]);
+  const patientId = selected ?? family.find((p) => p.relation === "self")?.patientId;
+  const query = useApi(`patient/file/${patientId}`, undefined, { enabled: !!patientId });
 
-  return { patientId, setPatientId, tab, setTab, patient: patientById(patientId), ...data };
+  return {
+    familyQuery,
+    query,
+    family,
+    patient: family.find((p) => p.patientId === patientId),
+    patientId,
+    setPatientId: setSelected,
+    tab,
+    setTab,
+    visits: query.data?.visits ?? [],
+    prescriptions: query.data?.prescriptions ?? [],
+    labs: query.data?.labs ?? [],
+    openLab: (lab) => router.push(`/lab/${patientId}/${lab.id}`),
+  };
 }

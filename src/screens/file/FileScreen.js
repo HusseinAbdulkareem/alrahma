@@ -1,5 +1,4 @@
 import { View } from "react-native";
-import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { ClipboardList, FlaskConical, Pill, Stethoscope } from "lucide-react-native";
 import Screen from "@/components/ui/Screen";
@@ -10,8 +9,8 @@ import Segmented from "@/components/ui/Segmented";
 import Chevron from "@/components/ui/Chevron";
 import EmptyState from "@/components/ui/EmptyState";
 import PersonChips from "@/components/domain/PersonChips";
-import { TODAY } from "@/data";
-import { formatDate } from "@/lib/dates";
+import QueryState from "@/components/ui/QueryState";
+import { formatDate, today } from "@/lib/dates";
 import { useFile } from "./useFile";
 
 function VisitCard({ visit }) {
@@ -34,7 +33,16 @@ function VisitCard({ visit }) {
 
 function PrescriptionCard({ rx }) {
   const { t } = useTranslation();
-  const expired = rx.validUntil < TODAY;
+  const dispensed = !!rx.dispensedAt;
+  const expired = !dispensed && rx.validUntil < today();
+  const badge = dispensed
+    ? t("file.rx.dispensed", { date: formatDate(rx.dispensedAt) })
+    : expired
+      ? t("file.rx.expired")
+      : rx.partial
+        ? t("file.rx.partial", { date: formatDate(rx.validUntil) })
+        : t("file.rx.valid", { date: formatDate(rx.validUntil) });
+  const tone = dispensed ? "done" : expired ? "danger" : rx.partial ? "waiting" : "success";
   return (
     <Card className="gap-3">
       <View className="flex-row items-start justify-between gap-2">
@@ -44,14 +52,11 @@ function PrescriptionCard({ rx }) {
           </Text>
           <Text className="text-[14px] text-muted-foreground">{t("file.rx.issued", { date: formatDate(rx.issuedAt) })}</Text>
         </View>
-        <Badge
-          tone={expired ? "danger" : "success"}
-          label={expired ? t("file.rx.expired") : t("file.rx.valid", { date: formatDate(rx.validUntil) })}
-        />
+        <Badge tone={tone} label={badge} />
       </View>
       <View className="gap-2">
-        {rx.items.map((item) => (
-          <View key={item.id} className="flex-row items-start gap-3 rounded-xl bg-muted/70 p-3">
+        {rx.items.map((item, index) => (
+          <View key={index} className="flex-row items-start gap-3 rounded-xl bg-muted/70 p-3">
             <Pill size={20} color="#1F4FB7" />
             <View className="flex-1">
               <Text weight="bold" className="text-[16px] leading-6" style={{ writingDirection: "ltr", textAlign: "left" }}>
@@ -59,6 +64,7 @@ function PrescriptionCard({ rx }) {
               </Text>
               <Text className="text-[14px] leading-6 text-muted-foreground">
                 {t("file.rx.dose")}: {item.dose} · {t("file.rx.qty")}: {item.qty}
+                {rx.partial || dispensed ? ` · ${t("file.rx.given")}: ${item.dispensedQty}` : ""}
               </Text>
             </View>
           </View>
@@ -79,7 +85,7 @@ function LabCard({ lab, onPress }) {
       </View>
       <View className="flex-1 gap-0.5">
         <Text weight="bold" className="text-[17px] leading-7">
-          {lab.test.name}
+          {lab.testName}
         </Text>
         <Text className="text-[14px] text-muted-foreground">{t("file.lab.requestedAt", { date: formatDate(lab.requestedAt) })}</Text>
         <Badge tone={ready ? "success" : "waiting"} label={ready ? t("file.lab.ready") : t("file.lab.pending")} />
@@ -91,11 +97,14 @@ function LabCard({ lab, onPress }) {
 
 export default function FileScreen() {
   const { t } = useTranslation();
-  const router = useRouter();
-  const { patientId, setPatientId, tab, setTab, visits, prescriptions, labs, patient } = useFile();
+  const { familyQuery, query, patientId, setPatientId, tab, setTab, visits, prescriptions, labs, patient, openLab } = useFile();
 
   return (
-    <Screen title={t("file.title")} subtitle={`${t("file.forWho")} ${patient.name}`}>
+    <Screen title={t("file.title")} subtitle={patient ? `${t("file.forWho")} ${patient.name}` : undefined}>
+      {!patient ? (
+        <QueryState queries={familyQuery}>{() => null}</QueryState>
+      ) : (
+        <>
       <PersonChips value={patientId} onChange={setPatientId} />
       <Segmented
         value={tab}
@@ -107,6 +116,9 @@ export default function FileScreen() {
         ]}
       />
 
+      <QueryState queries={query}>
+        {() => (
+          <>
       {tab === "visits" &&
         (visits.length === 0 ? (
           <EmptyState icon={<ClipboardList size={28} color="#5A6A8C" />} title={t("file.noVisits")} />
@@ -125,8 +137,13 @@ export default function FileScreen() {
         (labs.length === 0 ? (
           <EmptyState icon={<FlaskConical size={28} color="#5A6A8C" />} title={t("file.noLabs")} />
         ) : (
-          labs.map((l) => <LabCard key={l.id} lab={l} onPress={() => router.push(`/lab/${l.id}`)} />)
+          labs.map((l) => <LabCard key={l.id} lab={l} onPress={() => openLab(l)} />)
         ))}
+          </>
+        )}
+      </QueryState>
+        </>
+      )}
     </Screen>
   );
 }

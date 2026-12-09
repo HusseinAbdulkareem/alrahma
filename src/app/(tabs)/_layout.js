@@ -1,11 +1,13 @@
 import { Tabs } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
+import { useLiveNotifications } from "@/hooks/useLiveNotifications";
 import { CalendarDays, FolderHeart, House, UserRound } from "lucide-react-native";
 
 export default function TabsLayout() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  useLiveNotifications();
 
   const screen = (name, label, Icon) => (
     <Tabs.Screen
